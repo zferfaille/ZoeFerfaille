@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CV — Zoé Ferfaille</title>
+  <meta name="description" content="CV de Zoé Ferfaille — UI/UX Designer" />
+
+  <style>
+    :root{
+      --bg: #fbfaf8;
+      --card: #ffffff;
+      --muted: #6b6b6b;
+      --accent: #c9b79a; /* beige accent (harmonisé) */
+      --accent-2: #d9d3c5;
+      --text: #0b0b0b;
+      --glass: rgba(11,11,11,0.04);
+      --radius: 12px;
+      --max-width: 900px;
+      --gap: 22px;
+      font-family: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    /* Reset */
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background: linear-gradient(180deg,var(--bg), #f6f5f4);
+      color:var(--text);
+      display:flex;
+      align-items:flex-start;
+      justify-content:center;
+      padding:40px 18px;
+      line-height:1.45;
+    }
+
+    .wrap{
+      width:100%;
+      max-width:var(--max-width);
+      background:var(--card);
+      border-radius:18px;
+      box-shadow:0 10px 30px rgba(10,10,10,0.06);
+      padding:28px;
+      display:grid;
+      grid-template-columns: 1fr 320px;
+      gap:var(--gap);
+      align-items:start;
+    }
+
+    /* Header */
+    header{
+      grid-column:1 / -1;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      margin-bottom:8px;
+    }
+    .title{
+      display:flex;
+      flex-direction:column;
+    }
+    h1{
+      margin:0;
+      font-size:20px;
+      letter-spacing:0.2px;
+    }
+    .subtitle{
+      margin-top:6px;
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    .actions{
+      display:flex;
+      gap:8px;
+      align-items:center;
+    }
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:10px 12px;
+      border-radius:10px;
+      text-decoration:none;
+      font-weight:600;
+      border:1px solid transparent;
+      background:var(--accent);
+      color:#111;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      transition:transform .18s ease, box-shadow .18s ease;
+    }
+    .btn:hover{ transform: translateY(-3px); box-shadow:0 8px 20px rgba(0,0,0,0.08); }
+    .btn.outline{
+      background:transparent;
+      border-color:var(--accent-2);
+      color:var(--text);
+    }
+
+    /* Left column (main) */
+    .main{
+      padding-right:6px;
+    }
+    section{
+      background:linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.95));
+      padding:18px;
+      border-radius:12px;
+      margin-bottom:14px;
+      box-shadow:inset 0 1px 0 rgba(255,255,255,0.6);
+      opacity:0;
+      transform: translateY(10px);
+      transition: transform .6s cubic-bezier(.2,.9,.2,1), opacity .6s ease;
+    }
+    section.in-view{ opacity:1; transform: translateY(0); }
+
+    .kicker{ font-size:12px; color:var(--muted); margin-bottom:8px; text-transform:uppercase; letter-spacing:1px; }
+
+    .position{
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      align-items:center;
+    }
+    .position h3{ margin:0; font-size:16px; }
+    .meta{ color:var(--muted); font-size:13px; }
+
+    .timeline{
+      margin-top:10px;
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+    }
+
+    .item{
+      display:grid;
+      grid-template-columns: 1fr auto;
+      gap:8px;
+      align-items:start;
+    }
+    .item p{ margin:6px 0 0 0; color:var(--muted); font-size:14px; }
+
+    /* Right column (side) */
+    .side{
+      position:relative;
+      padding-left:6px;
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+    }
+
+    .card-compact{
+      padding:14px;
+      border-radius:12px;
+      background:linear-gradient(180deg, rgba(250,250,250,0.8), rgba(255,255,255,0.6));
+      box-shadow:0 6px 18px rgba(10,10,10,0.04);
+    }
+
+    .contact-list{ display:flex; flex-direction:column; gap:8px; }
+    .contact-list a{ color:var(--text); text-decoration:none; font-weight:600; }
+    .muted{ color:var(--muted); font-size:13px; }
+
+    /* Skills */
+    .skill{
+      margin-bottom:8px;
+    }
+    .skill .label{ font-size:13px; margin-bottom:6px; color:var(--muted); display:flex; justify-content:space-between; }
+    .bar{
+      height:9px;
+      background:var(--glass);
+      border-radius:999px;
+      overflow:hidden;
+    }
+    .bar > i{
+      display:block;
+      height:100%;
+      width:0%;
+      background:linear-gradient(90deg,var(--accent), #bfa989);
+      border-radius:999px;
+      transition: width 1.0s cubic-bezier(.2,.9,.2,1);
+    }
+
+    /* Interests */
+    .tags{ display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+    .tag{
+      font-size:13px;
+      padding:6px 8px;
+      border-radius:999px;
+      background:var(--accent-2);
+      color:#111;
+    }
+
+    footer{ grid-column:1 / -1; text-align:center; color:var(--muted); font-size:13px; margin-top:6px; }
+
+    /* Responsive */
+    @media (max-width:920px){
+      .wrap{ grid-template-columns: 1fr; padding:20px; }
+      .side{ order:2; }
+      .main{ order:1; }
+    }
+
+    /* Print */
+    @media print{
+      body{ background: white; padding:0; }
+      .wrap{ box-shadow:none; border-radius:0; }
+      .btn, .actions{ display:none; }
+      section{ box-shadow:none; background:transparent; padding:0; margin-bottom:8px; }
+      .side{ display:block; }
+    }
+
+    /* Small visual niceties */
+    .logo-dot{
+      width:48px;
+      height:48px;
+      border-radius:10px;
+      background:linear-gradient(135deg,var(--accent), #cbb08a);
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      color:#111;
+      font-weight:700;
+      box-shadow:0 6px 18px rgba(10,10,10,0.05);
+    }
+
+    a.external{ color:var(--muted); font-weight:600; text-decoration:underline; }
+
+  </style>
+</head>
+<body>
+
+  <main class="wrap" role="main" aria-labelledby="cv-title">
+    <header>
+      <div class="title" id="cv-title">
+        <div style="display:flex;align-items:center;gap:12px">
+          <div class="logo-dot">ZF</div>
+          <div style="display:flex;flex-direction:column">
+            <h1>Zoé Ferfaille</h1>
+            <div class="subtitle">UI/UX Designer — spécialisée en Geospatial</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <a class="btn" href="CV_Zoe_Ferfaille.pdf" download aria-label="Télécharger le CV en PDF">
+          📄 Télécharger
+        </a>
+        <a class="btn outline" href="https://zferfaille.github.io/ZoeFerfaille/" target="_blank" rel="noopener noreferrer">Portfolio</a>
+      </div>
+    </header>
+
+    <!-- left column -->
+    <section class="main" aria-labelledby="exp-heading">
+      <div class="kicker" id="exp-heading">Expériences professionnelles</div>
+
+      <div class="timeline">
+        <article class="item">
+          <div>
+            <div class="position">
+              <h3>UX Designer — TotalEnergies</h3>
+              <div class="meta">Depuis janvier 2025</div>
+            </div>
+            <p>Améliorations de l’expérience utilisateur d’un logiciel de SIG. Animation d’ateliers de co-conception, définition de personas, user flows, wireframes, prototypes (Figma) et tests utilisateurs.</p>
+          </div>
+        </article>
+
+        <article class="item">
+          <div>
+            <div class="position">
+              <h3>UX Designer — bénévole (association)</h3>
+              <div class="meta">Août 2024</div>
+            </div>
+            <p>Création d'une application événementielle : recherche utilisateur, parcours, architecture de l'information, maquettage, prototypage et tests itératifs.</p>
+          </div>
+        </article>
+
+        <article class="item">
+          <div>
+            <div class="position">
+              <h3>Stagiaire UX Designer — Alteia</h3>
+              <div class="meta">Février - Août 2024</div>
+            </div>
+            <p>Refonte d'interface pour plateforme d’IA visuelle, wireframes, ateliers collaboratifs, prototypes (Figma) et mise en place de KPI.</p>
+          </div>
+        </article>
+
+        <article class="item">
+          <div>
+            <div class="position">
+              <h3>Stagiaire Ingénieure de recherche — JUNIA (Analyse Sensorielle)</h3>
+              <div class="meta">Mai - Août 2023</div>
+            </div>
+            <p>Projet de recherche sur le comportement alimentaire via technologies immersives et biomarqueurs : protocole, expérimentations, analyses comportementales.</p>
+          </div>
+        </article>
+
+        <article class="item">
+          <div>
+            <div class="position">
+              <h3>Stagiaire Ingénieure de recherche — Laboratoire de Sciences Cognitives</h3>
+              <div class="meta">Juin 2022</div>
+            </div>
+            <p>Conception d'un démonstrateur de casque EEG en Python.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- right column / side -->
+    <aside class="side" aria-label="Informations et compétences">
+      <div class="card-compact" role="region" aria-labelledby="info-heading">
+        <div id="info-heading" class="kicker">Informations</div>
+        <div class="contact-list">
+          <div><strong>Email:</strong> <a href="mailto:zoe.ferfaille@gmail.com">zoe.ferfaille@gmail.com</a></div>
+          <div class="muted">Pau — 64000 · Permis B</div>
+          <div style="margin-top:8px"><a class="external" href="https://www.linkedin.com/in/zo%C3%A9-ferfaille/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
+        </div>
+      </div>
+
+      <div class="card-compact" role="region" aria-labelledby="edu-heading">
+        <div id="edu-heading" class="kicker">Formations</div>
+        <div>
+          <strong>Diplôme d'Ingénieur en Cognitique</strong><div class="muted">ENSC Bordeaux — 2021-2024</div>
+          <div style="height:8px"></div>
+          <strong>Semestre d'échange — Université Laval, Québec</strong><div class="muted">2023 — UX & dev</div>
+          <div style="height:8px"></div>
+          <strong>Licence MIASHS</strong><div class="muted">Université de Lille — 2018-2021</div>
+        </div>
+      </div>
+
+      <div class="card-compact" role="region" aria-labelledby="skills-heading">
+        <div id="skills-heading" class="kicker">Compétences</div>
+
+        <div class="skill">
+          <div class="label"><span>UX Design (Figma, workshops)</span><span class="muted">Expert</span></div>
+          <div class="bar"><i data-level="90"></i></div>
+        </div>
+
+        <div class="skill">
+          <div class="label"><span>Prototypage & Tests</span><span class="muted">Avancé</span></div>
+          <div class="bar"><i data-level="80"></i></div>
+        </div>
+
+        <div class="skill">
+          <div class="label"><span>HTML / CSS / JS</span><span class="muted">Intermédiaire</span></div>
+          <div class="bar"><i data-level="70"></i></div>
+        </div>
+
+        <div class="skill">
+          <div class="label"><span>Python / Data</span><span class="muted">Intermédiaire</span></div>
+          <div class="bar"><i data-level="65"></i></div>
+        </div>
+
+      </div>
+
+      <div class="card-compact" role="region" aria-labelledby="langs-heading">
+        <div id="langs-heading" class="kicker">Langues</div>
+        <div class="muted"><strong>Anglais:</strong> TOEIC 855 (B2)</div>
+      </div>
+
+      <div class="card-compact" role="region" aria-labelledby="inter-heading">
+        <div id="inter-heading" class="kicker">Centres d'intérêt</div>
+        <div class="tags">
+          <div class="tag">Violon</div>
+          <div class="tag">Natation</div>
+          <div class="tag">Musculation</div>
+          <div class="tag">Sciences cognitives</div>
+        </div>
+      </div>
+
+      <div class="card-compact" role="region" aria-labelledby="links-heading">
+        <div id="links-heading" class="kicker">Liens</div>
+        <div><a class="external" href="https://zferfaille.github.io/ZoeFerfaille/" target="_blank" rel="noopener noreferrer">Portfolio</a></div>
+        <div style="margin-top:6px"><a class="external" href="CV_Zoe_Ferfaille.pdf" download>Télécharger le PDF</a></div>
+      </div>
+
+    </aside>
+
+    <footer>
+      Page web — version interactive de ton CV • Pour imprimer, utilise la version PDF.
+    </footer>
+
+  </main>
+
+  <script>
+    // IntersectionObserver pour fade-in sections
+    (function(){
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) e.target.classList.add('in-view');
+        });
+      }, { threshold: 0.12 });
+
+      document.querySelectorAll('section, article.item').forEach(el => observer.observe(el));
+    })();
+
+    // Animate skill bars when visible
+    (function(){
+      const obs = new IntersectionObserver((entries, o) => {
+        entries.forEach(en => {
+          if(en.isIntersecting){
+            const bars = en.target.querySelectorAll('.bar > i');
+            bars.forEach(b => {
+              const level = b.getAttribute('data-level') || '60';
+              // Delay each slightly for a polished stagger
+              setTimeout(()=> b.style.width = level + '%', 120);
+            });
+            o.unobserve(en.target);
+          }
+        });
+      }, { threshold: 0.15 });
+
+      // Observe the skills card
+      const skillsCard = document.querySelector('[aria-labelledby="skills-heading"]');
+      if(skillsCard) obs.observe(skillsCard);
+    })();
+
+    // Respect reduced motion preference
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('reduce-motion');
+      // Remove transitions
+      document.querySelectorAll('*').forEach(n => n.style.transition = 'none');
+    }
+
+    // Small accessibility: focus outline for keyboard users
+    document.body.addEventListener('keyup', (e) => {
+      if (e.key === 'Tab') document.body.classList.add('show-focus');
+    });
+
+  </script>
+</body>
+</html>
