@@ -253,6 +253,17 @@
         overflow-y: hidden;
       }
 
+      #overview,
+      #challenge,
+      #methodologie,
+      #recherche,
+      #concurrence,
+      #resultats,
+      #tests,
+      #conclusion {
+        scroll-margin-top: 100px;
+      }
+
       .nav-scroller .nav {
         display: flex;
         flex-wrap: nowrap;
@@ -262,6 +273,34 @@
         text-align: center;
         white-space: nowrap;
         -webkit-overflow-scrolling: touch;
+      }
+
+      /* Reading progress indicator — one segment per section */
+      #section-nav-progress-track {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 4px;
+        display: flex;
+        gap: 1px;
+        z-index: 1;
+      }
+      .progress-segment {
+        flex: 1 1 0;
+        height: 100%;
+        background-color: var(--bs-border-color);
+        border-radius: 2px;
+        overflow: hidden;
+      }
+      .progress-segment-fill {
+        height: 100%;
+        width: 0%;
+        background-color: #014747;
+        transition: width 0.15s linear;
+      }
+      [data-bs-theme="dark"] .progress-segment-fill {
+        background-color: #03dac6;
       }
 
       .btn-bd-primary {
@@ -315,6 +354,192 @@
         padding: 0.5rem 1rem;
         color: #f5ffff; /* Default text color for all badges */
         background-color: #014747;
+      }
+
+      /* ---------- Use case content sections ---------- */
+      .section-kicker {
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: #014747;
+      }
+      [data-bs-theme="dark"] .section-kicker {
+        color: #03dac6;
+      }
+
+      .img-placeholder {
+        background-color: var(--bs-tertiary-bg);
+        border: 1px dashed var(--bs-border-color);
+        border-radius: 0.75rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: var(--bs-secondary-color);
+        font-size: 0.85rem;
+        padding: 1rem;
+        width: 100%;
+        min-height: 220px;
+      }
+
+      /* Challenge list */
+      .challenge-item {
+        display: flex;
+        gap: 1rem;
+        align-items: flex-start;
+        padding: 0.9rem 0;
+        border-bottom: 1px solid var(--bs-border-color);
+      }
+      .challenge-item:last-child {
+        border-bottom: none;
+      }
+      .challenge-number {
+        flex: 0 0 auto;
+        width: 2.25rem;
+        height: 2.25rem;
+        border-radius: 50%;
+        background-color: #014747;
+        color: #f5ffff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 600;
+        font-size: 0.95rem;
+      }
+      [data-bs-theme="dark"] .challenge-number {
+        background-color: #03dac6;
+        color: #032830;
+      }
+
+      /* Process timeline */
+      .process-wrap {
+        position: relative;
+      }
+      .process-line {
+        position: absolute;
+        top: 1.4rem;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background-color: var(--bs-border-color);
+        z-index: 0;
+      }
+      .process-step {
+        position: relative;
+        z-index: 1;
+        text-align: center;
+        padding: 0 0.5rem;
+      }
+      .process-circle {
+        width: 2.8rem;
+        height: 2.8rem;
+        margin: 0 auto 1rem;
+        border-radius: 50%;
+        background-color: #014747;
+        color: #f5ffff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        border: 4px solid var(--bs-body-bg);
+      }
+      [data-bs-theme="dark"] .process-circle {
+        background-color: #03dac6;
+        color: #032830;
+      }
+      .process-step-title {
+        font-weight: 600;
+        margin-bottom: 0.35rem;
+      }
+      .process-step-desc {
+        font-size: 0.85rem;
+        color: var(--bs-secondary-color);
+      }
+
+      /* Persona cards */
+      .persona-avatar {
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        background-color: #cff4fc;
+        color: #125b6a;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 1.25rem;
+        flex: 0 0 auto;
+      }
+      [data-bs-theme="dark"] .persona-avatar {
+        background-color: #032830;
+        color: #6edff6;
+      }
+
+      /* Focus group quote */
+      .focus-quote {
+        border-left: 3px solid #014747;
+        padding: 1rem 1.5rem;
+        font-style: italic;
+        background-color: var(--bs-tertiary-bg);
+        border-radius: 0 0.5rem 0.5rem 0;
+      }
+      [data-bs-theme="dark"] .focus-quote {
+        border-left-color: #03dac6;
+      }
+
+      /* Competitor mosaic */
+      .competitor-thumb {
+        overflow: hidden;
+        border-radius: 0.6rem;
+      }
+      .competitor-thumb .img-placeholder {
+        transition: transform 0.25s ease;
+      }
+      .competitor-thumb:hover .img-placeholder {
+        transform: scale(1.03);
+      }
+
+      /* Before / after */
+      .before-after {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1rem;
+      }
+      .before-after .img-placeholder {
+        min-height: 260px;
+      }
+      .before-after-arrow {
+        flex: 0 0 auto;
+        font-size: 1.5rem;
+        color: #014747;
+        text-align: center;
+      }
+      [data-bs-theme="dark"] .before-after-arrow {
+        color: #03dac6;
+      }
+
+      /* Takeaways */
+      .takeaway-item {
+        display: flex;
+        gap: 0.75rem;
+        align-items: flex-start;
+      }
+      .takeaway-icon {
+        flex: 0 0 auto;
+        width: 2rem;
+        height: 2rem;
+        border-radius: 50%;
+        background-color: #cff4fc;
+        color: #125b6a;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      [data-bs-theme="dark"] .takeaway-icon {
+        background-color: #032830;
+        color: #6edff6;
       }
     </style>
     <style>
@@ -538,6 +763,7 @@
     </div>
 
     <main class="container">
+      <div id="overview"></div>
       <div class="p-4 p-md-5 mb-5 rounded text-body-emphasis bg-body-secondary">
         <div class="d-flex align-items-center gap-4">
           <!-- Contenu texte à gauche -->
@@ -624,6 +850,32 @@
             >Conclusion</a
           >
         </nav>
+        <div id="section-nav-progress-track">
+          <div class="progress-segment" data-section="overview">
+            <div class="progress-segment-fill"></div>
+          </div>
+          <div class="progress-segment" data-section="challenge">
+            <div class="progress-segment-fill"></div>
+          </div>
+          <div class="progress-segment" data-section="methodologie">
+            <div class="progress-segment-fill"></div>
+          </div>
+          <div class="progress-segment" data-section="recherche">
+            <div class="progress-segment-fill"></div>
+          </div>
+          <div class="progress-segment" data-section="concurrence">
+            <div class="progress-segment-fill"></div>
+          </div>
+          <div class="progress-segment" data-section="resultats">
+            <div class="progress-segment-fill"></div>
+          </div>
+          <div class="progress-segment" data-section="tests">
+            <div class="progress-segment-fill"></div>
+          </div>
+          <div class="progress-segment" data-section="conclusion">
+            <div class="progress-segment-fill"></div>
+          </div>
+        </div>
       </div>
 
       <div id="section-nav-spacer" style="display: none; height: 0"></div>
@@ -632,50 +884,642 @@
           <div id="challenge"></div>
           <div class="album py-5">
             <div class="container">
+              <p class="section-kicker mb-1">Le contexte</p>
               <h4 class="pb-3" id="div_realisation">Challenge</h4>
-
               <hr class="custom-hr2" />
               <br />
 
-              <div class="p-5 mb-3 text-center bg-body-tertiary rounded">
-                <p class="mb-0 gros_titre">
-                  👉 Les utilisateurs finaux devaient migrer vers un nouveau
-                  logiciel SIG perçu comme plus complexe et moins efficace que
-                  l’ancien outil qu’il utilisaient quotidiennement. Mon rôle a
-                  été de réduire la résistance au changement en simplifiant
-                  l’expérience, uniformisant les interfaces et préservant les
-                  habitudes métier essentielles.
-                </p>
-                <br />
-                <img
-                  src="ecran_geonode.png"
-                  alt="Aperçu du projet SIG"
-                  style="width: 400px; height: 280px; object-fit: cover"
-                />
+              <div class="row align-items-center g-5">
+                <div class="col-lg-7">
+                  <p class="lead">
+                    En arrivant sur les outils SIG internes, j'ai identifié
+                    plusieurs points de friction qui freinaient l'adoption de la
+                    plateforme par les équipes métier.
+                  </p>
+                  <div class="challenge-list">
+                    <div class="challenge-item">
+                      <span class="challenge-number">1</span>
+                      <div>
+                        <h6 class="mb-1">
+                          Une interface pensée pour des experts
+                        </h6>
+                        <p class="mb-0 text-secondary-emphasis">
+                          GeoNode a été conçu par et pour des géomaticiens :
+                          vocabulaire technique, navigation dense, peu
+                          accessible aux nouveaux utilisateurs métier.
+                        </p>
+                      </div>
+                    </div>
+                    <div class="challenge-item">
+                      <span class="challenge-number">2</span>
+                      <div>
+                        <h6 class="mb-1">
+                          Des profils utilisateurs très hétérogènes
+                        </h6>
+                        <p class="mb-0 text-secondary-emphasis">
+                          Data scientists, chefs de projet et décideurs
+                          n'avaient ni les mêmes besoins, ni le même niveau de
+                          maîtrise des données géospatiales.
+                        </p>
+                      </div>
+                    </div>
+                    <div class="challenge-item">
+                      <span class="challenge-number">3</span>
+                      <div>
+                        <h6 class="mb-1">
+                          Un volume de données complexe à hiérarchiser
+                        </h6>
+                        <p class="mb-0 text-secondary-emphasis">
+                          Des milliers de couches et de jeux de données à
+                          structurer sans jamais perdre l'utilisateur dans sa
+                          recherche d'information.
+                        </p>
+                      </div>
+                    </div>
+                    <div class="challenge-item">
+                      <span class="challenge-number">4</span>
+                      <div>
+                        <h6 class="mb-1">Des contraintes techniques fortes</h6>
+                        <p class="mb-0 text-secondary-emphasis">
+                          L'outil repose sur GeoNode, une solution open-source :
+                          chaque évolution UX devait composer avec les limites
+                          du framework existant.
+                        </p>
+                      </div>
+                    </div>
+                    <div class="challenge-item">
+                      <span class="challenge-number">5</span>
+                      <div>
+                        <h6 class="mb-1">Un time-to-market serré</h6>
+                        <p class="mb-0 text-secondary-emphasis">
+                          Des sprints agiles courts, avec des livrables à
+                          présenter régulièrement aux équipes métier et à la
+                          direction technique.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-lg-5">
+                  <img
+                    src="challenge-presentation.png"
+                    alt="Aperçu de l'interface avant refonte"
+                    class="img-fluid rounded shadow-sm w-100"
+                    onerror="
+                      this.replaceWith(
+                        Object.assign(document.createElement('div'), {
+                          className: 'img-placeholder',
+                          innerHTML:
+                            'Image de présentation<br>(ex. capture de l\'interface existante)',
+                        }),
+                      )
+                    "
+                  />
+                </div>
               </div>
-              <br />
             </div>
           </div>
 
           <div id="methodologie"></div>
           <div class="album py-5">
             <div class="container">
+              <p class="section-kicker mb-1">La démarche</p>
               <h4 class="pb-3" id="div_realisation">Méthodologie</h4>
               <hr class="custom-hr2" />
               <br />
-            </div>
-          </div>
-          <div>
-            <div id="recherche"></div>
-            <div class="album py-5">
-              <div class="container">
-                <h4 class="pb-3" id="div_realisation">Recherche</h4>
 
-                <hr class="custom-hr2" />
-                <br />
+              <p class="lead mb-5">
+                Une démarche UX en 5 étapes, itérative et centrée utilisateur,
+                menée en autonomie au sein de l'équipe Geospatial.
+              </p>
+
+              <div class="process-wrap">
+                <div class="process-line d-none d-md-block"></div>
+                <div class="row gy-4">
+                  <div class="col-6 col-md">
+                    <div class="process-step">
+                      <div class="process-circle">1</div>
+                      <div class="process-step-title">Recueil des besoins</div>
+                      <div class="process-step-desc">
+                        Entretiens avec les équipes métier et cartographie des
+                        usages existants.
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-6 col-md">
+                    <div class="process-step">
+                      <div class="process-circle">2</div>
+                      <div class="process-step-title">
+                        Veille concurrentielle
+                      </div>
+                      <div class="process-step-desc">
+                        Analyse de plateformes SIG et outils data similaires sur
+                        le marché.
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-6 col-md">
+                    <div class="process-step">
+                      <div class="process-circle">3</div>
+                      <div class="process-step-title">Idéation</div>
+                      <div class="process-step-desc">
+                        Ateliers de co-conception et priorisation des pistes de
+                        solution.
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-6 col-md">
+                    <div class="process-step">
+                      <div class="process-circle">4</div>
+                      <div class="process-step-title">Design</div>
+                      <div class="process-step-desc">
+                        Wireframes puis maquettes haute-fidélité sur Figma.
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-6 col-md">
+                    <div class="process-step">
+                      <div class="process-circle">5</div>
+                      <div class="process-step-title">Tests et itérations</div>
+                      <div class="process-step-desc">
+                        Tests utilisateurs et ajustements successifs des
+                        maquettes.
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
-            <div></div>
+          </div>
+
+          <div id="recherche"></div>
+          <div class="album py-5">
+            <div class="container">
+              <p class="section-kicker mb-1">Comprendre les utilisateurs</p>
+              <h4 class="pb-3" id="div_realisation">Recherche utilisateurs</h4>
+              <hr class="custom-hr2" />
+              <br />
+
+              <p class="lead mb-4">
+                Pour cadrer la refonte, j'ai mené des entretiens individuels
+                puis un focus group réunissant des profils représentatifs de la
+                plateforme, afin de dégager des personas et des besoins
+                prioritaires.
+              </p>
+
+              <div class="row g-4 mb-5">
+                <div class="col-md-4">
+                  <div class="card h-100 bluecard">
+                    <div class="card-body">
+                      <div class="d-flex align-items-center gap-3 mb-3">
+                        <div class="persona-avatar">DS</div>
+                        <div>
+                          <h6 class="mb-0">Camille</h6>
+                          <small class="text-secondary-emphasis"
+                            >Data scientist</small
+                          >
+                        </div>
+                      </div>
+                      <p class="mb-2">
+                        Utilise GeoNode quotidiennement pour manipuler des
+                        couches de données complexes.
+                      </p>
+                      <span class="badge rounded-pill custom-badge1 me-1"
+                        >Besoin : rapidité</span
+                      >
+                      <span class="badge rounded-pill custom-badge1"
+                        >Frein : navigation dense</span
+                      >
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="card h-100 purplecard">
+                    <div class="card-body">
+                      <div class="d-flex align-items-center gap-3 mb-3">
+                        <div class="persona-avatar">CP</div>
+                        <div>
+                          <h6 class="mb-0">Julien</h6>
+                          <small class="text-secondary-emphasis"
+                            >Chef de projet</small
+                          >
+                        </div>
+                      </div>
+                      <p class="mb-2">
+                        Consulte les données ponctuellement pour préparer ses
+                        réunions de suivi.
+                      </p>
+                      <span class="badge rounded-pill custom-badge2 me-1"
+                        >Besoin : clarté</span
+                      >
+                      <span class="badge rounded-pill custom-badge2"
+                        >Frein : jargon technique</span
+                      >
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="card h-100 bluecard">
+                    <div class="card-body">
+                      <div class="d-flex align-items-center gap-3 mb-3">
+                        <div class="persona-avatar">DE</div>
+                        <div>
+                          <h6 class="mb-0">Sophie</h6>
+                          <small class="text-secondary-emphasis"
+                            >Décideuse</small
+                          >
+                        </div>
+                      </div>
+                      <p class="mb-2">
+                        A besoin d'une vue d'ensemble synthétique sans entrer
+                        dans le détail technique.
+                      </p>
+                      <span class="badge rounded-pill custom-badge1 me-1"
+                        >Besoin : synthèse</span
+                      >
+                      <span class="badge rounded-pill custom-badge1"
+                        >Frein : surcharge d'info</span
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <h6 class="mb-3">Ce que le focus group a révélé</h6>
+              <div class="focus-quote">
+                "On sait que la donnée est là, mais on met plus de temps à la
+                trouver qu'à l'analyser." — un retour partagé par la majorité
+                des participants, qui a orienté toute la refonte de la
+                navigation et de la recherche.
+              </div>
+            </div>
+          </div>
+
+          <div id="concurrence"></div>
+          <div class="album py-5">
+            <div class="container">
+              <p class="section-kicker mb-1">Benchmark</p>
+              <h4 class="pb-3" id="div_realisation">Concurrence</h4>
+              <hr class="custom-hr2" />
+              <br />
+
+              <p class="lead mb-4">
+                Un pêle-mêle d'interfaces observées lors de la veille
+                concurrentielle : outils SIG, plateformes data et dashboards
+                d'analyse.
+              </p>
+
+              <div class="row g-3">
+                <div class="col-6 col-md-4">
+                  <div class="competitor-thumb">
+                    <img
+                      src="concurrence-1.png"
+                      alt="Capture d'écran solution concurrente 1"
+                      class="img-fluid w-100 rounded"
+                      onerror="
+                        this.replaceWith(
+                          Object.assign(document.createElement('div'), {
+                            className: 'img-placeholder',
+                            innerHTML: 'Concurrent 1',
+                          }),
+                        )
+                      "
+                    />
+                  </div>
+                </div>
+                <div class="col-6 col-md-4">
+                  <div class="competitor-thumb">
+                    <img
+                      src="concurrence-2.png"
+                      alt="Capture d'écran solution concurrente 2"
+                      class="img-fluid w-100 rounded"
+                      onerror="
+                        this.replaceWith(
+                          Object.assign(document.createElement('div'), {
+                            className: 'img-placeholder',
+                            innerHTML: 'Concurrent 2',
+                          }),
+                        )
+                      "
+                    />
+                  </div>
+                </div>
+                <div class="col-6 col-md-4">
+                  <div class="competitor-thumb">
+                    <img
+                      src="concurrence-3.png"
+                      alt="Capture d'écran solution concurrente 3"
+                      class="img-fluid w-100 rounded"
+                      onerror="
+                        this.replaceWith(
+                          Object.assign(document.createElement('div'), {
+                            className: 'img-placeholder',
+                            innerHTML: 'Concurrent 3',
+                          }),
+                        )
+                      "
+                    />
+                  </div>
+                </div>
+                <div class="col-6 col-md-4">
+                  <div class="competitor-thumb">
+                    <img
+                      src="concurrence-4.png"
+                      alt="Capture d'écran solution concurrente 4"
+                      class="img-fluid w-100 rounded"
+                      onerror="
+                        this.replaceWith(
+                          Object.assign(document.createElement('div'), {
+                            className: 'img-placeholder',
+                            innerHTML: 'Concurrent 4',
+                          }),
+                        )
+                      "
+                    />
+                  </div>
+                </div>
+                <div class="col-6 col-md-4">
+                  <div class="competitor-thumb">
+                    <img
+                      src="concurrence-5.png"
+                      alt="Capture d'écran solution concurrente 5"
+                      class="img-fluid w-100 rounded"
+                      onerror="
+                        this.replaceWith(
+                          Object.assign(document.createElement('div'), {
+                            className: 'img-placeholder',
+                            innerHTML: 'Concurrent 5',
+                          }),
+                        )
+                      "
+                    />
+                  </div>
+                </div>
+                <div class="col-6 col-md-4">
+                  <div class="competitor-thumb">
+                    <img
+                      src="concurrence-6.png"
+                      alt="Capture d'écran solution concurrente 6"
+                      class="img-fluid w-100 rounded"
+                      onerror="
+                        this.replaceWith(
+                          Object.assign(document.createElement('div'), {
+                            className: 'img-placeholder',
+                            innerHTML: 'Concurrent 6',
+                          }),
+                        )
+                      "
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="resultats"></div>
+          <div class="album py-5">
+            <div class="container">
+              <p class="section-kicker mb-1">Le design</p>
+              <h4 class="pb-3" id="div_realisation">
+                Résultats : les maquettes
+              </h4>
+              <hr class="custom-hr2" />
+              <br />
+
+              <p class="lead mb-4">
+                Un aperçu avant / après sur les écrans les plus critiques du
+                parcours utilisateur.
+              </p>
+
+              <div class="mb-3">
+                <h6 class="mb-3">Recherche et filtrage des données</h6>
+                <div class="before-after">
+                  <div class="flex-fill">
+                    <span class="badge rounded-pill custom-badge2 mb-2"
+                      >Avant</span
+                    >
+                    <img
+                      src="avant-recherche.png"
+                      alt="Écran de recherche avant refonte"
+                      class="img-fluid w-100 rounded"
+                      onerror="
+                        this.replaceWith(
+                          Object.assign(document.createElement('div'), {
+                            className: 'img-placeholder',
+                            innerHTML: 'Avant',
+                          }),
+                        )
+                      "
+                    />
+                  </div>
+                  <div class="before-after-arrow">↓</div>
+                  <div class="flex-fill">
+                    <span class="badge rounded-pill custom-badge22 mb-2"
+                      >Après</span
+                    >
+                    <img
+                      src="apres-recherche.png"
+                      alt="Écran de recherche après refonte"
+                      class="img-fluid w-100 rounded"
+                      onerror="
+                        this.replaceWith(
+                          Object.assign(document.createElement('div'), {
+                            className: 'img-placeholder',
+                            innerHTML: 'Après',
+                          }),
+                        )
+                      "
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div class="mb-3 mt-5">
+                <h6 class="mb-3">Fiche de détail d'une donnée géospatiale</h6>
+                <div class="before-after">
+                  <div class="flex-fill">
+                    <span class="badge rounded-pill custom-badge2 mb-2"
+                      >Avant</span
+                    >
+                    <img
+                      src="avant-fiche.png"
+                      alt="Fiche détail avant refonte"
+                      class="img-fluid w-100 rounded"
+                      onerror="
+                        this.replaceWith(
+                          Object.assign(document.createElement('div'), {
+                            className: 'img-placeholder',
+                            innerHTML: 'Avant',
+                          }),
+                        )
+                      "
+                    />
+                  </div>
+                  <div class="before-after-arrow">↓</div>
+                  <div class="flex-fill">
+                    <span class="badge rounded-pill custom-badge22 mb-2"
+                      >Après</span
+                    >
+                    <img
+                      src="apres-fiche.png"
+                      alt="Fiche détail après refonte"
+                      class="img-fluid w-100 rounded"
+                      onerror="
+                        this.replaceWith(
+                          Object.assign(document.createElement('div'), {
+                            className: 'img-placeholder',
+                            innerHTML: 'Après',
+                          }),
+                        )
+                      "
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="tests"></div>
+          <div class="album py-5">
+            <div class="container">
+              <p class="section-kicker mb-1">Validation</p>
+              <h4 class="pb-3" id="div_realisation">Tests utilisateurs</h4>
+              <hr class="custom-hr2" />
+              <br />
+
+              <p class="lead mb-4">
+                Chaque itération de maquette a été testée avec un panel
+                d'utilisateurs afin de mesurer les erreurs de parcours et
+                d'ajuster le design en conséquence.
+              </p>
+
+              <div class="table-responsive">
+                <table class="table align-middle">
+                  <thead>
+                    <tr>
+                      <th scope="col">Écran testé</th>
+                      <th scope="col">Retours utilisateurs</th>
+                      <th scope="col" class="text-center">
+                        Erreurs constatées
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Recherche de données</td>
+                      <td>
+                        Filtres jugés plus intuitifs, mais les libellés
+                        techniques restaient encore ambigus pour les profils
+                        non-experts.
+                      </td>
+                      <td class="text-center">
+                        <span class="badge rounded-pill custom-badge2">3</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>Fiche détail donnée</td>
+                      <td>
+                        Bonne compréhension globale de la hiérarchie de
+                        l'information, quelques hésitations sur les actions de
+                        partage.
+                      </td>
+                      <td class="text-center">
+                        <span class="badge rounded-pill custom-badge1">2</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>Navigation principale</td>
+                      <td>
+                        Menu jugé plus clair après réorganisation par thématique
+                        métier plutôt que par type de donnée.
+                      </td>
+                      <td class="text-center">
+                        <span class="badge rounded-pill custom-badge1">1</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>Export / partage</td>
+                      <td>
+                        Parcours encore trop long selon plusieurs utilisateurs ;
+                        simplifié lors de l'itération suivante.
+                      </td>
+                      <td class="text-center">
+                        <span class="badge rounded-pill custom-badge2">4</span>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div id="conclusion"></div>
+          <div class="album py-5">
+            <div class="container">
+              <p class="section-kicker mb-1">Bilan</p>
+              <h4 class="pb-3" id="div_realisation">
+                Ce que ce projet m'a apporté
+              </h4>
+              <hr class="custom-hr2" />
+              <br />
+
+              <div class="row g-4">
+                <div class="col-md-6">
+                  <div class="takeaway-item">
+                    <span class="takeaway-icon">
+                      <svg class="bi" width="16" height="16">
+                        <use href="#check2"></use>
+                      </svg>
+                    </span>
+                    <p class="mb-0">
+                      Une vraie autonomie dans la conduite d'une démarche UX
+                      complète, du cadrage jusqu'aux tests, sur un produit
+                      interne à fort enjeu métier.
+                    </p>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="takeaway-item">
+                    <span class="takeaway-icon">
+                      <svg class="bi" width="16" height="16">
+                        <use href="#check2"></use>
+                      </svg>
+                    </span>
+                    <p class="mb-0">
+                      La capacité à vulgariser des données géospatiales
+                      complexes pour des profils non-techniques.
+                    </p>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="takeaway-item">
+                    <span class="takeaway-icon">
+                      <svg class="bi" width="16" height="16">
+                        <use href="#check2"></use>
+                      </svg>
+                    </span>
+                    <p class="mb-0">
+                      Une meilleure compréhension des contraintes de design dans
+                      un contexte open-source, entre ambition UX et faisabilité
+                      technique.
+                    </p>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="takeaway-item">
+                    <span class="takeaway-icon">
+                      <svg class="bi" width="16" height="16">
+                        <use href="#check2"></use>
+                      </svg>
+                    </span>
+                    <p class="mb-0">
+                      La conviction que tester tôt et souvent évite bien des
+                      allers-retours en fin de projet.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -1093,6 +1937,50 @@
       }
 
       window.addEventListener("scroll", updateSectionNav);
+
+      // ---------- Reading progress indicator ----------
+      const sectionIds = [
+        "overview",
+        "challenge",
+        "methodologie",
+        "recherche",
+        "concurrence",
+        "resultats",
+        "tests",
+        "conclusion",
+      ];
+      const segmentFills = Array.from(
+        document.querySelectorAll(
+          "#section-nav-progress-track .progress-segment-fill",
+        ),
+      );
+
+      function updateReadingProgress() {
+        const navbarHeight = navbar ? navbar.offsetHeight : 56;
+        const sectionNavHeight = sectionNav.offsetHeight;
+        const offset = navbarHeight + sectionNavHeight + 10;
+
+        // Position absolue (dans le document) du début de chaque section
+        const tops = sectionIds.map((id) => {
+          const el = document.getElementById(id);
+          return el ? el.getBoundingClientRect().top + window.scrollY : 0;
+        });
+
+        const docHeight = document.documentElement.scrollHeight;
+        const readingLine = window.scrollY + offset;
+
+        segmentFills.forEach((fillEl, i) => {
+          const start = tops[i];
+          const end = i < tops.length - 1 ? tops[i + 1] : docHeight;
+          let pct = ((readingLine - start) / (end - start)) * 100;
+          pct = Math.max(0, Math.min(100, pct));
+          fillEl.style.width = pct + "%";
+        });
+      }
+
+      window.addEventListener("scroll", updateReadingProgress);
+      window.addEventListener("resize", updateReadingProgress);
+      document.addEventListener("DOMContentLoaded", updateReadingProgress);
     </script>
     <script src="assets/dist/js/bootstrap.bundle.min.js"></script>
   </body>

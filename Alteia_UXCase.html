@@ -1,0 +1,2400 @@
+<!doctype html>
+<html lang="en" data-bs-theme="auto">
+  <head>
+    <!-- Google Tag Manager -->
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-T4PKC4T6JK"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+
+      gtag("config", "G-T4PKC4T6JK");
+    </script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        document.querySelectorAll(".card").forEach(function (card) {
+          card.addEventListener("click", function () {
+            let modalId = card.getAttribute("data-bs-target"); // Récupère l'ID du modal lié
+            gtag("event", "click_project_card", {
+              event_category: "Project",
+              event_label: modalId,
+            });
+          });
+        });
+      });
+    </script>
+    <script src="assets/js/color-modes.js"></script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="" />
+    <meta
+      name="author"
+      content="Mark Otto, Jacob Thornton, and Bootstrap contributors"
+    />
+    <meta name="generator" content="Hugo 0.122.0" />
+    <title>Zoé Ferfaille - Alteia</title>
+    <link rel="icon" href="avatar.png" type="image/png" />
+    <link
+      rel="canonical"
+      href="https://getbootstrap.com/docs/5.3/examples/carousel/"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@docsearch/css@3"
+    />
+    <link href="assets/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      @import "functions";
+      @import "variables";
+      @import "variables-dark";
+
+      .primary-color {
+        color: #014747;
+      }
+      .primary-color:hover {
+        color: #015a5a;
+      }
+
+      .custom-hr {
+        border: none; /* Supprime la bordure par défaut */
+        border-top: 2px solid #014747; /* Définit la bordure supérieure avec la couleur primaire */
+      }
+      .custom-hr2 {
+        border: none; /* Supprime la bordure par défaut */
+        border-top: 2px solid #3700b3; /* Définit la bordure supérieure avec la couleur primaire */
+      }
+      .custom-hr3 {
+        border: none; /* Supprime la bordure par défaut */
+        border-top: 2px solid #ff7597; /* Définit la bordure supérieure avec la couleur primaire */
+      }
+      .custom-badge1 {
+        background-color: #cff4fc; /* Couleur de fond */
+        color: #125b6a; /* Couleur du texte */
+        border: 1px solid #abecf9; /* Contour */
+      }
+
+      .custom-badge12 {
+        background-color: #125b6a; /* Couleur de fond */
+        color: #cff4fc; /* Couleur du texte */
+        border: 1px solid #125b6a; /* Contour */
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      }
+
+      .custom-badge2 {
+        background-color: #f3e8ff; /* Couleur de fond */
+        color: #5f009c; /* Couleur du texte */
+        border: 1px solid #a75afd; /* Contour */
+      }
+
+      .custom-badge22 {
+        background-color: #5f009c; /* Couleur de fond */
+        color: #f3e8ff; /* Couleur du texte */
+        border: 1px solid #a75afd; /* Contour */
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      }
+
+      [data-bs-theme="dark"] {
+        .custom-hr {
+          border: none; /* Supprime la bordure par défaut */
+          border-top: 2px solid #03dac6; /* Définit la bordure supérieure avec la couleur primaire */
+        }
+        .custom-hr2 {
+          border: none; /* Supprime la bordure par défaut */
+          border-top: 2px solid #bb86fc; /* Définit la bordure supérieure avec la couleur primaire */
+        }
+        .purplecard {
+          transition:
+            transform 0.2s,
+            box-shadow 0.3s;
+        }
+
+        .purplecard:hover {
+          transform: scale(1.015) translateY(-10px);
+          box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+          border: 1px solid #bb86fc;
+        }
+
+        .primary-color:hover {
+          color: #01ecd5;
+        }
+        .primary-color {
+          color: #03dac6;
+          border: #03dac6;
+        }
+        .custom-badge1 {
+          background-color: #032830; /* Couleur de fond pour dark mode */
+          color: #6edff6; /* Couleur du texte pour dark mode */
+          border: 1px solid #076578; /* Contour pour dark mode */
+        }
+        .custom-badge12 {
+          background-color: #6edff6; /* Couleur de fond pour dark mode */
+          color: #032830; /* Couleur du texte pour dark mode */
+          border: 1px solid #076578; /* Contour pour dark mode */
+        }
+        .custom-badge2 {
+          background-color: #2c004a; /* Couleur de fond */
+          color: #e4b3ff; /* Couleur du texte */
+          border: 1px solid #bb86fc; /* Contour */
+        }
+
+        .custom-badge22 {
+          background-color: #e4b3ff; /* Couleur de fond */
+          color: #2c004a; /* Couleur du texte */
+          border: 1px solid #e4b3ff; /* Contour */
+          box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .skills-badge {
+          font-size: 0.9rem;
+          padding: 0.5rem 1rem;
+          color: #014747; /* Default text color for all badges */
+          background-color: #f5ffff;
+        }
+      }
+
+      .card-img-top {
+        max-height: 400px; /* Remplace 200px par la hauteur maximale souhaitée */
+        max-width: 300px;
+        display: block;
+        margin-left: auto;
+        margin-right: auto;
+        margin-top: auto;
+      }
+
+      .bluecard {
+        transition:
+          transform 0.2s,
+          box-shadow 0.3s;
+      }
+
+      .bluecard:hover {
+        transform: scale(1.015) translateY(-10px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        border: 1px solid #6edff6;
+      }
+
+      .purplecard {
+        transition:
+          transform 0.2s,
+          box-shadow 0.3s;
+      }
+
+      .purplecard:hover {
+        transform: scale(1.015) translateY(-10px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        border: 1px solid #3700b3;
+      }
+
+      .bd-placeholder-img {
+        font-size: 1.125rem;
+        text-anchor: middle;
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        user-select: none;
+      }
+
+      @media (min-width: 768px) {
+        .bd-placeholder-img-lg {
+          font-size: 3.5rem;
+        }
+      }
+
+      .b-example-divider {
+        width: 100%;
+        height: 3rem;
+        background-color: rgba(0, 0, 0, 0.1);
+        border: solid rgba(0, 0, 0, 0.15);
+        border-width: 1px 0;
+        box-shadow:
+          inset 0 0.5em 1.5em rgba(0, 0, 0, 0.1),
+          inset 0 0.125em 0.5em rgba(0, 0, 0, 0.15);
+      }
+
+      .b-example-vr {
+        flex-shrink: 0;
+        width: 1.5rem;
+        height: 100vh;
+      }
+
+      .bi {
+        vertical-align: -0.125em;
+        fill: currentColor;
+      }
+
+      .nav-scroller {
+        position: relative;
+        z-index: 2;
+        height: 2.75rem;
+        overflow-y: hidden;
+      }
+
+      #overview,
+      #challenge,
+      #methodologie,
+      #recherche,
+      #concurrence,
+      #resultats,
+      #conclusion {
+        scroll-margin-top: 80px;
+      }
+
+      .nav-scroller .nav {
+        display: flex;
+        flex-wrap: nowrap;
+        padding-bottom: 1rem;
+        margin-top: -1px;
+        overflow-x: auto;
+        text-align: center;
+        white-space: nowrap;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      /* Reading progress indicator — one segment per section */
+      #section-nav-progress-track {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 3px;
+        z-index: 1;
+      }
+      .progress-segment {
+        position: absolute;
+        top: 0;
+        height: 100%;
+        background-color: var(--bs-border-color);
+        border-radius: 2px;
+        overflow: hidden;
+      }
+      .progress-segment-fill {
+        height: 100%;
+        width: 0%;
+        background-color: #014747;
+        transition: width 0.15s linear;
+      }
+      [data-bs-theme="dark"] .progress-segment-fill {
+        background-color: #03dac6;
+      }
+
+      /* =====================================================================
+         BLOC COMMUN À TOUTES LES PAGES (même rendu que index.html)
+         = couleurs d'accent, boutons du header, boutons flottants thème/langue,
+           mode clair plus contrasté. À copier tel quel dans les autres use cases.
+         ===================================================================== */
+      :root {
+        --hero-accent: #014747;
+        --hero-accent-hover: #015a5a;
+        --hero-accent-contrast: #f5ffff;
+      }
+      [data-bs-theme="dark"] {
+        --hero-accent: #03dac6;
+        --hero-accent-hover: #01ecd5;
+        --hero-accent-contrast: #032830;
+      }
+
+      /* Header : boutons LinkedIn + CV (barre toujours sombre) */
+      .btn-nav,
+      .btn-nav-outline {
+        --bs-btn-font-weight: 600;
+        --bs-btn-border-width: 2px;
+        --bs-btn-focus-shadow-rgb: 3, 218, 198;
+      }
+      .btn-nav-outline {
+        --bs-btn-color: #03dac6;
+        --bs-btn-border-color: #03dac6;
+        --bs-btn-hover-color: #032830;
+        --bs-btn-hover-bg: #03dac6;
+        --bs-btn-hover-border-color: #03dac6;
+        --bs-btn-active-color: #032830;
+        --bs-btn-active-bg: #01ecd5;
+        --bs-btn-active-border-color: #01ecd5;
+      }
+      .btn-nav {
+        --bs-btn-color: #032830;
+        --bs-btn-bg: #03dac6;
+        --bs-btn-border-color: #03dac6;
+        --bs-btn-hover-color: #032830;
+        --bs-btn-hover-bg: #01ecd5;
+        --bs-btn-hover-border-color: #01ecd5;
+        --bs-btn-active-color: #032830;
+        --bs-btn-active-bg: #01ecd5;
+        --bs-btn-active-border-color: #01ecd5;
+      }
+
+      /* Boutons flottants thème + langue */
+      .btn-bd-primary {
+        --bs-btn-font-weight: 600;
+        --bs-btn-border-width: 2px;
+        --bs-btn-border-radius: 50rem;
+        --bs-btn-color: var(--hero-accent);
+        --bs-btn-bg: var(--bs-body-bg);
+        --bs-btn-border-color: var(--hero-accent);
+        --bs-btn-hover-color: var(--hero-accent-contrast);
+        --bs-btn-hover-bg: var(--hero-accent);
+        --bs-btn-hover-border-color: var(--hero-accent);
+        --bs-btn-focus-shadow-rgb: 1, 71, 71;
+        --bs-btn-active-color: var(--hero-accent-contrast);
+        --bs-btn-active-bg: var(--hero-accent-hover);
+        --bs-btn-active-border-color: var(--hero-accent-hover);
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+      }
+      [data-bs-theme="dark"] .btn-bd-primary {
+        --bs-btn-focus-shadow-rgb: 3, 218, 198;
+      }
+      .bd-mode-toggle .dropdown-menu {
+        --bs-dropdown-link-active-bg: var(--hero-accent);
+        --bs-dropdown-link-active-color: var(--hero-accent-contrast);
+      }
+
+      /* Mode clair : plus de contraste */
+      [data-bs-theme="light"] {
+        --bs-body-bg: #e8efef; /* fond de page légèrement teinté (au lieu de blanc pur) */
+        --bs-body-bg-rgb: 232, 239, 239;
+        --bs-border-color: #b9c8c8;
+        --bs-border-color-translucent: rgba(1, 71, 71, 0.25);
+        --bs-secondary-color: rgba(33, 37, 41, 0.86);
+        --bs-box-shadow-sm: 0 2px 10px rgba(1, 71, 71, 0.16);
+      }
+      [data-bs-theme="light"] .card {
+        --bs-card-bg: #fff; /* les cartes restent blanches et se détachent du fond */
+      }
+      [data-bs-theme="light"] .dropdown-menu {
+        --bs-dropdown-bg: #fff;
+      }
+      [data-bs-theme="light"] .btn-bd-primary {
+        --bs-btn-bg: #fff;
+      }
+      [data-bs-theme="light"] .bg-body-secondary {
+        --bs-secondary-bg-rgb: 214, 229, 229; /* encart d'en-tête du use case */
+        border: 1px solid rgba(1, 71, 71, 0.2);
+      }
+      /* ===================== fin du bloc commun ===================== */
+
+      /* Bouton d'action du hero (ex. « Voir le prototype ») */
+      .btn-hero-outline {
+        --bs-btn-font-weight: 600;
+        --bs-btn-color: var(--hero-accent-contrast);
+        --bs-btn-bg: var(--hero-accent);
+        --bs-btn-border-color: var(--hero-accent);
+        --bs-btn-hover-color: var(--hero-accent-contrast);
+        --bs-btn-hover-bg: var(--hero-accent-hover);
+        --bs-btn-hover-border-color: var(--hero-accent-hover);
+        --bs-btn-active-color: var(--hero-accent-contrast);
+        --bs-btn-active-bg: var(--hero-accent-hover);
+        --bs-btn-active-border-color: var(--hero-accent-hover);
+      }
+
+      .bd-mode-toggle {
+        z-index: 2000;
+      }
+
+      .bd-mode-toggle .dropdown-menu .active .bi {
+        display: block !important;
+      }
+
+      #cursor {
+        animation: blink 1s infinite;
+      }
+
+      @keyframes blink {
+        50% {
+          opacity: 0;
+        }
+      }
+
+      .gros_titre {
+        font-family: "Bricolage Grotesque", sans-serif;
+        font-weight: 300; /* plus gras */
+        font-size: 1.5rem;
+        line-height: 1.2;
+      }
+      .skills-badge-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .skills-badge {
+        font-size: 0.9rem;
+        padding: 0.5rem 1rem;
+        color: #f5ffff; /* Default text color for all badges */
+        background-color: #014747;
+      }
+
+      /* ---------- Use case content sections ---------- */
+      .section-kicker {
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: #014747;
+      }
+      [data-bs-theme="dark"] .section-kicker {
+        color: #03dac6;
+      }
+
+      .img-placeholder {
+        background-color: var(--bs-tertiary-bg);
+        border: 1px dashed var(--bs-border-color);
+        border-radius: 0.75rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: var(--bs-secondary-color);
+        font-size: 0.85rem;
+        padding: 1rem;
+        width: 100%;
+        min-height: 220px;
+      }
+
+      /* Challenge list */
+      .challenge-item {
+        display: flex;
+        gap: 1rem;
+        align-items: flex-start;
+        padding: 0.9rem 0;
+        border-bottom: 1px solid var(--bs-border-color);
+      }
+      .challenge-item:last-child {
+        border-bottom: none;
+      }
+      .challenge-number {
+        flex: 0 0 auto;
+        width: 2.25rem;
+        height: 2.25rem;
+        border-radius: 50%;
+        background-color: #014747;
+        color: #f5ffff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 600;
+        font-size: 0.95rem;
+      }
+      [data-bs-theme="dark"] .challenge-number {
+        background-color: #03dac6;
+        color: #032830;
+      }
+
+      /* Process timeline */
+      .process-wrap {
+        position: relative;
+      }
+      .process-line {
+        position: absolute;
+        top: 1.4rem;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background-color: var(--bs-border-color);
+        z-index: 0;
+      }
+      .process-step {
+        position: relative;
+        z-index: 1;
+        text-align: center;
+        padding: 0 0.5rem;
+      }
+      .process-circle {
+        width: 2.8rem;
+        height: 2.8rem;
+        margin: 0 auto 1rem;
+        border-radius: 50%;
+        background-color: #014747;
+        color: #f5ffff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        border: 4px solid var(--bs-body-bg);
+      }
+      [data-bs-theme="dark"] .process-circle {
+        background-color: #03dac6;
+        color: #032830;
+      }
+
+      .process-circle-emoji {
+        width: 2.8rem;
+        height: 2.8rem;
+        margin: 0 auto 1rem;
+        border-radius: 50%;
+        background-color: #caffff;
+        border: 2px solid var(--bs-body-bg);
+        border-color: #014747;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+      }
+
+      .process-step-title {
+        font-weight: 600;
+        margin-bottom: 0.35rem;
+      }
+      .process-step-desc {
+        font-size: 0.85rem;
+        color: var(--bs-secondary-color);
+      }
+
+      /* Persona cards */
+      .persona-avatar {
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        background-color: #cff4fc;
+        color: #125b6a;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 1.25rem;
+        flex: 0 0 auto;
+      }
+      [data-bs-theme="dark"] .persona-avatar {
+        background-color: #032830;
+        color: #6edff6;
+      }
+
+      /* Focus group quote */
+      .focus-quote {
+        border-left: 3px solid #014747;
+        padding: 1rem 1.5rem;
+
+        background-color: var(--bs-tertiary-bg);
+        border-radius: 0 0.5rem 0.5rem 0;
+      }
+      [data-bs-theme="dark"] .focus-quote {
+        border-left-color: #03dac6;
+      }
+
+      /* Competitor mosaic */
+      .competitor-thumb {
+        overflow: hidden;
+        border-radius: 0.6rem;
+      }
+      .competitor-thumb .img-placeholder {
+        transition: transform 0.25s ease;
+      }
+      .competitor-thumb:hover .img-placeholder {
+        transform: scale(1.03);
+      }
+
+      /* Before / after */
+      .before-after {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1rem;
+      }
+
+      .before-after .img-placeholder {
+        min-height: 260px;
+      }
+      .before-after-arrow {
+        flex: 0 0 auto;
+        font-size: 1.5rem;
+        color: #014747;
+        text-align: center;
+      }
+      [data-bs-theme="dark"] .before-after-arrow {
+        color: #03dac6;
+      }
+
+      /* Takeaways */
+      .takeaway-item {
+        display: flex;
+        gap: 0.75rem;
+        align-items: flex-start;
+      }
+      .takeaway-icon {
+        flex: 0 0 auto;
+        width: 2rem;
+        height: 2rem;
+        border-radius: 50%;
+        background-color: #cff4fc;
+        color: #125b6a;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      [data-bs-theme="dark"] .takeaway-icon {
+        background-color: #032830;
+        color: #6edff6;
+      }
+
+      .js-zoomable {
+        cursor: zoom-in;
+        transition: opacity 0.15s ease;
+      }
+      .js-zoomable:hover {
+        opacity: 0.92;
+      }
+
+      .lightbox-overlay {
+        position: fixed;
+        inset: 0;
+        background-color: rgba(0, 0, 0, 0.9);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 2000;
+        overflow: hidden;
+      }
+      .lightbox-overlay.is-open {
+        display: flex;
+      }
+      .lightbox-img {
+        max-width: 90vw;
+        max-height: 90vh;
+        cursor: zoom-in;
+        transition: transform 0.05s ease-out;
+        user-select: none;
+        touch-action: none;
+      }
+      .lightbox-close {
+        position: absolute;
+        top: 1.25rem;
+        right: 1.5rem;
+        width: 2.5rem;
+        height: 2.5rem;
+        border-radius: 50%;
+        border: none;
+        background-color: rgba(255, 255, 255, 0.15);
+        color: #fff;
+        font-size: 1.5rem;
+        line-height: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+      }
+      .lightbox-close:hover {
+        background-color: rgba(255, 255, 255, 0.3);
+      }
+      .lightbox-hint {
+        position: absolute;
+        bottom: 1.25rem;
+        left: 50%;
+        transform: translateX(-50%);
+        color: rgba(255, 255, 255, 0.6);
+        font-size: 0.8rem;
+        text-align: center;
+        padding: 0 1.5rem;
+      }
+      .lightbox-hint .hint-touch {
+        display: none;
+      }
+      @media (hover: none) and (pointer: coarse) {
+        .lightbox-hint .hint-desktop {
+          display: none;
+        }
+        .lightbox-hint .hint-touch {
+          display: inline;
+        }
+      }
+    </style>
+    <style>
+      #pdf-viewer {
+        width: 100%;
+      }
+    </style>
+    <!-- Custom styles for this template -->
+    <link href="carousel.css" rel="stylesheet" />
+  </head>
+  <body>
+    <svg xmlns="http://www.w3.org/2000/svg" class="d-none">
+      <symbol id="check2" viewBox="0 0 16 16">
+        <path
+          d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"
+        />
+      </symbol>
+      <symbol id="circle-half" viewBox="0 0 16 16">
+        <path d="M8 15A7 7 0 1 0 8 1v14zm0 1A8 8 0 1 1 8 0a8 8 0 0 1 0 16z" />
+      </symbol>
+      <symbol id="moon-stars-fill" viewBox="0 0 16 16">
+        <path
+          d="M6 .278a.768.768 0 0 1 .08.858 7.208 7.208 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277.527 0 1.04-.055 1.533-.16a.787.787 0 0 1 .81.316.733.733 0 0 1-.031.893A8.349 8.349 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.752.752 0 0 1 6 .278z"
+        />
+        <path
+          d="M10.794 3.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217 0 0 1 0 .412l-1.162.387a1.734 1.734 0 0 0-1.097 1.097l-.387 1.162a.217.217 0 0 1-.412 0l-.387-1.162A1.734 1.734 0 0 0 9.31 6.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387a1.734 1.734 0 0 0 1.097-1.097l.387-1.162zM13.863.099a.145.145 0 0 1 .274 0l.258.774c.115.346.386.617.732.732l.774.258a.145.145 0 0 1 0 .274l-.774.258a1.156 1.156 0 0 0-.732.732l-.258.774a.145.145 0 0 1-.274 0l-.258-.774a1.156 1.156 0 0 0-.732-.732l-.774-.258a.145.145 0 0 1 0-.274l.774-.258c.346-.115.617-.386.732-.732L13.863.1z"
+        />
+      </symbol>
+      <symbol id="sun-fill" viewBox="0 0 16 16">
+        <path
+          d="M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0zm0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13zm8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5zM3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8zm10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0zm-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0zm9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707zM4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708z"
+        />
+      </symbol>
+      <symbol id="language-change" viewBox="0 0 16 16">
+        <path
+          d="M4.545 6.714 4.11 8H3l1.862-5h1.284L8 8H6.833l-.435-1.286zm1.634-.736L5.5 3.956h-.049l-.679 2.022z"
+        />
+        <path
+          d="M0 2a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v3h3a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-3H2a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h7a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1zm7.138 9.995q.289.451.63.846c-.748.575-1.673 1.001-2.768 1.292.178.217.451.635.555.867 1.125-.359 2.08-.844 2.886-1.494.777.665 1.739 1.165 2.93 1.472.133-.254.414-.673.629-.89-1.125-.253-2.057-.694-2.82-1.284.681-.747 1.222-1.651 1.621-2.757H14V8h-3v1.047h.765c-.318.844-.74 1.546-1.272 2.13a6 6 0 0 1-.415-.492 2 2 0 0 1-.94.31"
+        />
+      </symbol>
+    </svg>
+    <!-- Boutons flottants : thème + langue (toujours au premier plan, cf. .bd-mode-toggle) -->
+    <div
+      class="bd-mode-toggle dropdown position-fixed bottom-0 end-0 mb-3 me-3"
+    >
+      <div
+        class="btn-toolbar gap-2"
+        role="toolbar"
+        aria-label="Display preferences"
+        data-fr-aria-label="Préférences d’affichage"
+        data-en-aria-label="Display preferences"
+      >
+        <button
+          class="btn btn-bd-primary py-2 dropdown-toggle d-flex align-items-center"
+          id="bd-theme"
+          type="button"
+          aria-expanded="false"
+          data-bs-toggle="dropdown"
+          aria-label="Toggle theme (auto)"
+        >
+          <svg
+            class="bi my-1 theme-icon-active"
+            width="1em"
+            height="1em"
+            aria-hidden="true"
+          >
+            <use href="#circle-half"></use>
+          </svg>
+          <span
+            class="visually-hidden"
+            id="bd-theme-text"
+            data-fr="Changer de thème"
+            data-en="Toggle theme"
+          ></span>
+        </button>
+        <ul
+          class="dropdown-menu dropdown-menu-end shadow"
+          aria-labelledby="bd-theme-text"
+        >
+          <li>
+            <button
+              type="button"
+              class="dropdown-item d-flex align-items-center"
+              data-bs-theme-value="light"
+              aria-pressed="false"
+            >
+              <svg
+                class="bi me-2 opacity-50"
+                width="1em"
+                height="1em"
+                aria-hidden="true"
+              >
+                <use href="#sun-fill"></use>
+              </svg>
+              <span data-fr="Clair" data-en="Light"></span>
+              <svg
+                class="bi ms-auto d-none"
+                width="1em"
+                height="1em"
+                aria-hidden="true"
+              >
+                <use href="#check2"></use>
+              </svg>
+            </button>
+          </li>
+          <li>
+            <button
+              type="button"
+              class="dropdown-item d-flex align-items-center"
+              data-bs-theme-value="dark"
+              aria-pressed="false"
+            >
+              <svg
+                class="bi me-2 opacity-50"
+                width="1em"
+                height="1em"
+                aria-hidden="true"
+              >
+                <use href="#moon-stars-fill"></use>
+              </svg>
+              <span data-fr="Sombre" data-en="Dark"></span>
+              <svg
+                class="bi ms-auto d-none"
+                width="1em"
+                height="1em"
+                aria-hidden="true"
+              >
+                <use href="#check2"></use>
+              </svg>
+            </button>
+          </li>
+          <li>
+            <button
+              type="button"
+              class="dropdown-item d-flex align-items-center active"
+              data-bs-theme-value="auto"
+              aria-pressed="true"
+            >
+              <svg
+                class="bi me-2 opacity-50"
+                width="1em"
+                height="1em"
+                aria-hidden="true"
+              >
+                <use href="#circle-half"></use>
+              </svg>
+              Auto
+              <svg
+                class="bi ms-auto d-none"
+                width="1em"
+                height="1em"
+                aria-hidden="true"
+              >
+                <use href="#check2"></use>
+              </svg>
+            </button>
+          </li>
+        </ul>
+
+        <button
+          class="btn btn-bd-primary py-2 dropdown-toggle d-flex align-items-center"
+          id="language"
+          type="button"
+          aria-expanded="false"
+          data-bs-toggle="dropdown"
+          aria-label="Change language"
+          data-fr-aria-label="Changer de langue"
+          data-en-aria-label="Change language"
+        >
+          <svg class="bi my-1" width="1em" height="1em" aria-hidden="true">
+            <use href="#language-change"></use>
+          </svg>
+          <span
+            class="visually-hidden"
+            id="bd-lang-text"
+            data-fr="Changer de langue"
+            data-en="Change language"
+          ></span>
+        </button>
+        <ul
+          class="dropdown-menu dropdown-menu-end shadow"
+          aria-labelledby="bd-lang-text"
+        >
+          <li>
+            <button
+              type="button"
+              class="dropdown-item d-flex align-items-center"
+              data-lang-value="fr"
+              lang="fr"
+              aria-pressed="false"
+            >
+              Français
+              <svg
+                class="bi ms-auto d-none"
+                width="1em"
+                height="1em"
+                aria-hidden="true"
+              >
+                <use href="#check2"></use>
+              </svg>
+            </button>
+          </li>
+          <li>
+            <button
+              type="button"
+              class="dropdown-item d-flex align-items-center"
+              data-lang-value="en"
+              lang="en"
+              aria-pressed="false"
+            >
+              English
+              <svg
+                class="bi ms-auto d-none"
+                width="1em"
+                height="1em"
+                aria-hidden="true"
+              >
+                <use href="#check2"></use>
+              </svg>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container">
+      <header data-bs-theme="dark">
+        <nav class="navbar navbar-expand-md navbar-dark fixed-top bg-dark">
+          <div class="container-fluid">
+            <a class="navbar-brand" href="index.html#">Zoé Ferfaille</a>
+            <button
+              class="navbar-toggler"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#navbarCollapse"
+              aria-controls="navbarCollapse"
+              aria-expanded="false"
+              aria-label="Toggle navigation"
+            >
+              <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+              <ul class="navbar-nav me-auto mb-2 mb-md-0" id="menu">
+                <li class="nav-item">
+                  <a
+                    class="nav-link"
+                    aria-current="page"
+                    href="index.html#"
+                    data-fr="À propos"
+                    data-en="About"
+                    >About</a
+                  >
+                </li>
+
+                <li class="nav-item">
+                  <a
+                    class="nav-link"
+                    href="index.html#realisations"
+                    data-en="Projects"
+                    data-fr="Réalisations"
+                    >Projects</a
+                  >
+                </li>
+                <li class="nav-item">
+                  <a
+                    class="nav-link"
+                    href="index.html#competences"
+                    data-fr="Compétences"
+                    data-en="Skills"
+                    >Skills</a
+                  >
+                </li>
+                <li class="nav-item">
+                  <a
+                    class="nav-link"
+                    href="index.html#education"
+                    data-fr="Études"
+                    data-en="Education"
+                    >Education</a
+                  >
+                </li>
+              </ul>
+              <div class="col-md-3 text-end">
+                <a
+                  class="btn btn-nav-outline rounded-pill px-3 me-2"
+                  href="https://www.linkedin.com/in/zo%C3%A9-ferfaille/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="20"
+                    height="20"
+                    fill="currentColor"
+                    class="bi bi-linkedin"
+                    viewBox="0 0 16 16"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"
+                    />
+                  </svg>
+                </a>
+                <a
+                  class="btn btn-nav rounded-pill px-3"
+                  href="https://drive.google.com/file/d/10bfaNYARBVBUl8HFyz3UecJSJGF_blgx/view?usp=sharing"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-fr-href="https://drive.google.com/file/d/10bfaNYARBVBUl8HFyz3UecJSJGF_blgx/view?usp=sharing"
+                  data-en-href="https://drive.google.com/file/d/1WIJR4z6HK65PsjBAUWrFq3pRPz3y1kV_/view?usp=sharing"
+                  data-fr="Voir mon CV"
+                  data-en="View CV"
+                ></a>
+              </div>
+            </div>
+          </div>
+        </nav>
+      </header>
+      <br />
+      <br /><br />
+    </div>
+
+    <main class="container">
+      <div id="overview"></div>
+      <div class="p-4 p-md-5 mb-5 rounded text-body-emphasis bg-body-secondary">
+        <div class="d-flex align-items-center gap-4">
+          <!-- Contenu texte à gauche -->
+          <div class="col-lg-8 px-0">
+            <h3
+              class="display-6"
+              data-fr="Simplifier la navigation au sein d'un outil d'IA visuelle
+              avec l'UX"
+              data-en="Simplifying navigation within a visual AI tool through UX"
+            >
+              Comment simplifier la navigation au sein d'un outil d'IA visuelle
+              avec l'UX
+            </h3>
+            <div class="container-md gap-1 py-2">
+              <span class="badge rounded-pill custom-badge22">Internship</span>
+              <span class="badge rounded-pill custom-badge2">UxDesign</span>
+              <span class="badge rounded-pill custom-badge2">Layout</span>
+              <span class="badge rounded-pill custom-badge2">Figma</span>
+              <span class="badge rounded-pill custom-badge2">GIS</span>
+            </div>
+            <br />
+            <p
+              class="lead my-3"
+              data-fr="Alteia est une plateforme de traitement de big data et d’intelligence artificielle visuelle. Mon rôle durant mon stage de fin d'études était de revoir l'architecture de l'information et de simplifier la navigation de différents modules."
+              data-en="Alteia is a platform for big data processing and visual artificial intelligence. My role during my end-of-studies placement was to review the information architecture and simplify navigation across the various modules."
+            >
+              Alteia is a platform for big data processing and visual artificial
+              intelligence. My role during my end-of-studies placement was to
+              review the information architecture and simplify navigation across
+              the various modules.
+            </p>
+            <p class="lead mb-0">
+              <a
+                class="btn btn-hero-outline rounded-pill px-4"
+                href="https://drive.google.com/file/d/152sd4xpdrLo8d8yE9UX6-a2OQslTzG0Q/view"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-fr="Voir le prototype"
+                data-en="View prototype"
+              ></a>
+            </p>
+            <br /><br />
+          </div>
+
+          <!-- Image à droite -->
+          <div class="d-none d-lg-block ms-auto flex-shrink-0">
+            <img
+              src="img_alteia\pres.png"
+              alt="Logo de l'équipe Géospatial"
+              style="width: 250px; height: 200px; object-fit: cover"
+            />
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-4">
+            <h6 data-fr="Rôle" data-en="Role">Role</h6>
+            <p data-fr="UX/UI designer" data-en="UX/UI designer">
+              UX/UI designer
+            </p>
+          </div>
+
+          <div class="col-md-4">
+            <h6 data-fr="Outils" data-en="Tools">Outils</h6>
+            <p
+              data-fr="Figma, Suite Google, Jira"
+              data-en="Figma, Google Suite, Jira"
+            >
+              Figma, Suite Google, Jira
+            </p>
+          </div>
+          <div class="col-md-4">
+            <h6 data-fr="Durée" data-en="Duration">Durée</h6>
+            <p data-fr="6 mois" data-en="6 months">6 mois</p>
+          </div>
+        </div>
+      </div>
+
+      <div
+        id="section-nav"
+        class="nav-scroller py-1 mb-3 border-bottom"
+        style="background: var(--bs-body-bg); z-index: 1020"
+      >
+        <nav class="nav nav-underline justify-content-between">
+          <a
+            class="nav-item nav-link link-body-emphasis"
+            href="#overview"
+            data-fr="Résumé"
+            data-en="Overview"
+            >Overview</a
+          >
+          <a
+            class="nav-item nav-link link-body-emphasis"
+            href="#challenge"
+            data-fr="Défis"
+            data-en="Challenge"
+            >Challenge</a
+          >
+          <a
+            class="nav-item nav-link link-body-emphasis"
+            href="#methodologie"
+            data-fr="Méthodologie"
+            data-en="Methodology"
+            >Méthodologie</a
+          >
+          <a
+            class="nav-item nav-link link-body-emphasis"
+            href="#recherche"
+            data-fr="Recueil des besoins"
+            data-en="Requirements analysis"
+            >Requirements analysis</a
+          >
+          <a
+            class="nav-item nav-link link-body-emphasis"
+            href="#concurrence"
+            data-fr="Concurrence"
+            data-en="Competitors"
+            >Concurrence</a
+          >
+          <a
+            class="nav-item nav-link link-body-emphasis"
+            href="#resultats"
+            data-fr="Résultats"
+            data-en="Results"
+            >Résultats</a
+          >
+
+          <a class="nav-item nav-link link-body-emphasis" href="#conclusion"
+            >Conclusion</a
+          >
+        </nav>
+        <div id="section-nav-progress-track">
+          <div class="progress-segment" data-section="overview">
+            <div class="progress-segment-fill"></div>
+          </div>
+          <div class="progress-segment" data-section="challenge">
+            <div class="progress-segment-fill"></div>
+          </div>
+          <div class="progress-segment" data-section="methodologie">
+            <div class="progress-segment-fill"></div>
+          </div>
+          <div class="progress-segment" data-section="recherche">
+            <div class="progress-segment-fill"></div>
+          </div>
+          <div class="progress-segment" data-section="concurrence">
+            <div class="progress-segment-fill"></div>
+          </div>
+          <div class="progress-segment" data-section="resultats">
+            <div class="progress-segment-fill"></div>
+          </div>
+
+          <div class="progress-segment" data-section="conclusion">
+            <div class="progress-segment-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="section-nav-spacer" style="display: none; height: 0"></div>
+      <div class="row justify-content-center">
+        <div class="col-lg-10 col-md-10">
+          <div id="challenge"></div>
+          <div class="album py-5">
+            <div class="container">
+              <p
+                class="section-kicker mb-1"
+                data-fr="Le contexte"
+                data-en="The background"
+              >
+                The background
+              </p>
+              <h4
+                class="pb-3"
+                id="div_realisation"
+                data-fr="Défis"
+                data-en="Challenge"
+              >
+                Challenge
+              </h4>
+              <hr class="custom-hr2" />
+              <br />
+              <p
+                class="lead"
+                data-fr="Mon stage s’inscrivait dans un contexte présentant plusieurs enjeux UX :"
+                data-en="My internship took pace against a backdrop of several UX challenges"
+              >
+                My internship took pace against a backdrop of several UX
+                challenges
+              </p>
+              <div class="row align-items-center g-5">
+                <div class="col-lg-7">
+                  <div class="challenge-list">
+                    <div class="challenge-item">
+                      <span class="challenge-number">1</span>
+                      <div>
+                        <h6
+                          class="mb-1"
+                          data-fr="Un accès limité aux utilisateurs finaux"
+                          data-en="Limited access for end users"
+                        >
+                          Limited access for end users
+                        </h6>
+                        <p
+                          class="mb-0 text-secondary-emphasis"
+                          data-fr="lié au fonctionnement B2B de l’entreprise, rendant leur sollicitation et l’observation de leurs usages plus difficiles."
+                          data-en="related to the company’s B2B operations, making it more difficult to engage with them and observe their practices."
+                        >
+                          related to the company’s B2B operations, making it
+                          more difficult to engage with them and observe their
+                          practices.
+                        </p>
+                      </div>
+                    </div>
+                    <div class="challenge-item">
+                      <span class="challenge-number">2</span>
+                      <div>
+                        <h6
+                          class="mb-1"
+                          data-fr="Une connaissance partielle des métiers et des besoins utilisateurs"
+                          data-en="A limited understanding of the business areas and user requirements"
+                        >
+                          A limited understanding of the business areas and user
+                          requirements
+                        </h6>
+                        <p
+                          class="mb-0 text-secondary-emphasis"
+                          data-fr="nécessitant de mieux comprendre les contextes d’utilisation et les problématiques propres aux différents profils."
+                          data-en="requiring a better understanding of the contexts of use and the specific issues facing different user profiles."
+                        >
+                          requiring a better understanding of the contexts of
+                          use and the specific issues facing different user
+                          profiles.
+                        </p>
+                      </div>
+                    </div>
+                    <div class="challenge-item">
+                      <span class="challenge-number">3</span>
+                      <div>
+                        <h6
+                          class="mb-1"
+                          data-fr="Une plateforme récente et riche en fonctionnalités"
+                          data-en="A new, feature-rich platform"
+                        >
+                          A new, feature-rich platform
+                        </h6>
+                        <p
+                          class="mb-0 text-secondary-emphasis"
+                          data-fr="dont l’expérience utilisateur était encore en cours de structuration, avec un enjeu de cohérence et de facilité d’utilisation."
+                          data-en="whose user experience was still being developed, with the challenge of ensuring consistency and ease of use."
+                        >
+                          whose user experience was still being developed, with
+                          the challenge of ensuring consistency and ease of use.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-lg-5">
+                  <img
+                    src="img_alteia\alteia.png"
+                    alt="Aperçu de l'interface avant refonte"
+                    class="img-fluid rounded shadow-sm w-100"
+                    onerror="
+                      this.replaceWith(
+                        Object.assign(document.createElement('div'), {
+                          className: 'img-placeholder',
+                          innerHTML:
+                            'Image de présentation<br>(ex. capture de l\'interface existante)',
+                        }),
+                      )
+                    "
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="methodologie"></div>
+          <div class="album py-5">
+            <div class="container">
+              <p
+                class="section-kicker mb-1"
+                data-fr="La démarche"
+                data-en="The approach"
+              >
+                The approach
+              </p>
+              <h4
+                class="pb-3"
+                id="div_realisation"
+                data-fr="Méthodologie"
+                data-en="Methodology"
+              >
+                Methodology
+              </h4>
+              <hr class="custom-hr2" />
+              <br />
+
+              <p
+                class="lead mb-5"
+                data-fr="Une démarche UX en 5 étapes, itérative et centrée utilisateur,
+                menée en autonomie au sein de l'équipe."
+                data-en="A five-step, iterative and user-centred UX process, carried out independently within the team."
+              >
+                A five-step, iterative and user-centred UX process, carried out
+                independently within the team.
+              </p>
+
+              <div class="process-wrap">
+                <div class="row gy-4">
+                  <div class="col-6 col-md">
+                    <div class="process-step">
+                      <div class="process-circle-emoji" aria-hidden="true">
+                        👥
+                      </div>
+                      <div
+                        class="process-step-title"
+                        data-fr="Recueil des besoins"
+                        data-en="Requirements analysis"
+                      >
+                        Requirements analysis
+                      </div>
+                      <div
+                        class="process-step-desc"
+                        data-fr="Entretiens avec l'équipe produit et cartographie des
+                        usages existants."
+                        data-en="Interviews with business teams and mapping of existing features."
+                      >
+                        Interviews with business teams and mapping of existing
+                        features.
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-6 col-md">
+                    <div class="process-step">
+                      <div class="process-circle-emoji" aria-hidden="true">
+                        🔍
+                      </div>
+                      <div
+                        class="process-step-title"
+                        data-fr="Veille concurrentielle"
+                        data-en="Competitive intelligence"
+                      >
+                        Competitive intelligence
+                      </div>
+                      <div
+                        class="process-step-desc"
+                        data-fr="Analyse de plateformes SIG et outils similaires sur le
+                        marché."
+                        data-en="Analysis of GIS platforms and similar tools available on the market."
+                      >
+                        Analysis of GIS platforms and similar tools available on
+                        the market.
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-6 col-md">
+                    <div class="process-step">
+                      <div class="process-circle-emoji" aria-hidden="true">
+                        💡
+                      </div>
+                      <div
+                        class="process-step-title"
+                        data-fr="Ideation"
+                        data-en="Ideation"
+                      >
+                        Ideation
+                      </div>
+                      <div
+                        class="process-step-desc"
+                        data-fr="Ateliers de co-conception, user flow et revue de l'architecture de l'information."
+                        data-en="Co-design workshops, user flow and information architecture review."
+                      >
+                        Co-design workshops, user flow and information
+                        architecture review.
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-6 col-md">
+                    <div class="process-step">
+                      <div class="process-circle-emoji" aria-hidden="true">
+                        🖌️
+                      </div>
+                      <div class="process-step-title">Design</div>
+                      <div
+                        class="process-step-desc"
+                        data-fr="Wireframes puis maquettes et prototypes haute-fidélité
+                        sur Figma."
+                        data-en="Wireframes, followed by mock-ups and high-fidelity prototypes in Figma."
+                      >
+                        Wireframes, followed by mock-ups and high-fidelity
+                        prototypes in Figma.
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-6 col-md">
+                    <div class="process-step">
+                      <div class="process-circle-emoji" aria-hidden="true">
+                        🔄
+                      </div>
+                      <div
+                        class="process-step-title"
+                        data-fr="Tests et itérations"
+                        data-en="Tests and iterations"
+                      >
+                        Tests and iterations
+                      </div>
+                      <div
+                        class="process-step-desc"
+                        data-fr="Discussions, présentations et ajustements avec l'équipe produit et les développeurs."
+                        data-en="Discussions, presentations and adjustments with the product team and developers."
+                      >
+                        Discussions, presentations and adjustments with the
+                        product team and developers.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="recherche"></div>
+          <div class="album py-5">
+            <div class="container">
+              <p
+                class="section-kicker mb-1"
+                data-fr="Comprendre les utilisateurs"
+                data-en="Understanding users"
+              >
+                Understanding users
+              </p>
+              <h4
+                class="pb-3"
+                id="div_realisation"
+                data-fr="Recueil des besoins"
+                data-en="Requirements analysis"
+              >
+                Requirements analysis
+              </h4>
+              <hr class="custom-hr2" />
+              <br />
+
+              <h6
+                class="mb-3"
+                data-fr="Comprendre les concepts des SIG"
+                data-en="Understanding GIS concepts"
+              >
+                Understanding GIS concepts
+              </h6>
+              <div
+                class="focus-quote"
+                data-fr="Avant de travailler sur l'expérience utilisateur, j'ai dû me familiariser avec les Systèmes d'Information Géographiques (SIG) et comprendre leur fonctionnement ainsi que les usages auxquels ils répondent. Un SIG est une technologie servant à créer, gérer, analyser et cartographier tout type de données."
+                data-en="Before working on the user experience, I had to familiarise myself with Geographic Information Systems (GIS) and understand how they work and the purposes for which they are used."
+              >
+                Before working on the user experience, I had to familiarise
+                myself with Geographic Information Systems (GIS) and understand
+                how they work and the purposes for which they are used.
+              </div>
+              <br />
+              <div class="mb-3 text-center">
+                <img
+                  src="img_alteia/sig.png"
+                  alt="Schéma illustrant le fonctionnement d'un SIG (Système d'Information Géographique)"
+                  class="img-fluid rounded js-zoomable"
+                  style="max-width: 500px; width: 100%; height: auto"
+                  onerror="
+                    this.replaceWith(
+                      Object.assign(document.createElement('div'), {
+                        className: 'img-placeholder',
+                        innerHTML: 'Schéma SIG',
+                      }),
+                    )
+                  "
+                />
+              </div>
+
+              <br />
+              <br />
+
+              <h6
+                class="mb-3"
+                data-fr="Comprendre le fonctionnement de la pateforme "
+                data-en="Understanding how the platform works"
+              >
+                Understanding how the platform works
+              </h6>
+              <div
+                class="focus-quote"
+                data-fr="Des vidéos drônes d'instrastructures sont chargées sur la plateforme. Un modèle numérique est reconstitué à partir des images. Une IA détecte différents types d'anomalies. Les utilisateurs sont capables de consulter les anomalies, les modifier, en ajouter. Puis, des interventions sont prévues en fonction de ce qui a été relevé."
+                data-en="Model illustrating the platform’s mechanisms"
+              >
+                Des vidéos drônes capturant d'instrastructures sont chargées sur
+                la plateforme. Un modèle numérique est reconstitué à partir des
+                images. Une IA détecte différents types d'anomalies. Les
+                utilisateurs sont capables de consulter les anomalies, les
+                modifier, en ajouter. Puis, des interventions sont prévues en
+                fonction de ce qui a été relevé.
+              </div>
+              <br />
+
+              <div class="row g-3">
+                <div class="col-6 col-md-6">
+                  <div class="competitor-thumb">
+                    <img
+                      src="img_alteia\fonctionnement.png"
+                      alt="Schéma représentant le fonctionnement de la plateforme Alteia"
+                      class="img-fluid w-100 rounded js-zoomable"
+                      onerror="
+                        this.replaceWith(
+                          Object.assign(document.createElement('div'), {
+                            className: 'img-placeholder',
+                            innerHTML: 'Concurrent 5',
+                          }),
+                        )
+                      "
+                    />
+                    <small
+                      class="text-secondary-emphasis d-block mt-2"
+                      data-fr="Modèle représentant les mécanismes de la plateforme"
+                      data-en="Model illustrating the platform’s mechanisms"
+                    ></small>
+                  </div>
+                </div>
+                <div class="col-6 col-md-6">
+                  <div class="competitor-thumb">
+                    <img
+                      src="img_alteia\digital_twins.jfif"
+                      alt="Jumeau numérique d'une plateforme avec détection d'anomalies"
+                      class="img-fluid w-100 rounded js-zoomable"
+                      onerror="
+                        this.replaceWith(
+                          Object.assign(document.createElement('div'), {
+                            className: 'img-placeholder',
+                            innerHTML: 'Concurrent 6',
+                          }),
+                        )
+                      "
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <br />
+
+              <h6
+                class="mb-3"
+                data-fr="Comprendre les besoins"
+                data-en="Understanding needs"
+              >
+                Understanding how the platform works
+              </h6>
+
+              <div
+                class="focus-quote"
+                data-fr="L’accès direct aux utilisateurs finaux n’étant pas possible dans le cadre de mon stage, les Product Owners constituaient un relais essentiel vers les clients. </br></br>
+
+À travers leurs échanges avec les utilisateurs, ils centralisaient notamment les problèmes récurrents rencontrés sur les interfaces, les besoins exprimés et les demandes d’évolution. </br></br>
+
+J’ai utilisé ces retours comme point de départ pour identifier les problématiques UX à explorer, puis les confronter à l’analyse des interfaces et des parcours existants."
+                data-en="As direct access to end users was not possible during my internship, the Product Owners served as a vital link to the clients. </br></br>
+
+Through their interactions with users, they centralised, in particular, recurring issues encountered on the interfaces, the needs expressed and requests for improvements. </br></br> I used this feedback as a starting point to identify UX issues to explore, and then compared them with my analysis of the existing interfaces and user journeys."
+              >
+                As direct access to end users was not possible during my
+                internship, the Product Owners served as a vital link to the
+                clients. <br /><br />
+                Through their interactions with users, they centralised, in
+                particular, recurring issues encountered on the interfaces, the
+                needs expressed and requests for improvements. <br /><br />
+                I used this feedback as a starting point to identify UX issues
+                to explore, and then compared them with my analysis of the
+                existing interfaces and user journeys.
+              </div>
+              <br />
+              <p
+                class="lead mb-4"
+                data-fr="Après analyse de la plateforme et discussions avec le Product Owners, plusieurs éléments sont ressortis :"
+                data-en="Following an analysis of the platform and discussions with the Product Owners, several points emerged:"
+              >
+                Following an analysis of the platform and discussions with the
+                Product Owners, several points emerged:
+              </p>
+
+              <p
+                data-fr="<span aria-hidden='true'>👉</span> Il y avait beaucoup de panneaux latéraux qui, une fois déployés, occupaient beaucoup de place.<br />
+                <span aria-hidden='true'>👉</span> Des fonctionnalités qui s’entrecoupaient entre plusieurs panneau. <br />
+                <span aria-hidden='true'>👉</span> Un manque de cohésion dans l'emplacement des informations. <br />
+                <span aria-hidden='true'>👉</span> Certaines actions étaient trop chronophages et frustrantes pour les utilisateurs."
+                data-en="<span aria-hidden='true'>👉</span> There were a lot of side panels which, once unfolded, took up a lot of space <br />
+                <span aria-hidden='true'>👉</span>Features that overlapped across several panels<br />
+                <span aria-hidden='true'>👉</span> A lack of consistency in the placement of information<br />
+               <span aria-hidden='true'>👉</span> Some actions were too time-consuming and frustrating for users"
+              >
+                <span aria-hidden="true">👉</span> There were a lot of side
+                panels which, once unfolded, took up a lot of space <br />
+                <span aria-hidden="true">👉</span> Features that overlapped
+                across several panels <br />
+                <span aria-hidden="true">👉</span> A lack of consistency in the
+                placement of information<br />
+                <span aria-hidden="true">👉</span> Some actions were too
+                time-consuming and frustrating for users
+              </p>
+
+              <div class="row g-3">
+                <div class="col-6 col-md-6">
+                  <div class="competitor-thumb">
+                    <img
+                      src="img_alteia\dora-en.png"
+                      data-fr-src="img_alteia\dora-fr.png"
+                      data-en-src="img_alteia\dora-en.png"
+                      alt="Schéma représentant le fonctionnement de la plateforme Alteia"
+                      class="img-fluid w-100 rounded js-zoomable"
+                      onerror="
+                        this.replaceWith(
+                          Object.assign(document.createElement('div'), {
+                            className: 'img-placeholder',
+                            innerHTML: 'Concurrent 5',
+                          }),
+                        )
+                      "
+                    />
+                  </div>
+                </div>
+                <div class="col-6 col-md-6">
+                  <div class="competitor-thumb">
+                    <img
+                      src="img_alteia\pres-study-en.png"
+                      data-fr-src="img_alteia\pres_study_fr.png"
+                      data-en-src="img_alteia\pres-study-en.png"
+                      alt="Jumeau numérique d'une plateforme avec détection d'anomalies"
+                      class="img-fluid w-100 rounded js-zoomable"
+                      onerror="
+                        this.replaceWith(
+                          Object.assign(document.createElement('div'), {
+                            className: 'img-placeholder',
+                            innerHTML: 'Concurrent 6',
+                          }),
+                        )
+                      "
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="concurrence"></div>
+          <div class="album py-5">
+            <div class="container">
+              <p class="section-kicker mb-1">Benchmark</p>
+              <h4
+                class="pb-3"
+                id="div_realisation"
+                data-fr="Concurrence"
+                data-en="Competitors"
+              >
+                Competitors
+              </h4>
+              <hr class="custom-hr2" />
+              <br />
+
+              <p
+                class="lead mb-4"
+                data-fr="Voici un pêle-mêle des logiciels observés lors de la veille
+                concurrentielle : outils déjà utilisés par mon équipe,
+                insipiration de bonnes pratiqes et comparaison des performances."
+                data-en="Here is a mix of softwares identified during our competitive intelligence monitoring: tools already used by my team, inspiration from best practice, and a comparison of performance."
+              >
+                Here is a mix of softwares identified during our competitive
+                intelligence monitoring: tools already used by my team,
+                inspiration from best practice, and a comparison of performance.
+              </p>
+
+              <div class="row g-3">
+                <div class="col-6 col-md-6">
+                  <div class="competitor-thumb">
+                    <img
+                      src="img_alteia/concurrent2.png"
+                      alt="Capture d'écran solution concurrente 1"
+                      class="img-fluid w-100 rounded js-zoomable"
+                      onerror="
+                        this.replaceWith(
+                          Object.assign(document.createElement('div'), {
+                            className: 'img-placeholder',
+                            innerHTML: 'Concurrent 1',
+                          }),
+                        )
+                      "
+                    />
+                  </div>
+                </div>
+                <div class="col-6 col-md-6">
+                  <div class="competitor-thumb">
+                    <img
+                      src="img_alteia/concurrent3.png"
+                      alt="Capture d'écran solution concurrente 2"
+                      class="img-fluid w-100 rounded js-zoomable"
+                      onerror="
+                        this.replaceWith(
+                          Object.assign(document.createElement('div'), {
+                            className: 'img-placeholder',
+                            innerHTML: 'Concurrent 2',
+                          }),
+                        )
+                      "
+                    />
+                  </div>
+                </div>
+                <div class="col-6 col-md-6">
+                  <div class="competitor-thumb">
+                    <img
+                      src="img_alteia/concurrent1.png"
+                      alt="Capture d'écran solution concurrente 3"
+                      class="img-fluid w-100 rounded js-zoomable"
+                      onerror="
+                        this.replaceWith(
+                          Object.assign(document.createElement('div'), {
+                            className: 'img-placeholder',
+                            innerHTML: 'Concurrent 3',
+                          }),
+                        )
+                      "
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="resultats"></div>
+          <div class="album py-5">
+            <div class="container">
+              <p
+                class="section-kicker mb-1"
+                data-fr="La conception"
+                data-en="The design"
+              >
+                The design
+              </p>
+              <h4
+                class="pb-3"
+                id="div_realisation"
+                data-fr="Résultats"
+                data-en="Results"
+              >
+                Results
+              </h4>
+              <hr class="custom-hr2" />
+              <br />
+
+              <p
+                class="lead mb-4"
+                data-fr="J'ai commencé par revoir l'architecture de l'information et le parcours utilisateurs sur certaines fonctionnalités."
+                data-en="I began by reviewing the information architecture and the user journey for certain features."
+              >
+                I began by reviewing the information architecture and the user
+                journey for certain features.
+              </p>
+
+              <div class="row g-3">
+                <div class="col-6 col-md-6">
+                  <div class="competitor-thumb">
+                    <img
+                      src="img_alteia\workflow.png"
+                      alt="Schéma représentant le fonctionnement de la plateforme Alteia"
+                      class="img-fluid w-100 rounded js-zoomable"
+                      onerror="
+                        this.replaceWith(
+                          Object.assign(document.createElement('div'), {
+                            className: 'img-placeholder',
+                            innerHTML: 'Concurrent 5',
+                          }),
+                        )
+                      "
+                    />
+                  </div>
+                </div>
+                <div class="col-6 col-md-6">
+                  <div class="competitor-thumb">
+                    <img
+                      src="img_alteia\userflow_en.png"
+                      data-fr-src="img_alteia\userflow_fr.png"
+                      data-en-src="img_alteia\userflow_en.png"
+                      alt="Jumeau numérique d'une plateforme avec détection d'anomalies"
+                      class="img-fluid w-100 rounded js-zoomable"
+                      onerror="
+                        this.replaceWith(
+                          Object.assign(document.createElement('div'), {
+                            className: 'img-placeholder',
+                            innerHTML: 'Concurrent 6',
+                          }),
+                        )
+                      "
+                    />
+                  </div>
+                </div>
+              </div>
+              <br />
+
+              <p
+                class="lead mb-4"
+                data-fr="Après plusieurs phases d'idéations et de wireframing, j'ai conçu des maquettes et prototypes"
+                data-en="After several phases of ideation and wireframing, I designed mock-ups and prototypes"
+              >
+                After several phases of ideation and wireframing, I designed
+                mock-ups and prototypes
+              </p>
+
+              <div class="mb-3 mt-5">
+                <h6
+                  class="mb-3"
+                  data-fr="Gestion des études"
+                  data-en="Study Management"
+                >
+                  Study Management
+                </h6>
+                <div class="before-after">
+                  <div class="flex-fill">
+                    <span
+                      class="badge rounded-pill custom-badge2 mb-2"
+                      data-fr="Avant"
+                      data-en="Before"
+                      >Before</span
+                    >
+                    <img
+                      src="img_alteia/maquette1_en.png"
+                      data-fr-src="img_alteia/maquette1_fr.png"
+                      data-en-src="img_alteia/maquette1_en.png"
+                      alt="Fiche détail avant refonte"
+                      class="img-fluid w-100 rounded js-zoomable"
+                      alt="mauvaise lecture de l'information, obligation d'ouvrir d'autres plugins, mauvaise compréhension des différentes étapes"
+                      onerror="
+                        this.replaceWith(
+                          Object.assign(document.createElement('div'), {
+                            className: 'img-placeholder',
+                            innerHTML: 'Avant',
+                          }),
+                        )
+                      "
+                    />
+                  </div>
+                  <div class="before-after-arrow">↓</div>
+                  <div class="flex-fill">
+                    <span
+                      class="badge rounded-pill custom-badge22 mb-2"
+                      data-fr="Après : sélection des calques"
+                      data-en="After : selecting layers"
+                      >After : selecting layers</span
+                    >
+                    <img
+                      src="img_alteia/maquette1apres_en.png"
+                      data-fr-src="img_alteia/maquette1apres_fr.png"
+                      data-en-src="img_alteia/maquette1apres_en.png"
+                      alt="Fiche détail avant refonte"
+                      alt="Fiche détail après refonte"
+                      class="img-fluid w-100 rounded js-zoomable"
+                      alt="meilleure organisation de l'information, suivi des étapes, toutes les actions se font dans le plugin sans devoir en ouvrir d'autres, sélection d'objets  plus claire et possibilité de zoomer dessus"
+                      onerror="
+                        this.replaceWith(
+                          Object.assign(document.createElement('div'), {
+                            className: 'img-placeholder',
+                            innerHTML: 'Après',
+                          }),
+                        )
+                      "
+                    />
+                  </div>
+                  <p
+                    class="lead mb-4"
+                    data-fr="Bénéfices : les utilisateurs peuvent plus rapidement et simplement trouver les études de leur choix."
+                    data-en="Benefits: users can find the courses they are looking for more quickly and easily."
+                  ></p>
+
+                  <div class="flex-fill">
+                    <span
+                      class="badge rounded-pill custom-badge22 mb-2"
+                      data-fr="Après : sélection des calques"
+                      data-en="After : selecting layers"
+                      >After : selecting layers</span
+                    >
+                    <img
+                      src="img_alteia/maquette1apres2_en.png"
+                      data-fr-src="img_alteia/maquette1apres2_fr.png"
+                      data-en-src="img_alteia/maquette1apres2_en.png"
+                      alt="Fiche détail avant refonte"
+                      alt="Fiche détail après refonte"
+                      class="img-fluid w-100 rounded js-zoomable"
+                      alt="meilleure organisation de l'information, suivi des étapes, toutes les actions se font dans le plugin sans devoir en ouvrir d'autres, sélection d'objets  plus claire et possibilité de zoomer dessus"
+                      onerror="
+                        this.replaceWith(
+                          Object.assign(document.createElement('div'), {
+                            className: 'img-placeholder',
+                            innerHTML: 'Après',
+                          }),
+                        )
+                      "
+                    />
+                  </div>
+                  <p
+                    class="lead mb-4"
+                    data-fr="Bénéfices : moins de place occupée par les panneaux. Déploiement des panneaux en fonction de l'utilisation."
+                    data-en="Benefits: the panels take up less space. The panels can be deployed according to usage."
+                  ></p>
+
+                  <div class="flex-fill">
+                    <span
+                      class="badge rounded-pill custom-badge22 mb-2"
+                      data-fr="Après : personnalisation de la légende "
+                      data-en="After : customising the caption"
+                      >customising the caption</span
+                    >
+                    <img
+                      src="img_alteia/maquette1apres3.png"
+                      alt="Fiche détail avant refonte"
+                      alt="Fiche détail après refonte"
+                      class="img-fluid w-100 rounded js-zoomable"
+                      alt="meilleure organisation de l'information, suivi des étapes, toutes les actions se font dans le plugin sans devoir en ouvrir d'autres, sélection d'objets  plus claire et possibilité de zoomer dessus"
+                      onerror="
+                        this.replaceWith(
+                          Object.assign(document.createElement('div'), {
+                            className: 'img-placeholder',
+                            innerHTML: 'Après',
+                          }),
+                        )
+                      "
+                    />
+                  </div>
+                  <p
+                    class="lead mb-4"
+                    data-fr="Bénéfices : Personnalisation de la carte pour faciliter la consultation et comparaison des études."
+                    data-en="Benefits: The map can be customised to make it easier to view and compare studies."
+                  ></p>
+
+                  
+                  <a
+                class="btn btn-hero-outline rounded-pill px-4"
+                href="https://drive.google.com/file/d/152sd4xpdrLo8d8yE9UX6-a2OQslTzG0Q/view"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-fr="Voir le prototype"
+                data-en="View prototype">
+             </a>
+                </div>
+              </div>
+            </div>
+
+            <div id="conclusion"></div>
+            <div class="album py-5">
+              <div class="container">
+                <p
+                  class="section-kicker mb-1"
+                  data-fr="Bilan"
+                  data-en="Summary"
+                >
+                  Summary
+                </p>
+                <h4
+                  class="pb-3"
+                  id="div_realisation"
+                  data-fr="Ce que ce projet m'a apporté"
+                  data-en="What this project has brought me"
+                >
+                  What this project has brought me
+                </h4>
+                <hr class="custom-hr2" />
+                <br />
+
+                <div class="row g-4">
+                  <div class="col-md-6">
+                    <div class="takeaway-item">
+                      <p
+                        class="mb-0"
+                        data-fr="<span aria-hidden='true'>🙋‍♀️</span><strong>Découverte du métier d'UX / UI Designer</strong> :
+                     C'est grâce à ce stage que j'ai pu découvrir ce merveilleux métier auprès d'un lead UX/UI designer. "
+                        data-en="<span aria-hidden='true'>🙋‍♀️</span> <strong>Discovering the profession of UX/UI Designer</strong>: It was thanks to this internship that I was able to discover this wonderful profession alongside a lead UX/UI designer.""
+                      >
+                        <span aria-hidden="true">🙋‍♀️</span>
+                       
+                      </p>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="takeaway-item">
+                      <p
+                        class="mb-0"
+                        data-fr="<span aria-hidden='true'>🎨</span> <strong>Prise en main du logiciel Figma</strong> "
+                        data-en="<span aria-hidden='true'>🎨</span> <strong>Getting started with Figma software</strong>"
+                      >
+                        
+                      </p>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="takeaway-item">
+                      <p
+                        class="mb-0"
+                        data-fr="<span aria-hidden='true'>💼</span> <strong>Découverte du monde de l'entreprise et de la méthode agile</strong> :
+                      "
+                        data-en="<span aria-hidden='true'>💼</span> <strong>Discovering the world of business and the agile method</strong>"
+                      >
+                       
+                      </p>
+                    </div>
+                  </div>
+                
+                </div>
+              </div>
+            </div>
+            <div
+              class="focus-quote"
+              data-fr=" Pour plus d’informations, n’hésitez pas à me contacter <span aria-hidden='true'>🙂 </span>
+            "
+              data-en=" For further information, please feel free to contact me <span aria-hidden='true'>🙂 </span>"
+            >
+             
+              <span aria-hidden="true">🙂 </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <footer
+          class="d-flex flex-wrap justify-content-between align-items-center py-3 my-4 border-top"
+        >
+          <div class="col-md-8 d-flex align-items-center">
+            <span
+              class="mb-3 mb-md-0 text-body-secondary"
+              data-fr="© Conçu et codé avec <span aria-hidden='true'>❤️</span> par Zoé Ferfaille - zoe.ferfaille@gmail.com"
+              data-en="© Designed and coded with <span aria-hidden='true'>❤️</span> by Zoé Ferfaille - zoe.ferfaille@gmail.com"
+            ></span>
+          </div>
+          <ul class="nav col-md-4 justify-content-end list-unstyled d-flex">
+            <li class="ms-3">
+              <a
+                class="text-body-secondary"
+                href="https://www.linkedin.com/in/zo%C3%A9-ferfaille/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="30"
+                  height="30"
+                  fill="currentColor"
+                  class="bi bi-linkedin"
+                  viewBox="0 0 16 16"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"
+                  />
+                </svg>
+              </a>
+            </li>
+          </ul>
+        </footer>
+      </div>
+    </main>
+
+    <div id="lightbox-overlay" class="lightbox-overlay">
+      <button id="lightbox-close" class="lightbox-close" aria-label="Fermer">
+        &times;
+      </button>
+      <img id="lightbox-img" class="lightbox-img" src="" alt="" />
+      <div class="lightbox-hint">
+        <span class="hint-desktop"
+          >Molette pour zoomer · glisser pour déplacer · double-clic pour
+          réinitialiser</span
+        >
+        <span class="hint-touch"
+          >Pincez pour zoomer · glissez pour déplacer · double-tap pour
+          réinitialiser</span
+        >
+      </div>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        var nameElement = document.querySelector("h1");
+        nameElement.contentEditable = false;
+      });
+
+      const sectionNav = document.getElementById("section-nav");
+      const spacer = document.getElementById("section-nav-spacer");
+      const navbar = document.querySelector(".navbar.fixed-top");
+
+      function updateSectionNav() {
+        const navbarHeight = navbar ? navbar.offsetHeight : 56;
+        const navTop = sectionNav.getBoundingClientRect().top;
+
+        if (!sectionNav.classList.contains("is-fixed")) {
+          // Pas encore fixé : on surveille si on dépasse le menu
+          if (navTop <= navbarHeight) {
+            // On fixe le menu
+            const navHeight = sectionNav.offsetHeight;
+            sectionNav.classList.add("is-fixed");
+            sectionNav.style.position = "fixed";
+            sectionNav.style.top = navbarHeight + "px";
+            sectionNav.style.left = "0";
+            sectionNav.style.right = "0";
+            sectionNav.style.width = "100%";
+            sectionNav.style.padding = "0 12px";
+            spacer.style.display = "block";
+            spacer.style.height = navHeight + "px";
+          }
+        } else {
+          // Déjà fixé : on surveille si le spacer remonte au-dessus de la navbar
+          const spacerTop = spacer.getBoundingClientRect().top;
+          if (spacerTop > navbarHeight) {
+            // On défixe le menu
+            sectionNav.classList.remove("is-fixed");
+            sectionNav.style.position = "";
+            sectionNav.style.top = "";
+            sectionNav.style.left = "";
+            sectionNav.style.right = "";
+            sectionNav.style.width = "";
+            sectionNav.style.padding = "";
+            spacer.style.display = "none";
+            spacer.style.height = "0";
+          }
+        }
+      }
+
+      window.addEventListener("scroll", updateSectionNav);
+
+      // ---------- Reading progress indicator ----------
+      const sectionIds = [
+        "overview",
+        "challenge",
+        "methodologie",
+        "recherche",
+        "concurrence",
+        "resultats",
+        "tests",
+        "conclusion",
+      ];
+      const navLinks = Array.from(
+        document.querySelectorAll("#section-nav .nav-link"),
+      );
+      const segments = Array.from(
+        document.querySelectorAll(
+          "#section-nav-progress-track .progress-segment",
+        ),
+      );
+      const segmentFills = Array.from(
+        document.querySelectorAll(
+          "#section-nav-progress-track .progress-segment-fill",
+        ),
+      );
+
+      // Aligne chaque segment sur la largeur/position réelle de son lien
+      function syncSegmentPositions() {
+        const containerRect = sectionNav.getBoundingClientRect();
+        const gap = 4; // espace visuel entre deux segments, en px
+        navLinks.forEach((link, i) => {
+          const seg = segments[i];
+          if (!seg) return;
+          const linkRect = link.getBoundingClientRect();
+          const left = linkRect.left - containerRect.left + gap / 2;
+          const width = Math.max(linkRect.width - gap, 4);
+          seg.style.left = left + "px";
+          seg.style.width = width + "px";
+        });
+      }
+
+      function updateReadingProgress() {
+        const navbarHeight = navbar ? navbar.offsetHeight : 56;
+        const sectionNavHeight = sectionNav.offsetHeight;
+        const offset = navbarHeight + sectionNavHeight + 10;
+
+        // Position absolue (dans le document) du début de chaque section
+        const tops = sectionIds.map((id) => {
+          const el = document.getElementById(id);
+          return el ? el.getBoundingClientRect().top + window.scrollY : 0;
+        });
+
+        const docHeight = document.documentElement.scrollHeight;
+        const readingLine = window.scrollY + offset;
+
+        segmentFills.forEach((fillEl, i) => {
+          const start = tops[i];
+          const end = i < tops.length - 1 ? tops[i + 1] : docHeight;
+          let pct = ((readingLine - start) / (end - start)) * 100;
+          pct = Math.max(0, Math.min(100, pct));
+          fillEl.style.width = pct + "%";
+        });
+      }
+
+      function refreshProgressBar() {
+        syncSegmentPositions();
+        updateReadingProgress();
+      }
+
+      window.addEventListener("scroll", refreshProgressBar);
+      window.addEventListener("resize", refreshProgressBar);
+      document.addEventListener("DOMContentLoaded", refreshProgressBar);
+      document.addEventListener("portfolio:langchange", refreshProgressBar); // ← la nouvelle ligne
+
+      (function () {
+        const overlay = document.getElementById("lightbox-overlay");
+        const imgEl = document.getElementById("lightbox-img");
+        const closeBtn = document.getElementById("lightbox-close");
+        let scale = 1,
+          posX = 0,
+          posY = 0;
+        let isDragging = false,
+          startX,
+          startY;
+
+        function applyTransform() {
+          imgEl.style.transform = `translate(${posX}px, ${posY}px) scale(${scale})`;
+        }
+        function resetTransform() {
+          scale = 1;
+          posX = 0;
+          posY = 0;
+          applyTransform();
+        }
+        function openLightbox(src, alt) {
+          imgEl.src = src;
+          imgEl.alt = alt || "";
+          resetTransform();
+          overlay.classList.add("is-open");
+          document.body.style.overflow = "hidden";
+        }
+        function closeLightbox() {
+          overlay.classList.remove("is-open");
+          document.body.style.overflow = "";
+        }
+
+        document.querySelectorAll(".js-zoomable").forEach((img) => {
+          img.addEventListener("click", () =>
+            openLightbox(img.currentSrc || img.src, img.alt),
+          );
+        });
+
+        closeBtn.addEventListener("click", closeLightbox);
+        overlay.addEventListener("click", (e) => {
+          if (e.target === overlay) closeLightbox();
+        });
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && overlay.classList.contains("is-open"))
+            closeLightbox();
+        });
+
+        overlay.addEventListener(
+          "wheel",
+          (e) => {
+            e.preventDefault();
+            const delta = e.deltaY < 0 ? 0.15 : -0.15;
+            scale = Math.min(4, Math.max(1, scale + delta));
+            if (scale === 1) {
+              posX = 0;
+              posY = 0;
+            }
+            applyTransform();
+          },
+          { passive: false },
+        );
+
+        imgEl.addEventListener("mousedown", (e) => {
+          if (scale === 1) return;
+          isDragging = true;
+          startX = e.clientX - posX;
+          startY = e.clientY - posY;
+          imgEl.style.cursor = "grabbing";
+        });
+        window.addEventListener("mousemove", (e) => {
+          if (!isDragging) return;
+          posX = e.clientX - startX;
+          posY = e.clientY - startY;
+          applyTransform();
+        });
+        window.addEventListener("mouseup", () => {
+          isDragging = false;
+          imgEl.style.cursor = scale > 1 ? "grab" : "zoom-in";
+        });
+
+        imgEl.addEventListener("dblclick", () => {
+          if (scale === 1) scale = 2;
+          else {
+            resetTransform();
+            return;
+          }
+          applyTransform();
+        });
+
+        // ---------- Support tactile (mobile / tablette) ----------
+        let lastTouchDistance = null;
+        let pinchStartScale = 1;
+        let touchDragging = false;
+        let touchStartX, touchStartY;
+        let lastTapTime = 0;
+
+        function getTouchDistance(touches) {
+          const dx = touches[0].clientX - touches[1].clientX;
+          const dy = touches[0].clientY - touches[1].clientY;
+          return Math.sqrt(dx * dx + dy * dy);
+        }
+
+        imgEl.addEventListener(
+          "touchstart",
+          (e) => {
+            if (e.touches.length === 1) {
+              const now = Date.now();
+              if (now - lastTapTime < 300) {
+                // double-tap : zoome ou réinitialise
+                if (scale === 1) scale = 2;
+                else resetTransform();
+                applyTransform();
+                lastTapTime = 0;
+                return;
+              }
+              lastTapTime = now;
+
+              if (scale > 1) {
+                touchDragging = true;
+                const touch = e.touches[0];
+                touchStartX = touch.clientX - posX;
+                touchStartY = touch.clientY - posY;
+              }
+            } else if (e.touches.length === 2) {
+              touchDragging = false;
+              lastTouchDistance = getTouchDistance(e.touches);
+              pinchStartScale = scale;
+            }
+          },
+          { passive: true },
+        );
+
+        imgEl.addEventListener(
+          "touchmove",
+          (e) => {
+            if (e.touches.length === 1 && touchDragging) {
+              e.preventDefault();
+              const touch = e.touches[0];
+              posX = touch.clientX - touchStartX;
+              posY = touch.clientY - touchStartY;
+              applyTransform();
+            } else if (e.touches.length === 2 && lastTouchDistance) {
+              e.preventDefault();
+              const newDistance = getTouchDistance(e.touches);
+              scale = Math.min(
+                4,
+                Math.max(
+                  1,
+                  pinchStartScale * (newDistance / lastTouchDistance),
+                ),
+              );
+              if (scale === 1) {
+                posX = 0;
+                posY = 0;
+              }
+              applyTransform();
+            }
+          },
+          { passive: false },
+        );
+
+        imgEl.addEventListener("touchend", (e) => {
+          if (e.touches.length < 2) lastTouchDistance = null;
+          if (e.touches.length === 0) touchDragging = false;
+        });
+      })();
+    </script>
+    <script src="assets/js/lang.js"></script>
+    <script src="assets/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

@@ -1,1260 +1,1876 @@
 <!doctype html>
-<html lang="en" data-bs-theme="auto">
-	<head>
-		<!-- Google Tag Manager -->
-		<script async src="https://www.googletagmanager.com/gtag/js?id=G-T4PKC4T6JK"></script>
-		<script>
-		window.dataLayer = window.dataLayer || [];
-		function gtag(){dataLayer.push(arguments);}
-		gtag('js', new Date());
-
-		gtag('config', 'G-T4PKC4T6JK');
-		</script>
-		<script>
-			document.addEventListener("DOMContentLoaded", function() {
-			  document.querySelectorAll(".card").forEach(function(card) {
-				card.addEventListener("click", function() {
-				  let modalId = card.getAttribute("data-bs-target"); // Récupère l'ID du modal lié
-				  gtag('event', 'click_project_card', {
-					'event_category': 'Project',
-					'event_label': modalId
-				  });
-				});
-			  });
-			});
-		  </script>
-		<script src="assets/js/color-modes.js"></script>
-		<meta charset="utf-8">
-		<meta name="viewport" content="width=device-width, initial-scale=1">
-		<meta name="description" content="">
-		<meta name="author" content="Mark Otto, Jacob Thornton, and Bootstrap contributors">
-		<meta name="generator" content="Hugo 0.122.0">
-		<title>Zoé Ferfaille</title>
-		<link rel="icon" href="avatar.png" type="image/png">
-		<link rel="canonical" href="https://getbootstrap.com/docs/5.3/examples/carousel/">
-		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@docsearch/css@3">
-		<link href="assets/dist/css/bootstrap.min.css" rel="stylesheet">
-		<style>
-
-
-			@import "functions";
-			@import "variables";
-			@import "variables-dark";
-
-			.primary-color {
-				color: #014747;
-							}
-			.primary-color:hover {
-				color: #015a5a;
-			}
-
-
-			.custom-hr {
-				border: none; /* Supprime la bordure par défaut */
-				border-top: 2px solid #014747; /* Définit la bordure supérieure avec la couleur primaire */
-
-			}
-			.custom-hr2 {
-				border: none; /* Supprime la bordure par défaut */
-				border-top: 2px solid #3700B3; /* Définit la bordure supérieure avec la couleur primaire */
-
-			}
-			.custom-hr3 {
-				border: none; /* Supprime la bordure par défaut */
-				border-top: 2px solid #FF7597; /* Définit la bordure supérieure avec la couleur primaire */
-
-			}
-			.custom-badge1 {
-				background-color: #cff4fc; /* Couleur de fond */
-				color: #125b6a; /* Couleur du texte */
-				border: 1px solid #abecf9; /* Contour */
-			}
-
-			.custom-badge12 {
-				background-color: #125b6a; /* Couleur de fond */
-				color: #cff4fc; /* Couleur du texte */
-				border: 1px solid #125b6a; /* Contour */
-				box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-			}
-
-			.custom-badge2 {
-				background-color: #F3E8FF; /* Couleur de fond */
-				color: #5F009C; /* Couleur du texte */
-				border: 1px solid  #A75AFD; /* Contour */
-			}
-
-			.custom-badge22 {
-				background-color: #5F009C; /* Couleur de fond */
-				color:#F3E8FF; /* Couleur du texte */
-				border: 1px solid #A75AFD; /* Contour */
-				box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-			}
-
-			[data-bs-theme="dark"] {
-				.custom-hr {
-				border: none; /* Supprime la bordure par défaut */
-				border-top: 2px solid #03DAC6; /* Définit la bordure supérieure avec la couleur primaire */
-
-			}
-			.custom-hr2 {
-				border: none; /* Supprime la bordure par défaut */
-				border-top: 2px solid #BB86FC; /* Définit la bordure supérieure avec la couleur primaire */
-
-			}
-			.purplecard {
-				transition: transform 0.2s, box-shadow 0.3s;
-			}
-
-
-			.purplecard:hover {
-				transform: scale(1.015) translateY(-10px);
-				box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
-				border: 1px solid #BB86FC;
-			}
-
-
-				.primary-color:hover{
-					color : #01ecd5;
-				}
-				.primary-color {
-					color : #03DAC6;
-					border : #03DAC6;
-				}
-				.custom-badge1 {
-					background-color: #032830; /* Couleur de fond pour dark mode */
-					color:  #6edff6; /* Couleur du texte pour dark mode */
-					border: 1px solid  #076578; /* Contour pour dark mode */
-				}
-				.custom-badge12 {
-					background-color: #6edff6; /* Couleur de fond pour dark mode */
-					color:  #032830; /* Couleur du texte pour dark mode */
-					border: 1px solid  #076578; /* Contour pour dark mode */
-				}
-				.custom-badge2 {
-				background-color: #2C004A; /* Couleur de fond */
-				color: #E4B3FF; /* Couleur du texte */
-				border: 1px solid  #BB86FC; /* Contour */
-				}
-
-				.custom-badge22 {
-					background-color: #E4B3FF ; /* Couleur de fond */
-					color: #2C004A; /* Couleur du texte */
-					border: 1px solid #E4B3FF; /* Contour */
-					box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-				}
-
-				.btn-bd-primary
-					{
-						--bd-violet-bg: #bb86fc;
-						--bd-violet-rgb: 112.520718, 44.062154, 249.437846;
-						--bs-btn-font-weight: 600;
-						--bs-btn-color: var(--bs-dark);
-						--bs-btn-bg: var(--bd-violet-bg);
-						--bs-btn-border-color: var(--bd-violet-bg);
-						--bs-btn-hover-color: var(--bs-dark);
-						--bs-btn-hover-bg: #a668f2;
-						--bs-btn-hover-border-color: #a668f2;
-						--bs-btn-focus-shadow-rgb: var(--bd-violet-rgb);
-						--bs-btn-active-color: var(--bs-btn-hover-color);
-						--bs-btn-active-bg: #c4a1f0;
-						--bs-btn-active-border-color: #c4a1f0;
-					}
-
-					.skills-badge {
-						font-size: 0.9rem;
-						padding: 0.5rem 1rem;
-						color: #014747; /* Default text color for all badges */
-						background-color: #f5ffff;
-
-					}
-			}
-
-			.card-img-top {
-				max-height: 400px; /* Remplace 200px par la hauteur maximale souhaitée */
-				max-width: 300px;
-				display: block;
-				margin-left: auto;
-				margin-right: auto;
-				margin-top: auto;
-			}
-
-			.bluecard {
-				transition: transform 0.2s, box-shadow 0.3s;
-			}
-
-
-			.bluecard:hover {
-				transform: scale(1.015) translateY(-10px);
-				box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
-				border: 1px solid #6edff6;
-			}
-
-			.purplecard {
-				transition: transform 0.2s, box-shadow 0.3s;
-			}
-
-
-			.purplecard:hover {
-				transform: scale(1.015) translateY(-10px);
-				box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
-				border: 1px solid #3700B3;
-			}
-
-
-
-			.bd-placeholder-img
-			{
-				font-size: 1.125rem;
-				text-anchor: middle;
-				-webkit-user-select: none;
-				-moz-user-select: none;
-				user-select: none;
-			}
-
-			@media (min-width: 768px)
-			{
-				.bd-placeholder-img-lg
-				{
-					font-size: 3.5rem;
-				}
-			}
-
-			.b-example-divider
-			{
-				width: 100%;
-				height: 3rem;
-				background-color: rgba(0, 0, 0, .1);
-				border: solid rgba(0, 0, 0, .15);
-				border-width: 1px 0;
-				box-shadow: inset 0 .5em 1.5em rgba(0, 0, 0, .1), inset 0 .125em .5em rgba(0, 0, 0, .15);
-			}
-
-			.b-example-vr
-			{
-				flex-shrink: 0;
-				width: 1.5rem;
-				height: 100vh;
-			}
-
-			.bi
-			{
-				vertical-align: -.125em;
-				fill: currentColor;
-			}
-
-			.nav-scroller
-			{
-				position: relative;
-				z-index: 2;
-				height: 2.75rem;
-				overflow-y: hidden;
-			}
-
-			.nav-scroller .nav
-			{
-				display: flex;
-				flex-wrap: nowrap;
-				padding-bottom: 1rem;
-				margin-top: -1px;
-				overflow-x: auto;
-				text-align: center;
-				white-space: nowrap;
-				-webkit-overflow-scrolling: touch;
-			}
-
-			.btn-bd-primary
-			{
-				--bd-violet-bg: #6200ee;
-				--bd-violet-rgb: 112.520718, 44.062154, 249.437846;
-				--bs-btn-font-weight: 600;
-				--bs-btn-color: var(--bs-white);
-				--bs-btn-bg: var(--bd-violet-bg);
-				--bs-btn-border-color: var(--bd-violet-bg);
-				--bs-btn-hover-color: var(--bs-white);
-				--bs-btn-hover-bg: #720dfe;
-				--bs-btn-hover-border-color: #720dfe;
-				--bs-btn-focus-shadow-rgb: var(--bd-violet-rgb);
-				--bs-btn-active-color: var(--bs-btn-hover-color);
-				--bs-btn-active-bg: #4b03b0;
-				--bs-btn-active-border-color: #4b03b0;
-			}
-
-			.bd-mode-toggle
-			{
-				z-index: 2000;
-			}
-
-			.bd-mode-toggle .dropdown-menu .active .bi
-			{
-				display: block !important;
-			}
-
-			#cursor
-			{
-				animation: blink 1s infinite;
-			}
-
-			@keyframes blink
-			{
-				50%
-				{
-					opacity: 0;
-				}
-			}
-
-			.skills-badge-container {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-			}
-
-
-			.skills-badge {
-						font-size: 0.9rem;
-						padding: 0.5rem 1rem;
-						color: #f5ffff; /* Default text color for all badges */
-						background-color: #014747;
-
-					}
-
-
-
-		</style>
-		<style>
-			#pdf-viewer
-			{
-				width: 100%;
-			}
-		</style>
-		<!-- Custom styles for this template -->
-		<link href="carousel.css" rel="stylesheet">
-	</head>
-	<body>
-
-		<svg xmlns="http://www.w3.org/2000/svg" class="d-none">
-			<symbol id="check2" viewBox="0 0 16 16">
-				<path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"/>
-			</symbol>
-			<symbol id="circle-half" viewBox="0 0 16 16">
-				<path d="M8 15A7 7 0 1 0 8 1v14zm0 1A8 8 0 1 1 8 0a8 8 0 0 1 0 16z"/>
-			</symbol>
-			<symbol id="moon-stars-fill" viewBox="0 0 16 16">
-				<path d="M6 .278a.768.768 0 0 1 .08.858 7.208 7.208 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277.527 0 1.04-.055 1.533-.16a.787.787 0 0 1 .81.316.733.733 0 0 1-.031.893A8.349 8.349 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.752.752 0 0 1 6 .278z"/>
-				<path d="M10.794 3.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217 0 0 1 0 .412l-1.162.387a1.734 1.734 0 0 0-1.097 1.097l-.387 1.162a.217.217 0 0 1-.412 0l-.387-1.162A1.734 1.734 0 0 0 9.31 6.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387a1.734 1.734 0 0 0 1.097-1.097l.387-1.162zM13.863.099a.145.145 0 0 1 .274 0l.258.774c.115.346.386.617.732.732l.774.258a.145.145 0 0 1 0 .274l-.774.258a1.156 1.156 0 0 0-.732.732l-.258.774a.145.145 0 0 1-.274 0l-.258-.774a1.156 1.156 0 0 0-.732-.732l-.774-.258a.145.145 0 0 1 0-.274l.774-.258c.346-.115.617-.386.732-.732L13.863.1z"/>
-			</symbol>
-			<symbol id="sun-fill" viewBox="0 0 16 16">
-				<path d="M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0zm0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13zm8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5zM3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8zm10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0zm-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0zm9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707zM4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708z"/>
-			</symbol>
-			<symbol id="language-change" viewBox="0 0 16 16">
-				<path d="M4.545 6.714 4.11 8H3l1.862-5h1.284L8 8H6.833l-.435-1.286zm1.634-.736L5.5 3.956h-.049l-.679 2.022z"/>
-				<path d="M0 2a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v3h3a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-3H2a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h7a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1zm7.138 9.995q.289.451.63.846c-.748.575-1.673 1.001-2.768 1.292.178.217.451.635.555.867 1.125-.359 2.08-.844 2.886-1.494.777.665 1.739 1.165 2.93 1.472.133-.254.414-.673.629-.89-1.125-.253-2.057-.694-2.82-1.284.681-.747 1.222-1.651 1.621-2.757H14V8h-3v1.047h.765c-.318.844-.74 1.546-1.272 2.13a6 6 0 0 1-.415-.492 2 2 0 0 1-.94.31"/>
-			</symbol>
-		</svg>
-		<div class="dropdown position-fixed bottom-0 end-0 mb-3 me-3 ">
-			<div class="btn-toolbar" role="toolbar" aria-label="Toolbar with button groups">
-				<button class="btn btn-bd-primary py-2 dropdown-toggle d-flex align-items-center"id="bd-theme"type="button"aria-expanded="false"data-bs-toggle="dropdown"aria-label="Toggle theme (auto)">
-					<svg class="bi my-1 theme-icon-active" width="1em" height="1em">
-						<use href="#circle-half"></use>
-					</svg>
-					<span class="visually-hidden" id="bd-theme-text">Toggle theme</span>
-				</button>
-				<ul class="dropdown-menu dropdown-menu-end shadow" aria-labelledby="bd-theme-text">
-					<li>
-						<button type="button" class="dropdown-item d-flex align-items-center" data-bs-theme-value="light" aria-pressed="false">
-							<svg class="bi me-2 opacity-50" width="1em" height="1em">
-								<use href="#sun-fill"></use>
-							</svg>
-							Light
-							<svg class="bi ms-auto d-none" width="1em" height="1em">
-								<use href="#check2"></use>
-							</svg>
-						</button>
-					</li>
-					<li>
-						<button type="button" class="dropdown-item d-flex align-items-center" data-bs-theme-value="dark" aria-pressed="false">
-							<svg class="bi me-2 opacity-50" width="1em" height="1em">
-								<use href="#moon-stars-fill"></use>
-							</svg>
-							Dark
-							<svg class="bi ms-auto d-none" width="1em" height="1em">
-								<use href="#check2"></use>
-							</svg>
-						</button>
-					</li>
-					<li>
-						<button type="button" class="dropdown-item d-flex align-items-center active" data-bs-theme-value="auto" aria-pressed="true">
-							<svg class="bi me-2 opacity-50" width="1em" height="1em">
-								<use href="#circle-half"></use>
-							</svg>
-							Auto
-							<svg class="bi ms-auto d-none" width="1em" height="1em">
-								<use href="#check2"></use>
-							</svg>
-						</button>
-					</li>
-				</ul>
-				&nbsp;
-				<button class="btn btn-bd-primary py-2 dropdown-toggle d-flex align-items-center"id="language"type="button"aria-expanded="false"data-bs-toggle="dropdown"aria-label="Toggle language (auto)">
-					<svg class="bi my-1 theme-icon-active" width="1em" height="1em">
-						<use href="#language-change"></use>
-					</svg>
-					<span class="visually-hidden" id="bd-theme-text">Toggle language</span>
-				</button>
-				<ul class="dropdown-menu dropdown-menu-end shadow" >
-					<li><button type="button" class="dropdown-item d-flex align-items-center" onclick="changeLanguage('fr')">Français</button></li>
-					<li><button type="button" class="dropdown-item d-flex align-items-center" onclick="changeLanguage('en')">English</button></li>
-					<li></li>
-				</ul>
-			</div>
-		</div>
-		<header data-bs-theme="dark">
-			<nav class="navbar navbar-expand-md navbar-dark fixed-top bg-dark">
-				<div class="container-fluid">
-					<a class="navbar-brand" href="#">Zoé Ferfaille</a>
-					<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
-					<div class="collapse navbar-collapse" id="navbarCollapse">
-						<ul class="navbar-nav me-auto mb-2 mb-md-0" id="menu">
-							<li class="nav-item"><a class="nav-link" aria-current="page" href="#">About</a></li>
-							
-							<li class="nav-item"><a class="nav-link"  href="#realisations">Projects</a></li>
-							<li class="nav-item"><a class="nav-link"  href="#competences">Skills</a></li>
-							<li class="nav-item"><a class="nav-link" href="#education">Education</a></li>
-						</ul>
-						<div class="col-md-3 text-end">
-							<a href="https://www.linkedin.com/in/zo%C3%A9-ferfaille/" target="_blank">
-								<button type="button" class="btn btn-outline-light me-2">
-									<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-linkedin" viewBox="0 0 16 16">
-										<path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/>
-									</svg>
-								</button>
-							</a>
-							<a id="lien_cv" href="https://drive.google.com/file/d/1PXv8c2HFoS4CZyTtA7VOzibhpSYrZxKm/view?usp=sharing"><button type="button" class="btn btn-light" id="bouton_cv">View CV</button></a>
-						</div>
-					</div>
-				</div>
-			</nav>
-		</header>
-
-
-		<main>
-			<br>
-			<div class="container my-5">
-				<div class="p-5 text-center bg-body-tertiary rounded-3">
-					<img class="d-block mx-auto mb-4" src="avatar.png" alt="" width="150" height="150">
-					<h1 class="text-body-emphasis">Zoé Ferfaille</h1>
-					<h3 id="soustitre">UX/UI Designer in GIS and Visual Artificial Intelligence <span id="cursor">|</span></h3>
-					<br>
-					<p class="col-lg-10 mx-auto fs-5 text-muted" id="presentations">
-						Passionate about cognitive science and technology, I chose to attend an engineering school specializing in cognitive science, where I focused on UX Design.
-						</br>
-						</br>
-						I discovered Geographic Information Systems during my end-of-studies internship at
-						<a href="https://alteia.com/" target="_blank"  class="primary-color">Alteia</a>, a company specializing in visual artificial intelligence. I was then able to specialize in this field while working at TotalEnergies as a UX Designer within the Geospatial team.
-						</br>
-						</br>
-						Today, I am looking for a new opportunity in the field of software engineering or artificial intelligence, so that I can continue to design intuitive, high-performance user-centered interfaces.
-
-					</p>
-				</div>
-			</div>
-
-			
-
-				
-
-			<div class="b-example-divider"></div>
-			<div id="realisations"></div>
-			<div class="album py-5 ">
-				<div class="container">
-					<h2 class="pb-3" id="div_realisation">Projects</h2>
-
-					<h5 class="d-inline-block mb-1 pt-3" id="titre_section1"> Professional projects </h5>
-					<hr  class="custom-hr2"> <br>
-					<div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-3">
-
-
-
-						<div class="col">
-							<div class="card shadow-sm purplecard" data-bs-toggle="modal" data-bs-target="#Total">
-								<img src="geospatial.png" class="img-fluid bd-placeholder-img card-img-top" alt="...">
-								<div class="card-body">
-									<h4 class="card-title" py-1 id="titreTotal">How to improve the user experience of a GIS platform </br> </br></h4>
-									<div class="container-md gap-1 py-2">
-										<span class="badge rounded-pill custom-badge22">Profession</span>
-										<span class="badge rounded-pill custom-badge2">UxDesign</span>
-										<span class="badge rounded-pill custom-badge2">Layout</span>
-										<span class="badge rounded-pill custom-badge2">Figma</span>
-										<span class="badge rounded-pill custom-badge2">GIS</span>
-									</div>
-								</div>
-							</div>
-						</div>
-						<div class="modal fade" id="Total" tabindex="-1" aria-labelledby="TotalLabel" aria-hidden="true">
-							<div class="modal-dialog modal-xl modal-dialog-scrollable">
-								<div class="modal-content">
-									<div class="modal-header">
-										<h1 class="modal-title fs-5" id="TotalLabel">UX Design for a GIS platform </h1>
-										<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-									</div>
-									<div class="modal-body">
-										<img src="total.png" class="img-fluid" alt="..." id="presTotal">
-									</div>
-									<div class="modal-footer d-flex justify-content-center gap-2">
-
-									</div>
-								</div>
-							</div>
-						</div>
-
-						<div class="col">
-							<div class="card shadow-sm purplecard" data-bs-toggle="modal" data-bs-target="#Stage3Modal">
-								<img src="Map.png" class="img-fluid bd-placeholder-img card-img-top" alt="...">
-								<div class="card-body">
-									<h4 class="card-title" py-1 id="titreStage3">How to simplify navigation within a visual AI tool with UX ? </br> </br></h4>
-									<div class="container-md gap-1 py-2">
-										<span class="badge rounded-pill custom-badge22">Internship</span>
-										<span class="badge rounded-pill custom-badge2">UxDesign</span>
-										<span class="badge rounded-pill custom-badge2">Layout</span>
-										<span class="badge rounded-pill custom-badge2">Figma</span>
-										<span class="badge rounded-pill custom-badge2">VisualIA</span>
-									</div>
-								</div>
-							</div>
-						</div>
-						<div class="modal fade" id="Stage3Modal" tabindex="-1" aria-labelledby="Stage3ModalLabel" aria-hidden="true">
-							<div class="modal-dialog modal-xl modal-dialog-scrollable">
-								<div class="modal-content">
-									<div class="modal-header">
-										<h1 class="modal-title fs-5" id="Stage3ModalLabel">Final year internship - UX Design for a visual AI platform </h1>
-										<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-									</div>
-									<div class="modal-body">
-										<img src="stage3EN.png" class="img-fluid" alt="..." id="presStage3">
-									</div>
-									<div class="modal-footer d-flex justify-content-center gap-2">
-										<a href="https://drive.google.com/file/d/152sd4xpdrLo8d8yE9UX6-a2OQslTzG0Q/view?usp=sharing" target="_blank">
-											<button class="btn btn-light rounded-pill px-4 btn-md" type="button" id="btn1Stage3">Mockup demo</button>
-										</a>
-									</div>
-								</div>
-							</div>
-						</div>
-
-						<div class="col">
-							<div class="card shadow-sm purplecard" data-bs-toggle="modal" data-bs-target="#CosmyModal">
-								<img src="cosmy_picture.png" class="img-fluid bd-placeholder-img card-img-top" alt="...">
-								<div class="card-body">
-									<h4 class="card-title" py-1 id="titreCosmy">Cosmy : the redesigned event experience </br> </br></h4>
-									<div class="container-md gap-1 py-2">
-										<span class="badge rounded-pill custom-badge22">Volunteering</span>
-										<span class="badge rounded-pill custom-badge2">UxDesign</span>
-										<span class="badge rounded-pill custom-badge2">App</span>
-										<span class="badge rounded-pill custom-badge2">Figma</span>
-										<span class="badge rounded-pill custom-badge2">Events</span>
-									</div>
-								</div>
-							</div>
-						</div>
-						<div class="modal fade" id="CosmyModal" tabindex="-1" aria-labelledby="CosmyModalLabel" aria-hidden="true">
-							<div class="modal-dialog modal-xl modal-dialog-scrollable">
-								<div class="modal-content">
-									<div class="modal-header">
-										<h1 class="modal-title fs-5" id="CosmyModalLabel">Volunteering work : Design a unique event app</h1>
-										<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-									</div>
-									<div class="modal-body">
-										<img src="cosmy.png" class="img-fluid" alt="..." id="presCosmy">
-									</div>
-									<div class="modal-footer d-flex justify-content-center gap-2">
-
-									</div>
-								</div>
-							</div>
-						</div>
-
-
-					</div>
-					<br><br>
-
-					<h5 class="d-inline-block mb-1" id="titre_section2" > School projects </h5>
-					<hr class="border border-info border-10 opacity-50"> <br>
-
-						<div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-3">
-
-
-							<div class="col">
-								<div class="card shadow-sm bluecard" data-bs-toggle="modal" data-bs-target="#PFEModal">
-									<img src="ammenagement.png" class="img-fluid bd-placeholder-img card-img-top" alt="...">
-									<div class="card-body">
-										<h4 class="card-title"py-1 id="titrePFE">How do you adopt a UX approach to the design of a third-location facility ?</h4>
-										<div class="container-md  gap-1  py-2">
-											<span class="badge rounded-pill custom-badge12">Project</span>
-
-
-											<span class="badge rounded-pill custom-badge1">UserCenteredDesign</span>
-											<span class="badge rounded-pill custom-badge1">ProjectManagement</span>
-										</div>
-									</div>
-								</div>
-							</div>
-							<div class="modal fade" id="PFEModal" tabindex="-1" aria-labelledby="PFEModalLabel" aria-hidden="true">
-								<div class="modal-dialog modal-xl modal-dialog-scrollable">
-									<div class="modal-content">
-										<div class="modal-header">
-											<h1 class="modal-title fs-5" id="PFEModalLabel">Site design</h1>
-											<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-										</div>
-										<div class="modal-body">
-											<img src="PFEEN.png" class="img-fluid" alt="..." id="presPFE">
-										</div>
-										<div class="modal-footer d-flex justify-content-center gap-2">
-											<a href="https://www.figma.com/file/RMNusMgF5qxZjCdjs4CX8m/Projet-Tiers-Lieu?type=whiteboard&node-id=0%3A1&t=EE5mgDzkJzaRyNGc-1&fuid=1073974968566663033" target="_blank"><button class="btn btn-light rounded-pill px-4 btn-md" type="button" id="btn1PFE">Project</button></a>
-											<a href="https://www.figma.com/exit?url=https%3A%2F%2Fdrive.google.com%2Ffile%2Fd%2F1KperriPo8g0gwnQiUGxf1hxWivOD_2M7%2Fview%3Fusp%3Dsharing" target="_blank"><button class="btn btn-light rounded-pill px-4 btn-md" type="button" id="btn2PFE">Mockups</button></a>
-											<a href="https://www.figma.com/file/RMNusMgF5qxZjCdjs4CX8m/Projet-Tiers-Lieu?type=whiteboard&node-id=204-266&t=Xrj0Z6lD5II0GkG7-4&fuid=1073974968566663033" target="_blank"><button class="btn btn-light rounded-pill px-4 btn-md" type="button" id="btn3PFE">User Documentation</button></a>
-										</div>
-									</div>
-								</div>
-							</div>
-							<div class="col">
-								<div class="card shadow-sm bluecard" data-bs-toggle="modal" data-bs-target="#STAPSModal">
-									<img src="cardStaps.png" class="img-fluid bd-placeholder-img card-img-top" alt="...">
-									<div class="card-body">
-										<h4 class="card-title" py-1 id="titreSTAPS">From user research to the design of a better health app </h4> <br>
-										<div class="container-md  gap-1  py-2">
-											<span class="badge rounded-pill custom-badge12">Project</span>
-											<span class="badge rounded-pill custom-badge1">UxDesign</span>
-											<span class="badge rounded-pill custom-badge1">Layout</span>
-											<span class="badge rounded-pill custom-badge1">Figma</span>
-											<span class="badge rounded-pill custom-badge1">Well-being</span>
-
-										</div>
-
-									</div>
-								</div>
-							</div>
-							<div class="modal fade" id="STAPSModal" tabindex="-1" aria-labelledby="STAPSModalLabel" aria-hidden="true">
-								<div class="modal-dialog modal-xl modal-dialog-scrollable">
-									<div class="modal-content">
-										<div class="modal-header">
-											<h1 class="modal-title fs-5" id="STAPSModalLabel">Mobile application design</h1>
-											<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-										</div>
-										<div class="modal-body">
-											<img src="STAPSEN.png" class="img-fluid" alt="..." id="presSTAPS">
-										</div>
-										<div class="modal-footer d-flex justify-content-center gap-2">
-											<a href="https://drive.google.com/file/d/1XgYVnuXMI8bGvQpPUKbSXmVnAzncejpi/view" target="_blank"><button class="btn btn-light rounded-pill px-4 btn-md" type="button" id="btn1STAPS">Project</button></a>
-											<a href="https://www.figma.com/file/yyG36a0l03TIRzFcMPRsoT/[ENSC-x-STAPS]-Maquette?type=design&mode=design&t=kUDfDYgdxDONMUjD-0" target="_blank"><button class="btn btn-light rounded-pill px-4 btn-md" type="button" id="btn2STAPS">Mockups</button></a>
-										</div>
-									</div>
-								</div>
-							</div>
-
-							<div class="col">
-								<div class="card shadow-sm bluecard" data-bs-toggle="modal" data-bs-target="#TRIModal">
-									<img src="cardTriCarte.png" class="img-fluid bd-placeholder-img card-img-top" alt="...">
-									<div class="card-body">
-										<h4 class="card-title py-1" id="titreTRI">Optimized game search thanks to intuitive organization</h4> <br>
-										<div class="container-md  gap-1  py-2">
-											<span class="badge rounded-pill custom-badge12">Project</span>
-											<span class="badge rounded-pill custom-badge1">Python</span>
-											<span class="badge rounded-pill custom-badge1">UserCenteredDesign</span>
-										</div>
-									</div>
-								</div>
-							</div>
-
-							<div class="modal fade" id="TRIModal" tabindex="-1" aria-labelledby="TRIModalLabel" aria-hidden="true">
-								<div class="modal-dialog modal-xl  modal-dialog-scrollable">
-									<div class="modal-content">
-										<div class="modal-header">
-											<h1 class="modal-title fs-5" id="TRIModalLabel">Organizing application content</h1>
-											<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-										</div>
-										<div class="modal-body">
-											<img src="TRIEN.png" class="img-fluid" alt="..." id="presTRI">
-										</div>
-										<div class="modal-footer d-flex justify-content-center gap-2">
-
-										</div>
-									</div>
-								</div>
-							</div>
-
-
-							<div class="col">
-								<div class="card shadow-sm bluecard" data-bs-toggle="modal" data-bs-target="#TERModal">
-									<img src="cardTER.png" class="img-fluid bd-placeholder-img card-img-top" alt="...">
-									<div class="card-body">
-										<h4 class="card-title py-1" id="titreTER">What impact does image quality have on perception in a 3D environment ?</h4>
-										<div class="container-md  gap-1  py-2">
-											<span class="badge rounded-pill custom-badge12">Project</span>
-											<span class="badge rounded-pill custom-badge1">Research</span>
-											<span class="badge rounded-pill custom-badge1">CognitiveScience</span>
-											<span class="badge rounded-pill custom-badge1">PerceptionMotricity</span>
-											<span class="badge rounded-pill custom-badge1">LaTeX</span>
-											<span class="badge rounded-pill custom-badge1">RStudio</span>
-										</div>
-
-									</div>
-								</div>
-							</div>
-							<div class="modal fade" id="TERModal" tabindex="-1" aria-labelledby="TERModalLabel" aria-hidden="true">
-								<div class="modal-dialog modal-xl  modal-dialog-scrollable">
-									<div class="modal-content">
-										<div class="modal-header">
-											<h1 class="modal-title fs-5" id="TERModalLabel">Perception of objects in a 3D environment</h1>
-											<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-										</div>
-										<div class="modal-body">
-											<img src="TEREN.png" class="img-fluid" alt="..." id="presTER">
-										</div>
-										<div class="modal-footer d-flex justify-content-center gap-2">
-											<a href="https://drive.google.com/file/d/1C6zXEQsYeUnD4hx28ypI33Q-h9xz6Jac/view" target="_blank"><button class="btn btn-light rounded-pill px-4 btn-md" type="button" id="btn1TER">Report</button></a>
-										</div>
-									</div>
-								</div>
-							</div>
-
-							<div class="col">
-								<div class="card shadow-sm bluecard" data-bs-toggle="modal" data-bs-target="#Stage2Modal">
-									<img src="cardStage2.png" class="img-fluid bd-placeholder-img card-img-top" alt="...">
-									<div class="card-body">
-										<h4 class="card-title py-1" id="titreStage2">What happens physiologically when we enjoy food ? <br> <br></h4>
-										<div class="container-md  gap-1  py-2">
-											<span class="badge rounded-pill custom-badge12">Internship</span>
-											<span class="badge rounded-pill custom-badge1">Research</span>
-											<span class="badge rounded-pill custom-badge1">FoodScience</span>
-											<span class="badge rounded-pill custom-badge1">Immersion</span>
-											<span class="badge rounded-pill custom-badge1">Psycho</span>
-											<span class="badge rounded-pill custom-badge1">Python</span>
-											<span class="badge rounded-pill custom-badge1">RStudio</span>
-										</div>
-
-									</div>
-								</div>
-							</div>
-							<div class="modal fade" id="Stage2Modal" tabindex="-1" aria-labelledby="Stage2ModalLabel" aria-hidden="true">
-								<div class="modal-dialog modal-xl  modal-dialog-scrollable">
-									<div class="modal-content">
-										<div class="modal-header">
-											<h1 class="modal-title fs-5" id="Stage2ModalLabel">Second year placement - Research into eating behavior</h1>
-											<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-										</div>
-										<div class="modal-body">
-											<img src="stage2EN.png" class="img-fluid" alt="..." id="presStage2">
-										</div>
-										<div class="modal-footer d-flex justify-content-center gap-2">
-											<a href="https://docs.google.com/document/d/1ZViDLfTyY3a9MSZ0Gjz8YBHy8ijyGiYGfdVEjjE9QxQ/edit#heading=h.okyee39b0t99" target="_blank"><button class="btn btn-light rounded-pill px-4 btn-md" type="button" id="btn1Stage2">Report</button></a>
-										</div>
-									</div>
-								</div>
-							</div>
-
-							<div class="col">
-								<div class="card shadow-sm bluecard" data-bs-toggle="modal" data-bs-target="#Stage1Modal" >
-									<img src="caardStage1.png" class="img-fluid bd-placeholder-img card-img-top" alt="...">
-									<div class="card-body">
-										<h4 class="card-title py-1" id="titreStage1">OpenBCI headset demonstrator <br> <br><br></h4>
-										<div class="container-md  gap-1  py-2">
-											<span class="badge rounded-pill custom-badge12">Internship</span>
-											<span class="badge rounded-pill custom-badge1">Research</span>
-											<span class="badge rounded-pill custom-badge1">CognitiveScience</span>
-											<span class="badge rounded-pill custom-badge1">Python</span>
-											<span class="badge rounded-pill custom-badge1">EEG</span>
-										</div>
-
-									</div>
-								</div>
-							</div>
-							<div class="modal fade" id="Stage1Modal" tabindex="-1" aria-labelledby="Stage1ModalLabel" aria-hidden="true">
-								<div class="modal-dialog modal-xl  modal-dialog-scrollable">
-									<div class="modal-content">
-										<div class="modal-header">
-											<h1 class="modal-title fs-5" id="Stage1ModalLabel">OpenBCI headset demonstrator</h1>
-											<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-										</div>
-										<div class="modal-body">
-											<img src="stage1EN.png" class="img-fluid" alt="..." id="presStage1">
-										</div>
-										<div class="modal-footer d-flex justify-content-center gap-2">
-											<a href="https://docs.google.com/document/u/1/d/1Fok7RhiAk4yhXiB-a9YoCXeTK-VQ9idydssgww2hLZg/edit?usp=sharing" target="_blank"><button class="btn btn-light rounded-pill px-4 btn-md" type="button" id="btn1Stage1">Report</button></a>
-											<a href="https://drive.google.com/drive/u/1/folders/1jE4TlQ1Rp05i5V8IjfysHxpT27hdH5DL" target="_blank"><button class="btn btn-light rounded-pill px-4 btn-md" type="button" id="btn2Stage1">Demonstrator Code</button></a>
-										</div>
-									</div>
-								</div>
-							</div>
-						</div>
-
-					</div>
-				</div>
-			<div>
-
-
-			
-
-
-
-
-
-				<div class="b-example-divider"></div>
-				<div id="competences"></div>
-				<div class="container px-4 py-5">
-					<h2 class="pb-2" id="div_competences">Skills</h2>
-					<hr  class="custom-hr"> <br> <br>
-					<div class="row g-5 py-4 row-cols-1 row-cols-lg-3">
-
-						<div class="col d-flex align-items-start">
-
-							<div>
-								<h3 class="fs-3" id="colonneUX">Human factors </h3> <br>
-								<div class="skills-badge-container" id="menu_UX">
-									<span class="badge skills-badge html">User-Centered Design</span>
-									<span class="badge skills-badge html">UX - UI Design</span>
-									<span class="badge skills-badge html">Mockup - Figma</span>
-									<span class="badge skills-badge html">HMI Design</span>
-									<span class="badge skills-badge html">Project Management</span>
-									<span class="badge skills-badge html">Accessibility</span>
-									<span class="badge skills-badge html">Agile methodology</span>
-
-								</div>
-							</div>
-						</div>
-
-						<div class="col d-flex align-items-start">
-
-							<div>
-								<h3 class="fs-3" id="colonneInfo">Computing science </h3> <br>
-
-								<div class="skills-badge-container">
-									<span class="badge skills-badge html">Python</span>
-									<span class="badge skills-badge html">C#</span>
-									<span class="badge skills-badge html">HTML5</span>
-									<span class="badge skills-badge html">CSS</span>
-									<span class="badge skills-badge html">Javascript</span>
-									<span class="badge skills-badge html">PHP</span>
-									<span class="badge skills-badge html">SQL</span>
-									<span class="badge skills-badge html">Kotlin</span>
-
-
-								</div>
-							</div>
-						</div>
-
-						<div class="col d-flex align-items-start">
-							<div>
-								<h3 class="fs-3" id="colonneTools" >Tools</h3> <br>
-								<div class="skills-badge-container" id="menuSoftSkills">
-									<span class="badge skills-badge html">Figma</span>
-									<span class="badge skills-badge html">AdobeXD</span>
-									<span class="badge skills-badge html">Canva</span>
-									<span class="badge skills-badge html">GitHub</span>
-									<span class="badge skills-badge html">Jira</span>
-									<span class="badge skills-badge html">PowerBI</span>
-								</div>
-							</div>
-						</div>
-					</div>
-					<br><br><br>
-
-					<h2 class="pb-2" id="div_competences2">But also...</h2>
-					<hr  class="custom-hr"> <br> <br>
-					<div class="row g-5 py-4 row-cols-1 row-cols-lg-4">
-						<div class="col d-flex align-items-start">
-							<div>
-								<h3 class="fs-3" id="softskill1">Always curious</h3>
-								<p id="softskilldescription1">As the size of my bucket list shows !<br>Tell me what interests you and I'll be interested.</p>
-							</div>
-						</div>
-
-						<div class="col d-flex align-items-start">
-
-							<div>
-								<h3 class="fs-3" id="softskill2">Resourceful</h3>
-								<p id="softskilldescription2">Like MacGyver, when a challenge comes up, I already have a solution (or three). My creativity has no limits.</p>
-
-							</div>
-						</div>
-
-						<div class="col d-flex align-items-start">
-							<div>
-								<h3 class="fs-3" id="softskill3">Sensitive</h3>
-								<p id="softskilldescription3">Whether in one of my violin concert or in interviews, I manage to capture the emotions of my listeners.</p>
-
-							</div>
-						</div>
-
-						<div class="col d-flex align-items-start">
-							<div>
-								<h3 class="fs-3" id="softskill4">Disciplined</h3>
-								<p id="softskilldescription4">At the gym, at the conservatory or with my designs, I like to have a well-established progression plan.</p>
-
-							</div>
-						</div>
-
-					</div>
-
-					
-
-				</div>
-
-
-				<div class="b-example-divider"  id="education"></div>
-				<div class="container px-4 py-5" id="featured-3">
-				<h2 class="pb-3" id="div_education">Education</h2>
-					<div class="row g-4 row-cols-1 row-cols-lg-3" >
-
-					  <div class="feature col">
-						<div class="feature-icon d-inline-flex align-items-center justify-content-center  bg-gradient fs-2 mb-3">
-						<img src="ensc.png" width="130" height="100" class="rounded float-start" alt="...">
-						</div>
-						<h3 class="fs-2 text-body-emphasis">2021-2024</h3>
-						<p id="descriptionEnsc">
-						Engineering degree at l'Ecole Nationale Supérieure de Cognitique of Bordeaux (ENSC) - Cognitics
-						</p>
-						<a href="https://ensc.bordeaux-inp.fr/fr" target="_blank"  class="primary-color" id="detailsENSC">
-						  View details >>
-						</a>
-				  	  </div>
-
-					<div class="feature col">
-					<div class="feature-icon d-inline-flex align-items-center justify-content-center  bg-gradient fs-2 mb-3">
-						<img  src="ulaval2.png" width="130" height="100" class="rounded float-start" alt="...">
-					</div>
-					<h3 class="fs-2 text-body-emphasis" id="titre_quebec">jan-may 2023</h3>
-					<p id="descriptionLaval">
-						Exchange program in the Software Engineering Department at Université Laval in Quebec City
-					</p>
-					<a href="https://www.ulaval.ca/etudes/programmes/baccalaureat-en-genie-logiciel" target="_blank" id="detailsLAVAL"  class="primary-color">
-						View details >>
-					</a>
-				  </div>
-
-				  <div class="feature col">
-					<div class="feature-icon d-inline-flex align-items-center justify-content-center  bg-gradient fs-2 mb-3">
-						<img  src="lille-univ.png" width="130" height="100" class="rounded float-start" alt="...">
-					</div>
-					<h3 class="fs-2 text-body-emphasis">2019-2021</h3>
-					<p id="descriptionMIASHS">
-						Bachelor's degree in mathematics and computer science applied to cognitive science in Lille University
-					</p>
-					<a href="https://sciences-technologies.univ-lille.fr/mathematiques/formation/licence-mention-miashs" target="_blank" id="detailsMIASHS"  class="primary-color">
-						View details >>
-					</a>
-				  </div>
-
-				</div>
-			  </div>
-
-				<div class="b-example-divider"></div>
-				<div class="container">
-					<footer class="d-flex flex-wrap justify-content-between align-items-center py-3 my-4 border-top">
-						<div class="col-md-4 d-flex align-items-center">
-							<a href="/" class="mb-3 me-2 mb-md-0 text-body-secondary text-decoration-none lh-1">
-								<svg class="bi" width="30" height="24">
-									<use xlink:href="#bootstrap"/>
-								</svg>
-							</a>
-							<span class="mb-3 mb-md-0 text-body-secondary">&copy; Designed and coded with ❤️ by Zoé Ferfaille - zoe.ferfaille@gmail.com</span>
-						</div>
-						<ul class="nav col-md-4 justify-content-end list-unstyled d-flex">
-							<li class="ms-3">
-								<a class="text-body-secondary" href="#">
-									<svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" class="bi bi-linkedin" viewBox="0 0 16 16">
-										<path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/>
-									</svg>
-								</a>
-							</li>
-						</ul>
-					</footer>
-				</div>
-			</main>
-
-<script>
-  function changeLanguage(lang) {
-
-    const titre_quebec = document.getElementById('titre_quebec');
-    const bouton_cv = document.getElementById('bouton_cv');
-    const lien_cv = document.getElementById('lien_cv');
-
-    const menuItems = document.querySelectorAll('#menu a');
-    const menuUX = document.querySelectorAll('#menu_UX .skills-badge');
-    const menuSoftSkills = document.querySelectorAll('#menuSoftSkills .skills-badge');
-    const presentationContenu = document.getElementById('presentations');
-    const presentationEnsc = document.getElementById('descriptionEnsc');
-    const presentationMIASHS = document.getElementById('descriptionMIASHS');
-    const descriptionLaval = document.getElementById('descriptionLaval');
-    const detailsENSC = document.getElementById('detailsENSC');
-    const detailsMIASHS = document.getElementById('detailsMIASHS');
-    const detailsLAVAL = document.getElementById('detailsLAVAL');
-    const titreStage3 = document.getElementById('titreStage3');
-    const texteStage3= document.getElementById('texteStage3');
-    const voirStage3= document.getElementById('voirStage3');
-    const titreStage2 = document.getElementById('titreStage2');
-    const texteStage2= document.getElementById('texteStage2');
-    const voirStage2= document.getElementById('voirStage2');
-    const titreStage1 = document.getElementById('titreStage1');
-    const texteStage1= document.getElementById('texteStage1');
-    const voirStage1= document.getElementById('voirStage1');
-    const titreTER = document.getElementById('titreTER');
-    const texteTER = document.getElementById('texteTER');
-    const voirTER = document.getElementById('voirTER');
-    const voirTri = document.getElementById('voirTRI');
-    const titrePFE = document.getElementById('titrePFE');
-    const textePFE = document.getElementById('textePFE');
-    const voirPFE = document.getElementById('voirPFE');
-    const titreSTAPS = document.getElementById('titreSTAPS');
-    const texteSTAPS = document.getElementById('texteSTAPS');
-    const voirSTAPS = document.getElementById('voirSTAPS');
-    const colonneUX = document.getElementById('colonneUX');
-    const colonneInfo = document.getElementById('colonneInfo');
-    const education = document.getElementById('div_education');
-    const realisations = document.getElementById('div_realisation');
-    const competences = document.getElementById('div_competences');
-    const titreTRI = document.getElementById('titreTRI');
-    const texteTRI = document.getElementById('texteTRI');
-    const Stage3ModalLabel = document.getElementById('Stage3ModalLabel');
-    const btn1Stage3 = document.getElementById('btn1Stage3');
-    var presStage3 = document.getElementById("presStage3");
-    const Stage2ModalLabel = document.getElementById('Stage2ModalLabel');
-    var presStage2 = document.getElementById("presStage2");
-    const btn1Stage2 =  document.getElementById("btn1Stage2");
-    const TERModalLabel = document.getElementById('TERModalLabel');
-    var presTER = document.getElementById("presTER");
-    const btn1TER =  document.getElementById("btn1TER");
-    const PFEModalLabel = document.getElementById('PFEModalLabel');
-    var presPFE = document.getElementById("presPFE");
-    const btn1PFE =  document.getElementById("btn1PFE");
-    const btn2PFE =  document.getElementById("btn2PFE");
-    const btn4PFE =  document.getElementById("btn3PFE");
-    const STAPSModalLabel = document.getElementById('STAPSModalLabel');
-    var presSTAPS = document.getElementById("presSTAPS");
-    const btn1STAPS =  document.getElementById("btn1STAPS");
-    const btn2STAPS =  document.getElementById("btn2STAPS");
-    const TRIModalLabel = document.getElementById('TRIModalLabel');
-    var presTRI = document.getElementById("presTRI");
-    const btn1TRI =  document.getElementById("btn1TRI");
-	var lienAlteia = document.createElement("a");
-	lienAlteia.href = "https://alteia.com/";
-	lienAlteia.textContent = "Alteia";
-	lienAlteia.target = "_blank"; // Ajout de l'attribut target="_blank"
-	lienAlteia.className = "primary-color";
-  	const soustitre = document.getElementById("sous-titre");
-	const titre_section2 = document.getElementById("titre_section2");
-	const titre_section1 = document.getElementById("titre_section1");
-	const colonneTools = document.getElementById("colonneTools");
-	const softskill1 = document.getElementById("softskill1");
-	const softskill2 = document.getElementById("softskill2");
-	const softskill3 = document.getElementById("softskill3");
-	const softskill4 = document.getElementById("softskill4");
-	const div_competences2 = document.getElementById("div_competences2");
-	const softskilldescription1 = document.getElementById("softskilldescription1");
-	const softskilldescription2 = document.getElementById("softskilldescription2");
-	const softskilldescription3 = document.getElementById("softskilldescription3");
-	const softskilldescription4 = document.getElementById("softskilldescription4");
-
-	const titreTotal = document.getElementById("titreTotal");
-	const presTotal = document.getElementById("presTotal");
-
-	const titreCosmy = document.getElementById("titreCosmy");
-	const presCosmy = document.getElementById("presCosmy");
-
-    if (lang === 'fr') {
-      titre_quebec.innerHTML = "janv-mai 2023";
-      menuItems[0].innerHTML = 'À propos';
-      menuItems[1].innerHTML = 'Études';
-      menuItems[2].innerHTML = 'Réalisations';
-      menuItems[3].innerHTML = 'Compétences';
-      menuUX[0].innerHTML = 'Conception Centrée Utilisateur';
-      menuUX[2].innerHTML = 'Maquettage - Figma';
-      menuUX[3].innerHTML = "Conception d'IHM";
-      menuUX[4].innerHTML = "Gestion de Projet";
-      menuUX[5].innerHTML = "Accessibilité";
-	  	menuUX[6].innerHTML = "Méthode agile";
-
-      bouton_cv.innerHTML = 'Voir mon CV';
-      presentationContenu.innerHTML ="Passionnée par les sciences cognitives et les technologies, j’ai choisi d’intégrer une école d’Ingénieur en cognitique, où je me suis spécialisée en UX Design. </br> </br> J’ai découvert les Systèmes d’Information Géographiques lors de mon stage de fin d’études chez "+ lienAlteia.outerHTML + ", une entreprise spécialisée en intelligence artificielle visuelle. J'ai pu me spécialiser dans le domaine en travaillant chez TotalEnergies en tant qu’UX Designer, au sein de l’équipe Geospatial. </br> </br> Aujourd’hui, je suis à la recherche d’une nouvelle opportunité dans le domaine de l’ingénierie logicielle ou de l’intelligence artificielle, afin de continuer à concevoir des interfaces intuitives, performantes et centrées sur les utilisateurs.";
-      presentationEnsc.innerHTML ="Diplôme d'ingénieur à l'Ecole Nationale Supérieure de Cognitique (ENSC) de Bordeaux  ";
-      presentationMIASHS.innerHTML="Licence de Mathématiques et Informatique appliquées aux Sciences Humaines et Sociales (MIASHS) spécialité sciences cognitices à l'Université de Lille";
-      descriptionLaval.innerHTML="Programme d'échange universitaire dans le département Génie Logiciel de l'université Laval à Québec";
-      detailsENSC.innerHTML="Voir le détail >>";
-      detailsMIASHS.innerHTML="Voir le détail >>";
-      detailsLAVAL.innerHTML="Voir le détail >>";
-      titreStage2.innerHTML="Que se passe-t-il physiologiquement lorsqu'on apprécie un aliment ?";
-
-      titreStage3.innerHTML="Comment simplifier la navigation au sein d'un outil d'IA visuelle avec l'UX ? </br></br>";
-      titreStage1.innerHTML="Démonstrateur du casque OpenBCI </br> </br></br>";
-      titreTER.innerHTML="Quel est l'impact de la qualité d'une image sur la perception dans un environnement 3D ?";
-      titrePFE.innerHTML="Comment adopoter une démarche UX pour l'amménagement d'un tiers-lieu ?</br></br>";
-      titreSTAPS.innerHTML="De la recherche utilisateur à la conception d'une app de santé plus adaptée";
-
-      colonneUX.innerHTML="Facteurs Humains";
-      colonneInfo.innerHTML = "Informatique";
-      education.innerHTML = "Études";
-      realisations.innerHTML = "Réalisations";
-      competences.innerHTML = "Compétences";
-      titreTRI.innerHTML = "Optimisation de la recherche de jeux grâce à une organisation intuitive";
-      Stage3ModalLabel.innerHTML = "UX Design pour une plateforme d’IA visuelle";
-      presStage3.src = "stage3FR.png";
-	  	btn1Stage3.innerHTML = "Démo maquette";
-
-      Stage2ModalLabel.innerHTML = "Recherche sur le comportement alimentaire";
-      presStage2.src = "stage2FR.png";
-      btn1Stage2.innerHTML ="Rapport";
-
-      Stage1ModalLabel.innerHTML = "Démonstrateur du casque OpenBCI";
-      presStage1.src = "stage1FR.png";
-      btn1Stage1.innerHTML ="Rapport";
-      btn2Stage1.innerHTML ="Code Démonstrateur";
-
-      TERModalLabel.innerHTML = "Perception d’objets dans un environnement 3D";
-      presTER.src = "TERFR.png";
-      btn1TER.innerHTML ="Rapport";
-
-      PFEModalLabel.innerHTML = "Aménagement d'un tiers-lieu";
-      presPFE.src = "PFEFR.png";
-      btn1PFE.innerHTML ="Projet";
-      btn2PFE.innerHTML ="Maquettes";
-      btn3PFE.innerHTML ="Doc Utilisateurs";
-
-
-      STAPSModalLabel.innerHTML = "Maquettage d'une application mobile";
-      presSTAPS.src = "STAPSFR.png";
-      btn1STAPS.innerHTML ="Projet";
-      btn2STAPS.innerHTML ="Maquettes";
-
-		  div_competences2.innerHTML = "Mais aussi ...";
-		  softskill1.innerHTML = "Toujours curieuse";
-		  softskill2.innerHTML = "Débrouillarde";
-		  softskill3.innerHTML = "Sensible";
-		  softskill4.innerHTML = "Disciplinée";
-
-		  softskilldescription1.innerHTML = "Comme le prouve la taille de ma bucket list !<br>Parlez-moi de ce qui vous intéresse et ça m'intéressera.";
-		  softskilldescription2.innerHTML = "Comme MacGyver, quand un challenge arrive, j'ai déjà une solution (ou trois). Ma créativité n'a pas de limites.";
-		  softskilldescription3.innerHTML = "Que ce soit pendant un concert de violon ou lors d'entretiens, je parviens à capter les émotions de mon auditoire.";
-		  softskilldescription4.innerHTML = "À la salle de sport, au conservatoire ou avec mes designs, j'aime avoir un plan de progression bien établi.";
-			TRIModalLabel.innerHTML = "Organisation du contenu d’une application";
-      presTRI.src = "TRIFR.png";
-      btn1STAPS.innerHTML ="Présentation";
-
-
-      lien_cv.href = "https://drive.google.com/file/d/1MqLaB7P8E3ic7-fpXM0_vU4kiB-8o7Mk/view?usp=sharing";
-		  titre_section2.innerHTML ="Projets scolaires";
-			titre_section1.innerHTML = "Projets professionnels"
-		  colonneTools.innerHTML = "Outils";
-
-		  titreTotal.innerHTML = "Comment améliorer l\'expérience utilisateur d\'une plateforme SIG ?</br></br></br>";
-		  presTotal.src = "totalFR.png";
-
-			titreCosmy.innerHTML = "Cosmy : l'expérience événementielle repensée</br></br></br>";
-		  presCosmy.src = "cosmyFR.png";
-
-		  soustitre.innerHTML = 'UX Designer dans l\'Intelligence Artificielle Visuelle <span id="cursor">|</span>';
-
-
-
-    } else if (lang === 'en') {
-      titre_quebec.innerHTML = "jan-may 2023";
-      menuItems[0].innerHTML = 'About';
-      menuItems[1].innerHTML = 'Education';
-      menuItems[2].innerHTML = 'Projects';
-      menuItems[3].innerHTML = 'Skills';
-
-	  detailsENSC.innerHTML="View details >>";
-      detailsMIASHS.innerHTML="View details >>";
-      detailsLAVAL.innerHTML="View details >>";
-
-      bouton_cv.innerHTML = 'View CV';
-      presentationContenu.innerHTML ="Passionate about cognitive science and technology, I chose to attend an engineering school specializing in cognitive science, where I focused on UX Design.</br> </br> I discovered Geographic Information Systems during my end-of-studies internship at "+ lienAlteia.outerHTML + ", a company specializing in visual artificial intelligence. I was then able to specialize in this field while working at TotalEnergies as a UX Designer within the Geospatial team.  </br> </br> Today, I am looking for a new opportunity in the field of software engineering or artificial intelligence, so that I can continue to design intuitive, high-performance user-centered interfaces.";
-      menuUX[0].innerHTML = 'User-Centered Design';
-      menuUX[2].innerHTML = 'Mockup - Figma';
-      menuUX[3].innerHTML = "HMI Design";
-      menuUX[4].innerHTML = "Project Management";
-      menuUX[5].innerHTML = "Accessibility";
-	  menuUX[6].innerHTML = "Agile methodology";
-
-      presentationEnsc.innerHTML ="Engineering degree at l'Ecole Nationale Supérieure de Cognitique de Bordeaux (ENSC) - Cognitics";
-      presentationMIASHS.innerHTML="Bachelor's degree in mathematics and computer science applied to cognitive science in Lille University";
-      descriptionLaval.innerHTML="Exchange program in the Software Engineering Department at Université Laval in Quebec City";
-      education.innerHTML = "Education";
-      realisations.innerHTML = "Projects";
-      competences.innerHTML = "Skills";
-
-
-      titreStage2.innerHTML="What happens physiologically when we enjoy food ?</br></br>";
-      titreStage3.innerHTML="How to simplify navigation within a visual AI tool with UX ? </br> </br>";
-      titreStage1.innerHTML="OpenBCI headset demonstrator </br> </br></br>";
-      titreTER.innerHTML="What impact does image quality have on perception in a 3D environment ?";
-      titrePFE.innerHTML="How do you adopt a UX approach to the design of a third-location facility ?";
-      titreSTAPS.innerHTML="From user research to the design of a better health app";
-
-      titreTRI.innerHTML = "Optimized game search thanks to intuitive organization";
-
-      Stage3ModalLabel.innerHTML = "Final year internship - UX Design for a visual AI platform";
-      presStage3.src = "stage3EN.png";
-      btn1Stage3.innerHTML = "Mockup Demo";
-
-      Stage2ModalLabel.innerHTML = "Research into eating behavior";
-      presStage2.src = "stage2EN.png";
-      btn1Stage2.innerHTML ="Report";
-
-      Stage1ModalLabel.innerHTML = "OpenBCI headset demonstrator";
-      presStage1.src = "stage1EN.png";
-      btn1Stage1.innerHTML ="Report";
-      btn2Stage1.innerHTML ="Demonstator Code";
-
-      TERModalLabel.innerHTML = "Perception of objects in a 3D environment";
-      presTER.src = "TEREN.png";
-      btn1TER.innerHTML ="Report";
-
-      PFEModalLabel.innerHTML = "Site design";
-      presPFE.src = "PFEEN.png";
-      btn1PFE.innerHTML ="Project";
-      btn2PFE.innerHTML ="Mockups";
-      btn3PFE.innerHTML ="User Documentation";
-
-      STAPSModalLabel.innerHTML = "Mobile application design";
-      presSTAPS.src = "STAPSEN.png";
-      btn1STAPS.innerHTML ="Project";
-      btn2STAPS.innerHTML ="Mockups";
-
-	  div_competences2.innerHTML = "But aslo ...";
-	  softskill1.innerHTML = "Always curious";
-	  softskill2.innerHTML = "Resourceful";
-	  softskill3.innerHTML = "Sensitive";
-	  softskill4.innerHTML = "Disciplined";
-	  softskilldescription1.innerHTML = "As the size of my bucket list shows !<br>Tell me what interests you and I'll be interested.";
-	  softskilldescription2.innerHTML = "Like MacGyver, when a challenge comes up, I already have a solution (or three). My creativity has no limits.";
-	  softskilldescription3.innerHTML = "Whether in one of my violin concert or in interviews, I manage to capture the emotions of my listeners.";
-	  softskilldescription4.innerHTML = "At the gym, at the conservatory or with my designs, I like to have a well-established progression plan.";
-
-
-      TRIModalLabel.innerHTML = "Organizing application content";
-      presTRI.src = "TRIEN.png";
-      btn1STAPS.innerHTML ="Presentation";
-
-      lien_cv.href = "https://drive.google.com/file/d/1PXv8c2HFoS4CZyTtA7VOzibhpSYrZxKm/view?usp=sharing";
-	  titre_section2.innerHTML ="School projects";
-		titre_section1.innerHTML = "Professional projects";
-
-	  presTotal.src = "total.png";
-	  titreTotal.innerHTML = "How to improve the user experience of a GIS platform ?<br><br>";
-
-		titreCosmy.innerHTML = "Cosmy : the redesigned event experience</br></br>";
-		presCosmy.src = "cosmy.png";
-
-	  colonneTools.innerHTML = "Tools";
-		soustitre.innerHTML = 'UX Designer in Visual Artificial Intelligence <span id="cursor">|</span>';
-
-    }
-  }
-
-  document.addEventListener('DOMContentLoaded', function() {
-  var nameElement = document.querySelector('h1');
-  nameElement.contentEditable = false;
-});
-</script>
-<script src="assets/dist/js/bootstrap.bundle.min.js"></script>
-
-    </body>
+<html lang="fr" data-bs-theme="auto">
+  <head>
+    <!-- Google tag (gtag.js) -->
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-T4PKC4T6JK"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-T4PKC4T6JK");
+
+      // Suivi des clics sur les cartes projet
+      document.addEventListener("DOMContentLoaded", function () {
+        document
+          .querySelectorAll("[data-bs-target], [data-project]")
+          .forEach(function (el) {
+            if (!el.querySelector(".card")) return;
+            el.addEventListener("click", function () {
+              gtag("event", "click_project_card", {
+                event_category: "Project",
+                event_label:
+                  el.getAttribute("data-bs-target") ||
+                  el.getAttribute("data-project"),
+              });
+            });
+          });
+      });
+    </script>
+    <script src="assets/js/color-modes.js"></script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Portfolio de Zoé Ferfaille, ingénieure R&amp;D et UX/UI designer : projets, compétences et parcours."
+    />
+    <meta name="author" content="Zoé Ferfaille" />
+    <title>Zoé Ferfaille</title>
+    <link rel="icon" href="avatar.png" type="image/png" />
+    <link rel="canonical" href="https://zferfaille.github.io/ZoeFerfaille/" />
+    <link href="assets/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <style>
+      .primary-color {
+        color: #014747;
+      }
+      .primary-color:hover {
+        color: #015a5a;
+      }
+
+      a {
+        text-decoration: none;
+      }
+
+      .custom-hr {
+        border: none; /* Supprime la bordure par défaut */
+        border-top: 2px solid #014747; /* Définit la bordure supérieure avec la couleur primaire */
+      }
+      .custom-hr2 {
+        border: none; /* Supprime la bordure par défaut */
+        border-top: 2px solid #3700b3; /* Définit la bordure supérieure avec la couleur primaire */
+      }
+      .custom-hr3 {
+        border: none; /* Supprime la bordure par défaut */
+        border-top: 2px solid #ff7597; /* Définit la bordure supérieure avec la couleur primaire */
+      }
+      .custom-badge1 {
+        background-color: #cff4fc; /* Couleur de fond */
+        color: #125b6a; /* Couleur du texte */
+        border: 1px solid #abecf9; /* Contour */
+      }
+
+      .custom-badge12 {
+        background-color: #125b6a; /* Couleur de fond */
+        color: #cff4fc; /* Couleur du texte */
+        border: 1px solid #125b6a; /* Contour */
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      }
+
+      .custom-badge2 {
+        background-color: #f3e8ff; /* Couleur de fond */
+        color: #5f009c; /* Couleur du texte */
+        border: 1px solid #a75afd; /* Contour */
+      }
+
+      .custom-badge22 {
+        background-color: #5f009c; /* Couleur de fond */
+        color: #f3e8ff; /* Couleur du texte */
+        border: 1px solid #a75afd; /* Contour */
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      }
+
+      [data-bs-theme="dark"] {
+        .custom-hr {
+          border: none; /* Supprime la bordure par défaut */
+          border-top: 2px solid #03dac6; /* Définit la bordure supérieure avec la couleur primaire */
+        }
+        .custom-hr2 {
+          border: none; /* Supprime la bordure par défaut */
+          border-top: 2px solid #bb86fc; /* Définit la bordure supérieure avec la couleur primaire */
+        }
+        .purplecard {
+          transition:
+            transform 0.2s,
+            box-shadow 0.3s;
+        }
+
+        .purplecard:hover {
+          transform: scale(1.015) translateY(-10px);
+          box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+          border: 1px solid #bb86fc;
+        }
+
+        .primary-color:hover {
+          color: #01ecd5;
+        }
+        .primary-color {
+          color: #03dac6;
+          border: #03dac6;
+        }
+        .custom-badge1 {
+          background-color: #032830; /* Couleur de fond pour dark mode */
+          color: #6edff6; /* Couleur du texte pour dark mode */
+          border: 1px solid #076578; /* Contour pour dark mode */
+        }
+        .custom-badge12 {
+          background-color: #6edff6; /* Couleur de fond pour dark mode */
+          color: #032830; /* Couleur du texte pour dark mode */
+          border: 1px solid #076578; /* Contour pour dark mode */
+        }
+        .custom-badge2 {
+          background-color: #2c004a; /* Couleur de fond */
+          color: #e4b3ff; /* Couleur du texte */
+          border: 1px solid #bb86fc; /* Contour */
+        }
+
+        .custom-badge22 {
+          background-color: #e4b3ff; /* Couleur de fond */
+          color: #2c004a; /* Couleur du texte */
+          border: 1px solid #e4b3ff; /* Contour */
+          box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+      }
+
+      .card-img-top {
+        max-height: 400px; /* Remplace 200px par la hauteur maximale souhaitée */
+        max-width: 300px;
+        display: block;
+        margin-left: auto;
+        margin-right: auto;
+        margin-top: auto;
+      }
+
+      .bluecard {
+        transition:
+          transform 0.2s,
+          box-shadow 0.3s;
+      }
+
+      .bluecard:hover {
+        transform: scale(1.015) translateY(-10px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        border: 1px solid #6edff6;
+      }
+
+      .purplecard {
+        transition:
+          transform 0.2s,
+          box-shadow 0.3s;
+      }
+
+      .purplecard:hover {
+        transform: scale(1.015) translateY(-10px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        border: 1px solid #3700b3;
+      }
+
+      .bd-placeholder-img {
+        font-size: 1.125rem;
+        text-anchor: middle;
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        user-select: none;
+      }
+
+      @media (min-width: 768px) {
+        .bd-placeholder-img-lg {
+          font-size: 3.5rem;
+        }
+      }
+
+      .b-example-divider {
+        width: 100%;
+        height: 3rem;
+        background-color: rgba(0, 0, 0, 0.1);
+        border: solid rgba(0, 0, 0, 0.15);
+        border-width: 1px 0;
+        box-shadow:
+          inset 0 0.5em 1.5em rgba(0, 0, 0, 0.1),
+          inset 0 0.125em 0.5em rgba(0, 0, 0, 0.15);
+      }
+
+      .b-example-vr {
+        flex-shrink: 0;
+        width: 1.5rem;
+        height: 100vh;
+      }
+
+      .bi {
+        vertical-align: -0.125em;
+        fill: currentColor;
+      }
+
+      .nav-scroller {
+        position: relative;
+        z-index: 2;
+        height: 2.75rem;
+        overflow-y: hidden;
+      }
+
+      .nav-scroller .nav {
+        display: flex;
+        flex-wrap: nowrap;
+        padding-bottom: 1rem;
+        margin-top: -1px;
+        overflow-x: auto;
+        text-align: center;
+        white-space: nowrap;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .btn-bd-primary {
+        --bs-btn-font-weight: 600;
+        --bs-btn-border-width: 2px;
+        --bs-btn-border-radius: 50rem;
+        --bs-btn-color: var(--hero-accent);
+        --bs-btn-bg: var(--bs-body-bg);
+        --bs-btn-border-color: var(--hero-accent);
+        --bs-btn-hover-color: var(--hero-accent-contrast);
+        --bs-btn-hover-bg: var(--hero-accent);
+        --bs-btn-hover-border-color: var(--hero-accent);
+        --bs-btn-focus-shadow-rgb: 1, 71, 71;
+        --bs-btn-active-color: var(--hero-accent-contrast);
+        --bs-btn-active-bg: var(--hero-accent-hover);
+        --bs-btn-active-border-color: var(--hero-accent-hover);
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+      }
+
+      .bd-mode-toggle {
+        z-index: 1045;
+      }
+
+      .bd-mode-toggle .dropdown-menu .active .bi {
+        display: block !important;
+      }
+
+      #cursor {
+        animation: blink 1s infinite;
+      }
+
+      @keyframes blink {
+        50% {
+          opacity: 0;
+        }
+      }
+
+      .skills-badge-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      /* Badges de compétences : pastilles teintées, une couleur par famille
+         (violet = facteurs humains, teal = informatique, bleu = outils) */
+      :root {
+        --sk-teal: #014747;
+        --sk-violet: #5f009c;
+        --sk-blue: #125b6a;
+      }
+      [data-bs-theme="dark"] {
+        --sk-teal: #03dac6;
+        --sk-violet: #bb86fc;
+        --sk-blue: #6edff6;
+      }
+      .skills-badge {
+        --sk: var(--sk-teal);
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.9rem;
+        font-weight: 500;
+        line-height: 1.2;
+        padding: 0.5rem 0.95rem;
+        border-radius: 50rem;
+        color: var(--sk);
+        background-color: color-mix(in srgb, var(--sk) 11%, var(--bs-body-bg));
+        border: 1px solid color-mix(in srgb, var(--sk) 40%, transparent);
+        transition:
+          background-color 0.2s,
+          border-color 0.2s;
+      }
+      .skills-badge::before {
+        content: "";
+        flex: none;
+        width: 0.4rem;
+        height: 0.4rem;
+        border-radius: 50%;
+        background: var(--sk);
+      }
+      .skills-badge:hover {
+        background-color: color-mix(in srgb, var(--sk) 20%, var(--bs-body-bg));
+        border-color: var(--sk);
+      }
+      .skills-human .skills-badge {
+        --sk: var(--sk-violet);
+      }
+      .skills-tools .skills-badge {
+        --sk: var(--sk-blue);
+      }
+    </style>
+    <style>
+      #pdf-viewer {
+        width: 100%;
+      }
+    </style>
+    <style>
+      /* ---------- Hero ---------- */
+      :root {
+        --hero-accent: #014747;
+        --hero-accent-hover: #015a5a;
+        --hero-accent-contrast: #f5ffff;
+        --hero-glow-1: rgba(1, 71, 71, 0.08); /* avant 0.16 */
+        --hero-glow-2: rgba(55, 0, 179, 0.05); /* avant 0.10 */
+      }
+      [data-bs-theme="dark"] {
+        --hero-accent: #03dac6;
+        --hero-accent-hover: #01ecd5;
+        --hero-accent-contrast: #032830;
+        --hero-glow-1: rgba(3, 218, 198, 0.07); /* avant 0.14 */
+        --hero-glow-2: rgba(187, 134, 252, 0.08); /* avant 0.16 */
+      }
+
+      .hero-card {
+        position: relative;
+        overflow: hidden;
+        min-height: 26rem;
+        background-image:
+          radial-gradient(
+            circle at 100% 0%,
+            var(--hero-glow-1),
+            transparent 40%
+          ),
+          radial-gradient(
+            circle at 0% 100%,
+            var(--hero-glow-2),
+            transparent 40%
+          );
+      }
+      .hero-kicker {
+        font-size: 0.85rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--hero-accent);
+      }
+      .hero-name {
+        font-size: clamp(2.6rem, 6vw, 4.5rem);
+        font-weight: 650; /* avant 800 : plus léger */
+        letter-spacing: 3; /* avant -0.02em : une police arrondie respire mieux */
+        line-height: 1.05;
+      }
+      .hero-role {
+        font-size: clamp(1.15rem, 2.2vw, 1.6rem);
+        font-weight: 500;
+      }
+      .hero-pitch {
+        max-width: 34rem;
+      }
+      .hero-accent-text {
+        color: var(--hero-accent);
+        font-weight: 600;
+      }
+
+      /* Boutons du hero (dans la DA teal du site) */
+      .btn-hero {
+        --bs-btn-font-weight: 600;
+        --bs-btn-color: var(--hero-accent-contrast);
+        --bs-btn-bg: var(--hero-accent);
+        --bs-btn-border-color: var(--hero-accent);
+        --bs-btn-hover-color: var(--hero-accent-contrast);
+        --bs-btn-hover-bg: var(--hero-accent-hover);
+        --bs-btn-hover-border-color: var(--hero-accent-hover);
+        --bs-btn-active-color: var(--hero-accent-contrast);
+        --bs-btn-active-bg: var(--hero-accent-hover);
+        --bs-btn-active-border-color: var(--hero-accent-hover);
+      }
+      .btn-hero-outline {
+        --bs-btn-font-weight: 600;
+        --bs-btn-color: var(--hero-accent);
+        --bs-btn-border-color: var(--hero-accent);
+        --bs-btn-hover-color: var(--hero-accent-contrast);
+        --bs-btn-hover-bg: var(--hero-accent);
+        --bs-btn-hover-border-color: var(--hero-accent);
+        --bs-btn-active-color: var(--hero-accent-contrast);
+        --bs-btn-active-bg: var(--hero-accent);
+        --bs-btn-active-border-color: var(--hero-accent);
+      }
+      .btn-hero svg {
+        transition: transform 0.2s ease;
+      }
+      .btn-hero:hover svg {
+        transform: translateY(3px);
+      }
+
+      /* Avatar : disque décalé + anneau */
+      .hero-avatar-wrap {
+        position: relative;
+        width: clamp(150px, 30vw, 320px);
+        aspect-ratio: 1;
+        margin-inline: auto;
+        display: grid; /* ← ajouté */
+        place-items: center; /* ← ajouté */
+      }
+
+      .hero-avatar {
+        position: relative;
+        z-index: 1;
+        width: 70%;
+        height: 70%;
+        border-radius: 50%;
+        object-fit: cover;
+        background: var(--bs-body-bg);
+      }
+
+      /* Les liens d'ancre ne passent plus sous la navbar fixe */
+
+      #realisations,
+      #competences,
+      #education {
+        scroll-margin-top: 4rem;
+      }
+    </style>
+    <style>
+      /* ---------- Réalisations : sections thématiques ---------- */
+      .proj-section + .proj-section {
+        margin-top: 4rem;
+      }
+      .proj-list {
+        display: grid;
+        gap: 1.5rem;
+        margin: 0;
+        padding: 0;
+      }
+      .proj-list-sm {
+        margin-top: 0;
+        padding: 0;
+      }
+
+      /* Échelle des titres : h2 Réalisations (32px) > sous-section (24px, couleur d'accent)
+         > titre de grande carte (20px) > titre de petite carte (17px) */
+      .proj-section-head {
+        margin-bottom: 1.25rem;
+      }
+      .proj-section-title {
+        margin: 0;
+        font-size: 1.5rem;
+        font-weight: 700;
+        line-height: 1.2;
+        color: var(--proj-accent);
+      }
+      .proj-section-title::after {
+        content: "";
+        display: block;
+        width: 2.5rem;
+        height: 3px;
+        margin-top: 0.5rem;
+        border-radius: 2px;
+        background: var(--proj-accent);
+      }
+      .proj-section-sub {
+        margin: 0.6rem 0 0;
+        color: var(--bs-secondary-color);
+      }
+      .proj-title-lg {
+        font-size: 1.25rem;
+        font-weight: 600;
+        line-height: 1.3;
+      }
+      .proj-title-sm {
+        font-size: 1.05rem;
+        font-weight: 600;
+        line-height: 1.3;
+      }
+
+      /* Couleurs par type : violet = pro, bleu = scolaire */
+      .proj-pro {
+        --proj-accent: #5f009c;
+        --proj-accent-contrast: #f3e8ff;
+      }
+      .proj-school {
+        --proj-accent: #125b6a;
+        --proj-accent-contrast: #cff4fc;
+      }
+      [data-bs-theme="dark"] .proj-pro {
+        --proj-accent: #bb86fc;
+        --proj-accent-contrast: #1f0038;
+      }
+      [data-bs-theme="dark"] .proj-school {
+        --proj-accent: #6edff6;
+        --proj-accent-contrast: #032830;
+      }
+
+      .proj-link {
+        display: block;
+        color: inherit;
+        text-decoration: none;
+      }
+      .proj-link:focus-visible {
+        outline: none;
+      }
+      .proj-link:focus-visible .proj-card {
+        outline: 3px solid var(--proj-accent);
+        outline-offset: 3px;
+      }
+
+      /* Cartes : on garde .purplecard / .bluecard (effet de survol d'origine) */
+      .proj-card {
+        overflow: hidden;
+      }
+      @media (min-width: 768px) {
+        .proj-card-lg {
+          min-height: 19rem; /* même hauteur pour toutes les grandes cartes */
+        }
+      }
+
+      .proj-date {
+        font-size: 0.9rem;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        color: var(--proj-accent);
+      }
+      .proj-desc {
+        color: var(--bs-secondary-color);
+      }
+      .proj-card-sm .proj-desc {
+        font-size: 0.95rem;
+      }
+      .proj-badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin: 0.75rem 0 1.25rem;
+      }
+
+      /* Illustrations : même cadre teinté pour toutes les cartes (image contenue, jamais rognée) */
+      .proj-img-col {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1.5rem;
+        background: color-mix(
+          in srgb,
+          var(--proj-accent) 8%,
+          var(--bs-card-bg, var(--bs-body-bg))
+        );
+      }
+      @media (min-width: 768px) {
+        .proj-card-lg .proj-img-col {
+          border-right: 1px solid var(--bs-card-border-color);
+        }
+      }
+      .proj-img {
+        width: 100%;
+        height: 16rem;
+        object-fit: contain; /* remplacer par "cover" pour un cadrage plein, au prix d'un léger rognage */
+      }
+      .proj-card-sm .proj-img-col {
+        border-bottom: 1px solid var(--bs-card-border-color);
+      }
+      .proj-card-sm .proj-img {
+        height: 12rem;
+      }
+
+      /* Bouton d'invitation : poussé en bas de la carte */
+      .proj-cta {
+        align-self: flex-start;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-top: auto;
+        padding: 0.5rem 1.15rem;
+        border-radius: 50rem;
+        font-weight: 600;
+        background: var(--proj-accent);
+        color: var(--proj-accent-contrast);
+      }
+      .proj-card-sm .proj-cta {
+        padding: 0.35rem 0.95rem;
+        font-size: 0.9rem;
+      }
+      .proj-cta svg {
+        transition: transform 0.2s ease;
+      }
+      .proj-link:hover .proj-cta svg {
+        transform: translateX(4px);
+      }
+
+      /* Carte sans lien (étude de cas à venir) : pas de survol, pas de bouton plein */
+      .proj-card-soon {
+        border-style: dashed;
+      }
+      .proj-cta-soon {
+        background: transparent;
+        color: var(--proj-accent);
+        border: 2px dashed var(--proj-accent);
+        padding: 0.4rem 1.05rem;
+      }
+      .proj-img-placeholder {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 16rem;
+        border: 2px dashed var(--bs-border-color);
+        border-radius: 0.75rem;
+        color: var(--bs-secondary-color);
+        font-size: 0.9rem;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .purplecard:hover,
+        .bluecard:hover {
+          transform: none;
+        }
+        .proj-cta svg {
+          transition: none;
+        }
+      }
+    </style>
+    <!-- Custom styles for this template -->
+    <link href="carousel.css" rel="stylesheet" />
+    <style>
+      /* ---------- Header : boutons LinkedIn + CV (barre toujours sombre) ---------- */
+      .btn-nav,
+      .btn-nav-outline {
+        --bs-btn-font-weight: 600;
+        --bs-btn-border-width: 2px;
+        --bs-btn-focus-shadow-rgb: 3, 218, 198;
+      }
+      .btn-nav-outline {
+        --bs-btn-color: #03dac6;
+        --bs-btn-border-color: #03dac6;
+        --bs-btn-hover-color: #032830;
+        --bs-btn-hover-bg: #03dac6;
+        --bs-btn-hover-border-color: #03dac6;
+        --bs-btn-active-color: #032830;
+        --bs-btn-active-bg: #01ecd5;
+        --bs-btn-active-border-color: #01ecd5;
+      }
+      .btn-nav {
+        --bs-btn-color: #032830;
+        --bs-btn-bg: #03dac6;
+        --bs-btn-border-color: #03dac6;
+        --bs-btn-hover-color: #032830;
+        --bs-btn-hover-bg: #01ecd5;
+        --bs-btn-hover-border-color: #01ecd5;
+        --bs-btn-active-color: #032830;
+        --bs-btn-active-bg: #01ecd5;
+        --bs-btn-active-border-color: #01ecd5;
+      }
+
+      /* ---------- Boutons flottants : menu déroulant dans la même teinte ---------- */
+      .bd-mode-toggle .dropdown-menu {
+        --bs-dropdown-link-active-bg: var(--hero-accent);
+        --bs-dropdown-link-active-color: var(--hero-accent-contrast);
+      }
+      [data-bs-theme="dark"] .btn-bd-primary {
+        --bs-btn-focus-shadow-rgb: 3, 218, 198;
+      }
+
+      /* ---------- Mode clair : plus de contraste ---------- */
+      [data-bs-theme="light"] {
+        --bs-body-bg: #e8efef; /* fond de page légèrement teinté (au lieu de blanc pur) */
+        --bs-body-bg-rgb: 232, 239, 239;
+        --bs-border-color: #b9c8c8;
+        --bs-border-color-translucent: rgba(1, 71, 71, 0.25);
+        --bs-secondary-color: rgba(33, 37, 41, 0.86);
+        --bs-box-shadow-sm: 0 2px 10px rgba(1, 71, 71, 0.16);
+      }
+      [data-bs-theme="light"] .card {
+        --bs-card-bg: #fff; /* les cartes restent blanches et se détachent du fond */
+      }
+      [data-bs-theme="light"] .dropdown-menu {
+        --bs-dropdown-bg: #fff;
+      }
+      [data-bs-theme="light"] .btn-bd-primary {
+        --bs-btn-bg: #fff;
+      }
+      [data-bs-theme="light"] .hero-card {
+        --bs-tertiary-bg-rgb: 214, 229, 229;
+        border: 1px solid rgba(1, 71, 71, 0.2);
+      }
+      [data-bs-theme="light"] .hero-avatar {
+        background: #fff;
+        box-shadow: 0 0 0 6px rgba(1, 71, 71, 0.12);
+      }
+    </style>
+  </head>
+  <body>
+    <svg xmlns="http://www.w3.org/2000/svg" class="d-none">
+      <symbol id="check2" viewBox="0 0 16 16">
+        <path
+          d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"
+        />
+      </symbol>
+      <symbol id="circle-half" viewBox="0 0 16 16">
+        <path d="M8 15A7 7 0 1 0 8 1v14zm0 1A8 8 0 1 1 8 0a8 8 0 0 1 0 16z" />
+      </symbol>
+      <symbol id="moon-stars-fill" viewBox="0 0 16 16">
+        <path
+          d="M6 .278a.768.768 0 0 1 .08.858 7.208 7.208 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277.527 0 1.04-.055 1.533-.16a.787.787 0 0 1 .81.316.733.733 0 0 1-.031.893A8.349 8.349 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.752.752 0 0 1 6 .278z"
+        />
+        <path
+          d="M10.794 3.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217 0 0 1 0 .412l-1.162.387a1.734 1.734 0 0 0-1.097 1.097l-.387 1.162a.217.217 0 0 1-.412 0l-.387-1.162A1.734 1.734 0 0 0 9.31 6.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387a1.734 1.734 0 0 0 1.097-1.097l.387-1.162zM13.863.099a.145.145 0 0 1 .274 0l.258.774c.115.346.386.617.732.732l.774.258a.145.145 0 0 1 0 .274l-.774.258a1.156 1.156 0 0 0-.732.732l-.258.774a.145.145 0 0 1-.274 0l-.258-.774a1.156 1.156 0 0 0-.732-.732l-.774-.258a.145.145 0 0 1 0-.274l.774-.258c.346-.115.617-.386.732-.732L13.863.1z"
+        />
+      </symbol>
+      <symbol id="sun-fill" viewBox="0 0 16 16">
+        <path
+          d="M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0zm0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13zm8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5zM3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8zm10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0zm-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0zm9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707zM4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708z"
+        />
+      </symbol>
+      <symbol id="language-change" viewBox="0 0 16 16">
+        <path
+          d="M4.545 6.714 4.11 8H3l1.862-5h1.284L8 8H6.833l-.435-1.286zm1.634-.736L5.5 3.956h-.049l-.679 2.022z"
+        />
+        <path
+          d="M0 2a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v3h3a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-3H2a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h7a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1zm7.138 9.995q.289.451.63.846c-.748.575-1.673 1.001-2.768 1.292.178.217.451.635.555.867 1.125-.359 2.08-.844 2.886-1.494.777.665 1.739 1.165 2.93 1.472.133-.254.414-.673.629-.89-1.125-.253-2.057-.694-2.82-1.284.681-.747 1.222-1.651 1.621-2.757H14V8h-3v1.047h.765c-.318.844-.74 1.546-1.272 2.13a6 6 0 0 1-.415-.492 2 2 0 0 1-.94.31"
+        />
+      </symbol>
+    </svg>
+
+    <!-- Boutons flottants : thème + langue (toujours au premier plan, cf. .bd-mode-toggle) -->
+    <div
+      class="bd-mode-toggle dropdown position-fixed bottom-0 end-0 mb-3 me-3"
+    >
+      <div
+        class="btn-toolbar gap-2"
+        role="toolbar"
+        aria-label="Display preferences"
+        data-fr-aria-label="Préférences d’affichage"
+        data-en-aria-label="Display preferences"
+      >
+        <button
+          class="btn btn-bd-primary py-2 dropdown-toggle d-flex align-items-center"
+          id="bd-theme"
+          type="button"
+          aria-expanded="false"
+          data-bs-toggle="dropdown"
+          aria-label="Toggle theme (auto)"
+        >
+          <svg
+            class="bi my-1 theme-icon-active"
+            width="1em"
+            height="1em"
+            aria-hidden="true"
+          >
+            <use href="#circle-half"></use>
+          </svg>
+          <span
+            class="visually-hidden"
+            id="bd-theme-text"
+            data-fr="Changer de thème"
+            data-en="Toggle theme"
+          ></span>
+        </button>
+        <ul
+          class="dropdown-menu dropdown-menu-end shadow"
+          aria-labelledby="bd-theme-text"
+        >
+          <li>
+            <button
+              type="button"
+              class="dropdown-item d-flex align-items-center"
+              data-bs-theme-value="light"
+              aria-pressed="false"
+            >
+              <svg
+                class="bi me-2 opacity-50"
+                width="1em"
+                height="1em"
+                aria-hidden="true"
+              >
+                <use href="#sun-fill"></use>
+              </svg>
+              <span data-fr="Clair" data-en="Light"></span>
+              <svg
+                class="bi ms-auto d-none"
+                width="1em"
+                height="1em"
+                aria-hidden="true"
+              >
+                <use href="#check2"></use>
+              </svg>
+            </button>
+          </li>
+          <li>
+            <button
+              type="button"
+              class="dropdown-item d-flex align-items-center"
+              data-bs-theme-value="dark"
+              aria-pressed="false"
+            >
+              <svg
+                class="bi me-2 opacity-50"
+                width="1em"
+                height="1em"
+                aria-hidden="true"
+              >
+                <use href="#moon-stars-fill"></use>
+              </svg>
+              <span data-fr="Sombre" data-en="Dark"></span>
+              <svg
+                class="bi ms-auto d-none"
+                width="1em"
+                height="1em"
+                aria-hidden="true"
+              >
+                <use href="#check2"></use>
+              </svg>
+            </button>
+          </li>
+          <li>
+            <button
+              type="button"
+              class="dropdown-item d-flex align-items-center active"
+              data-bs-theme-value="auto"
+              aria-pressed="true"
+            >
+              <svg
+                class="bi me-2 opacity-50"
+                width="1em"
+                height="1em"
+                aria-hidden="true"
+              >
+                <use href="#circle-half"></use>
+              </svg>
+              Auto
+              <svg
+                class="bi ms-auto d-none"
+                width="1em"
+                height="1em"
+                aria-hidden="true"
+              >
+                <use href="#check2"></use>
+              </svg>
+            </button>
+          </li>
+        </ul>
+
+        <button
+          class="btn btn-bd-primary py-2 dropdown-toggle d-flex align-items-center"
+          id="language"
+          type="button"
+          aria-expanded="false"
+          data-bs-toggle="dropdown"
+          aria-label="Change language"
+          data-fr-aria-label="Changer de langue"
+          data-en-aria-label="Change language"
+        >
+          <svg class="bi my-1" width="1em" height="1em" aria-hidden="true">
+            <use href="#language-change"></use>
+          </svg>
+          <span
+            class="visually-hidden"
+            id="bd-lang-text"
+            data-fr="Changer de langue"
+            data-en="Change language"
+          ></span>
+        </button>
+        <ul
+          class="dropdown-menu dropdown-menu-end shadow"
+          aria-labelledby="bd-lang-text"
+        >
+          <li>
+            <button
+              type="button"
+              class="dropdown-item d-flex align-items-center"
+              data-lang-value="fr"
+              lang="fr"
+              aria-pressed="false"
+            >
+              Français
+              <svg
+                class="bi ms-auto d-none"
+                width="1em"
+                height="1em"
+                aria-hidden="true"
+              >
+                <use href="#check2"></use>
+              </svg>
+            </button>
+          </li>
+          <li>
+            <button
+              type="button"
+              class="dropdown-item d-flex align-items-center"
+              data-lang-value="en"
+              lang="en"
+              aria-pressed="false"
+            >
+              English
+              <svg
+                class="bi ms-auto d-none"
+                width="1em"
+                height="1em"
+                aria-hidden="true"
+              >
+                <use href="#check2"></use>
+              </svg>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <header data-bs-theme="dark">
+      <nav class="navbar navbar-expand-md navbar-dark fixed-top bg-dark">
+        <div class="container-fluid">
+          <a class="navbar-brand" href="#">Zoé Ferfaille</a>
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarCollapse"
+            aria-controls="navbarCollapse"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+            data-fr-aria-label="Afficher le menu"
+            data-en-aria-label="Toggle navigation"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav me-auto mb-2 mb-md-0">
+              <li class="nav-item">
+                <a
+                  class="nav-link"
+                  href="#realisations"
+                  data-fr="Réalisations"
+                  data-en="Projects"
+                ></a>
+              </li>
+              <li class="nav-item">
+                <a
+                  class="nav-link"
+                  href="#competences"
+                  data-fr="Compétences"
+                  data-en="Skills"
+                ></a>
+              </li>
+              <li class="nav-item">
+                <a
+                  class="nav-link"
+                  href="#education"
+                  data-fr="Études"
+                  data-en="Education"
+                ></a>
+              </li>
+            </ul>
+            <div class="col-md-3 text-end">
+              <a
+                class="btn btn-nav-outline rounded-pill px-3 me-2"
+                href="https://www.linkedin.com/in/zo%C3%A9-ferfaille/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  fill="currentColor"
+                  class="bi bi-linkedin"
+                  viewBox="0 0 16 16"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"
+                  />
+                </svg>
+              </a>
+              <a
+                class="btn btn-nav rounded-pill px-3"
+                href="https://drive.google.com/file/d/10bfaNYARBVBUl8HFyz3UecJSJGF_blgx/view?usp=sharing"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-fr-href="https://drive.google.com/file/d/10bfaNYARBVBUl8HFyz3UecJSJGF_blgx/view?usp=sharing"
+                data-en-href="https://drive.google.com/file/d/1WIJR4z6HK65PsjBAUWrFq3pRPz3y1kV_/view?usp=sharing"
+                data-fr="Voir mon CV"
+                data-en="View CV"
+              ></a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <br />
+      <!-- ===== Hero ===== -->
+      <div class="container my-5">
+        <section
+          class="hero-card bg-body-tertiary rounded-4 p-4 p-md-5 d-flex align-items-center"
+          aria-labelledby="hero-title"
+        >
+          <div class="w-100">
+            <div class="row align-items-center g-4 g-lg-5">
+              <div class="col-lg-5 order-lg-last text-center">
+                <div class="hero-avatar-wrap">
+                  <img
+                    class="hero-avatar"
+                    src="avatar.png"
+                    alt=""
+                    width="320"
+                    height="320"
+                  />
+                </div>
+              </div>
+
+              <div class="col-lg-7 text-center text-lg-start">
+                <p
+                  class="hero-kicker mb-2"
+                  data-fr="Bonjour, je suis"
+                  data-en="Hi, I’m"
+                ></p>
+                <h1 id="hero-title" class="hero-name text-body-emphasis mb-3">
+                  Zoé Ferfaille
+                </h1>
+                <p class="hero-role mb-3">
+                  <span
+                    data-fr="Ingénieure R&amp;D • UX/UI Designer"
+                    data-en="R&amp;D Engineer • UX/UI Designer"
+                  ></span>
+                  <span id="cursor" aria-hidden="true">|</span>
+                </p>
+                <p
+                  class="hero-pitch lead text-body-secondary mb-4 mx-auto mx-lg-0"
+                  data-fr="Je conçois des solutions numériques intuitives, <span class='hero-accent-text'>accessibles</span> et adaptées aux besoins réels de leurs utilisateurs."
+                  data-en="I design digital solutions that are intuitive, <span class='hero-accent-text'>accessible</span> and tailored to the real needs of their users."
+                ></p>
+                <div
+                  class="d-flex flex-wrap justify-content-center justify-content-lg-start gap-2"
+                >
+                  <a
+                    class="btn btn-hero btn-lg rounded-pill px-4"
+                    href="#realisations"
+                    ><span
+                      data-fr="Voir mes réalisations"
+                      data-en="View my work"
+                    ></span>
+                    <svg
+                      class="ms-2"
+                      width="1em"
+                      height="1em"
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M8 2.5v11M3 9l5 5 5-5" /></svg
+                  ></a>
+                  <a
+                    class="btn btn-hero-outline btn-lg rounded-pill px-4"
+                    href="https://drive.google.com/file/d/10bfaNYARBVBUl8HFyz3UecJSJGF_blgx/view?usp=sharing"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-fr-href="https://drive.google.com/file/d/10bfaNYARBVBUl8HFyz3UecJSJGF_blgx/view?usp=sharing"
+                    data-en-href="https://drive.google.com/file/d/1WIJR4z6HK65PsjBAUWrFq3pRPz3y1kV_/view?usp=sharing"
+                    data-fr="Voir mon CV"
+                    data-en="View CV"
+                  ></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="b-example-divider"></div>
+      <div id="realisations"></div>
+      <div class="album py-5">
+        <div class="container">
+          <h2 class="pb-2" data-fr="Réalisations" data-en="Projects"></h2>
+          <hr class="custom-hr" />
+          <p
+            class="text-body-secondary fs-5 mt-3 mb-5"
+            data-fr="Mes projets UX/UI et de recherche, regroupés par domaine."
+            data-en="My UX/UI and research projects, grouped by field."
+          ></p>
+
+          <section class="proj-section proj-pro" aria-labelledby="sec-sig">
+            <header class="proj-section-head">
+              <h3
+                id="sec-sig"
+                class="proj-section-title"
+                data-fr="SIG"
+                data-en="GIS"
+              ></h3>
+              <p
+                class="proj-section-sub"
+                data-fr="Plateformes cartographiques et données géospatiales"
+                data-en="Mapping platforms and geospatial data"
+              ></p>
+            </header>
+            <ul class="proj-list list-unstyled">
+              <li class="proj-item">
+                <a
+                  href="Total_UXCase2.html"
+                  class="proj-link proj-pro"
+                  data-project="#Total"
+                >
+                  <div class="card proj-card proj-card-lg shadow-sm purplecard">
+                    <div class="row g-0 h-100">
+                      <div class="col-md-5 proj-img-col">
+                        <img
+                          class="proj-img"
+                          src="geospatial.png"
+                          alt=""
+                          loading="lazy"
+                        />
+                      </div>
+                      <div class="col-md-7">
+                        <div class="card-body d-flex flex-column h-100 p-4">
+                          <p class="proj-date mb-1">2025</p>
+                          <h4
+                            class="card-title proj-title-lg mb-2"
+                            data-fr="Optimiser l'ergonomie et les parcours métiers d'une plateforme SIG"
+                            data-en="Optimizing the usability and business workflows of a GIS platform"
+                          ></h4>
+                          <p
+                            class="proj-desc mb-0"
+                            data-fr="Harmonisation de l’interface des outils SIG pour les rendre accessibles aux non-experts et simplifier l'analyse de données."
+                            data-en="Standardizing the user interface of GIS tools to make them accessible to non-experts and simplify data analysis."
+                          ></p>
+                          <div class="proj-badges">
+                            <span class="badge rounded-pill custom-badge22"
+                              >Profession</span
+                            >
+                            <span class="badge rounded-pill custom-badge2"
+                              >UxDesign</span
+                            >
+                            <span class="badge rounded-pill custom-badge2"
+                              >Layout</span
+                            >
+                            <span class="badge rounded-pill custom-badge2"
+                              >Figma</span
+                            >
+                            <span class="badge rounded-pill custom-badge2"
+                              >GIS</span
+                            >
+                          </div>
+                          <span class="proj-cta"
+                            ><span
+                              data-fr="Voir le détail"
+                              data-en="View details"
+                            ></span
+                            ><svg
+                              width="1em"
+                              height="1em"
+                              viewBox="0 0 16 16"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="1.7"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              aria-hidden="true"
+                            >
+                              <path d="M3 8h10M9 4l4 4-4 4" /></svg
+                          ></span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </a>
+              </li>
+              <li class="proj-item">
+                <a
+                  href="Alteia_UXCase.html"
+                  class="proj-link proj-pro"
+                  data-project="#Stage3Modal"
+                >
+                  <div class="card proj-card proj-card-lg shadow-sm purplecard">
+                    <div class="row g-0 h-100">
+                      <div class="col-md-5 proj-img-col">
+                        <img
+                          class="proj-img"
+                          src="Map.png"
+                          alt=""
+                          loading="lazy"
+                        />
+                      </div>
+                      <div class="col-md-7">
+                        <div class="card-body d-flex flex-column h-100 p-4">
+                          <p class="proj-date mb-1">2024</p>
+                          <h4
+                            class="card-title proj-title-lg mb-2"
+                            data-fr="Simplifier la navigation d'une plateforme d'intelligence artificielle visuelle"
+                            data-en="Simplifying Navigation on a Visual Artificial Intelligence Platform"
+                          ></h4>
+                          <p
+                            class="proj-desc mb-0"
+                            data-fr="Simplification de la navigation d’une plateforme d’inspection d’infrastructures par drone, dont l’IA détecte les anomalies."
+                            data-en="Simplifying navigation on a drone-based infrastructure inspection platform whose AI detects anomalies."
+                          ></p>
+                          <div class="proj-badges">
+                            <span
+                              class="badge rounded-pill custom-badge22"
+                              data-fr="Stage"
+                              data-en="Internship"
+                            ></span>
+                            <span class="badge rounded-pill custom-badge2"
+                              >UxDesign</span
+                            >
+                            <span class="badge rounded-pill custom-badge2"
+                              >Layout</span
+                            >
+                            <span class="badge rounded-pill custom-badge2"
+                              >Figma</span
+                            >
+                            <span class="badge rounded-pill custom-badge2"
+                              >VisualIA</span
+                            >
+                          </div>
+                          <span class="proj-cta"
+                            ><span
+                              data-fr="Voir le détail"
+                              data-en="View details"
+                            ></span
+                            ><svg
+                              width="1em"
+                              height="1em"
+                              viewBox="0 0 16 16"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="1.7"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              aria-hidden="true"
+                            >
+                              <path d="M3 8h10M9 4l4 4-4 4" /></svg
+                          ></span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </a>
+              </li>
+            </ul>
+          </section>
+          <section class="proj-section proj-pro" aria-labelledby="sec-apps">
+            <header class="proj-section-head">
+              <h3
+                id="sec-apps"
+                class="proj-section-title"
+                data-fr="Applications"
+                data-en="Apps"
+              ></h3>
+              <p
+                class="proj-section-sub"
+                data-fr="Concevoir des applications, du besoin à l’interface"
+                data-en="Designing apps, from user needs to interface"
+              ></p>
+            </header>
+            <ul class="proj-list list-unstyled">
+              <li class="proj-item">
+                <a
+                  href="Cosmy_UXCase.html"
+                  class="proj-link proj-pro"
+                  data-project="#Cosmy"
+                >
+                  <div class="card proj-card proj-card-lg shadow-sm purplecard">
+                    <div class="row g-0 h-100">
+                      <div class="col-md-5 proj-img-col">
+                        <img
+                          class="proj-img"
+                          src="img_cosmy/Maquette1.svg"
+                          alt=""
+                          loading="lazy"
+                        />
+                      </div>
+                      <div class="col-md-7">
+                        <div class="card-body d-flex flex-column h-100 p-4">
+                          <p class="proj-date mb-1">2024–2026</p>
+                          <h4
+                            class="card-title proj-title-lg mb-2"
+                            data-fr="Cosmy : l’expérience événementielle repensée"
+                            data-en="Cosmy: the redesigned event experience"
+                          ></h4>
+                          <p
+                            class="proj-desc mb-0"
+                            data-fr="Création d'un parcours utilisateur engageant, de l'idéation au prototypage haute-fidélité sur Figma."
+                            data-en="Crafting an engaging user journey from early ideation to high-fidelity Figma prototypes."
+                          ></p>
+                          <div class="proj-badges">
+                            <span
+                              class="badge rounded-pill custom-badge22"
+                              data-fr="Bénévolat"
+                              data-en="Volunteering"
+                            ></span>
+                            <span class="badge rounded-pill custom-badge2"
+                              >UxDesign</span
+                            >
+                            <span class="badge rounded-pill custom-badge2"
+                              >App</span
+                            >
+                            <span class="badge rounded-pill custom-badge2"
+                              >Figma</span
+                            >
+                            <span class="badge rounded-pill custom-badge2"
+                              >Events</span
+                            >
+                          </div>
+                          <span class="proj-cta"
+                            ><span
+                              data-fr="Voir le détail"
+                              data-en="View details"
+                            ></span
+                            ><svg
+                              width="1em"
+                              height="1em"
+                              viewBox="0 0 16 16"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="1.7"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              aria-hidden="true"
+                            >
+                              <path d="M3 8h10M9 4l4 4-4 4" /></svg
+                          ></span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </a>
+              </li>
+            </ul>
+          </section>
+          <!-- 
+          <section class="proj-section proj-pro" aria-labelledby="sec-access">
+            <header class="proj-section-head">
+              <h3
+                id="sec-access"
+                class="proj-section-title"
+                data-fr="Accessibilité"
+                data-en="Accessibility"
+              ></h3>
+              <p
+                class="proj-section-sub"
+                data-fr="Concevoir des interfaces utilisables par toutes et tous"
+                data-en="Designing interfaces that everyone can use"
+              ></p>
+            </header>
+            <ul class="proj-list list-unstyled">
+              <li class="proj-item">
+                <div class="proj-link proj-pro">
+                  <div class="card proj-card proj-card-lg proj-card-soon">
+                    <div class="row g-0 h-100">
+                      <div class="col-md-5 proj-img-col">
+                        
+                        <div
+                          class="proj-img-placeholder"
+                          aria-hidden="true"
+                          data-fr="Illustration à venir"
+                          data-en="Illustration coming soon"
+                        ></div>
+                      </div>
+                      <div class="col-md-7">
+                        <div class="card-body d-flex flex-column h-100 p-4">
+                          <p class="proj-date mb-1">20XX–20XX</p>
+                          <h4
+                            class="card-title proj-title-lg mb-2"
+                            data-fr="Comment rendre l’authentification accessible aux personnes déficientes visuelles ?"
+                            data-en="How to make authentication accessible to visually impaired people?"
+                          ></h4>
+                          <p
+                            class="proj-desc mb-0"
+                            data-fr="Projet à l’intersection de l’accessibilité et de la cybersécurité : améliorer l’expérience des personnes déficientes visuelles face aux méthodes d’authentification."
+                            data-en="A project at the intersection of accessibility and cybersecurity, aimed at improving the experience of visually impaired people with authentication methods."
+                          ></p>
+                          <div class="proj-badges">
+                            <span class="badge rounded-pill custom-badge22"
+                              >Profession</span
+                            >
+                            <span class="badge rounded-pill custom-badge2"
+                              >UxDesign</span
+                            >
+                            <span class="badge rounded-pill custom-badge2"
+                              >Accessibility</span
+                            >
+                            <span class="badge rounded-pill custom-badge2"
+                              >Cybersecurity</span
+                            >
+                          </div>
+                          <span
+                            class="proj-cta proj-cta-soon"
+                            data-fr="Étude de cas à venir"
+                            data-en="Case study coming soon"
+                          ></span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </li>
+            </ul>
+          </section>
+          -->
+          <section
+            class="proj-section proj-school"
+            aria-labelledby="sec-research"
+          >
+            <header class="proj-section-head">
+              <h3
+                id="sec-research"
+                class="proj-section-title"
+                data-fr="Recherche cognitive &amp; IHM"
+                data-en="Cognitive research &amp; HCI"
+              ></h3>
+              <p
+                class="proj-section-sub"
+                data-fr="Interaction humain-machine, EEG et comportement alimentaire"
+                data-en="Human-computer interaction, EEG and eating behavior"
+              ></p>
+            </header>
+            <ul
+              class="proj-list-sm row row-cols-1 row-cols-md-2 g-4 list-unstyled"
+            >
+              <li class="col">
+                <a
+                  href="https://docs.google.com/document/d/1ZViDLfTyY3a9MSZ0Gjz8YBHy8ijyGiYGfdVEjjE9QxQ/edit?tab=t.0#heading=h.okyee39b0t99"
+                  class="proj-link h-100 proj-school"
+                  target="_blank"
+                >
+                  <div
+                    class="card proj-card proj-card-sm h-100 shadow-sm bluecard"
+                  >
+                    <div class="proj-img-col">
+                      <img
+                        class="proj-img"
+                        src="cardStage2.png"
+                        alt=""
+                        loading="lazy"
+                      />
+                    </div>
+                    <div class="card-body d-flex flex-column">
+                      <p class="proj-date mb-1">2023</p>
+                      <h4
+                        class="card-title proj-title-sm mb-2"
+                        data-fr="Analyser les réponses physiologiques liées au plaisir alimentaire"
+                        data-en="Analyzing Physiological Responses Linked to Food Enjoyment"
+                      ></h4>
+                      <p
+                        class="proj-desc mb-0"
+                        data-fr="Étude expérimentale en immersion combinant mesures physiologiques, psychologie cognitive et analyse de données."
+                        data-en="Immersive experimental study combining physiological metrics, cognitive psychology, and data analysis."
+                      ></p>
+                      <div class="proj-badges">
+                        <span
+                          class="badge rounded-pill custom-badge12"
+                          data-fr="Stage"
+                          data-en="Internship"
+                        ></span>
+                        <span class="badge rounded-pill custom-badge1"
+                          >Research</span
+                        >
+                        <span class="badge rounded-pill custom-badge1"
+                          >FoodScience</span
+                        >
+                        <span class="badge rounded-pill custom-badge1"
+                          >Immersion</span
+                        >
+                        <span class="badge rounded-pill custom-badge1"
+                          >Psycho</span
+                        >
+                        <span class="badge rounded-pill custom-badge1"
+                          >Python</span
+                        >
+                        <span class="badge rounded-pill custom-badge1"
+                          >RStudio</span
+                        >
+                      </div>
+                      <span class="proj-cta"
+                        ><span
+                          data-fr="Lire le rapport"
+                          data-en="Read the report (fr)"
+                        ></span
+                        ><svg
+                          width="1em"
+                          height="1em"
+                          viewBox="0 0 16 16"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.7"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <path d="M3 8h10M9 4l4 4-4 4" /></svg
+                      ></span>
+                    </div>
+                  </div>
+                </a>
+              </li>
+              <li class="col">
+                <a
+                  href="https://docs.google.com/document/d/1Fok7RhiAk4yhXiB-a9YoCXeTK-VQ9idydssgww2hLZg/edit?tab=t.0"
+                  class="proj-link h-100 proj-school"
+                  target="_blank"
+                >
+                  <div
+                    class="card proj-card proj-card-sm h-100 shadow-sm bluecard"
+                  >
+                    <div class="proj-img-col">
+                      <img
+                        class="proj-img"
+                        src="caardStage1.png"
+                        alt=""
+                        loading="lazy"
+                      />
+                    </div>
+                    <div class="card-body d-flex flex-column">
+                      <p class="proj-date mb-1">2022</p>
+                      <h4
+                        class="card-title proj-title-sm mb-2"
+                        data-fr="Développement d’un démonstrateur autour du casque EEG OpenBCI"
+                        data-en="Building a demonstrator around the OpenBCI EEG headset"
+                      ></h4>
+                      <p
+                        class="proj-desc mb-0"
+                        data-fr="Acquisition et visualisation de signaux cérébraux en temps réel avec Python."
+                        data-en=" Real-time brain signal acquisition and visualization in Python."
+                      ></p>
+                      <div class="proj-badges">
+                        <span
+                          class="badge rounded-pill custom-badge12"
+                          data-fr="Stage"
+                          data-en="Internship"
+                        ></span>
+                        <span class="badge rounded-pill custom-badge1"
+                          >Research</span
+                        >
+                        <span class="badge rounded-pill custom-badge1"
+                          >CognitiveScience</span
+                        >
+                        <span class="badge rounded-pill custom-badge1"
+                          >Python</span
+                        >
+                        <span class="badge rounded-pill custom-badge1"
+                          >EEG</span
+                        >
+                      </div>
+                      <span class="proj-cta"
+                        ><span
+                          data-fr="Lire le rapport"
+                          data-en="Read the report (fr)"
+                        ></span
+                        ><svg
+                          width="1em"
+                          height="1em"
+                          viewBox="0 0 16 16"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.7"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <path d="M3 8h10M9 4l4 4-4 4" /></svg
+                      ></span>
+                    </div>
+                  </div>
+                </a>
+              </li>
+            </ul>
+          </section>
+        </div>
+      </div>
+
+      <div class="b-example-divider"></div>
+      <div id="competences"></div>
+      <div class="container px-4 py-5">
+        <h2 class="pb-2" data-fr="Compétences" data-en="Skills"></h2>
+        <hr class="custom-hr" />
+        <br />
+        <br />
+        <div class="row g-5 py-4 row-cols-1 row-cols-lg-3">
+          <div class="col d-flex align-items-start">
+            <div>
+              <h3
+                class="fs-3"
+                data-fr="Facteurs Humains"
+                data-en="Human factors"
+              ></h3>
+              <br />
+              <div class="skills-badge-container skills-human">
+                <span
+                  class="badge skills-badge"
+                  data-fr="Conception Centrée Utilisateur"
+                  data-en="User-Centered Design"
+                ></span>
+                <span class="badge skills-badge">UX - UI Design</span>
+                <span
+                  class="badge skills-badge"
+                  data-fr="Maquettage - Figma"
+                  data-en="Mockup - Figma"
+                ></span>
+                <span
+                  class="badge skills-badge"
+                  data-fr="Conception d’IHM"
+                  data-en="HMI Design"
+                ></span>
+                <span
+                  class="badge skills-badge"
+                  data-fr="Gestion de Projet"
+                  data-en="Project Management"
+                ></span>
+                <span
+                  class="badge skills-badge"
+                  data-fr="Accessibilité"
+                  data-en="Accessibility"
+                ></span>
+                <span
+                  class="badge skills-badge"
+                  data-fr="Méthode agile"
+                  data-en="Agile methodology"
+                ></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col d-flex align-items-start">
+            <div>
+              <h3
+                class="fs-3"
+                data-fr="Informatique"
+                data-en="Computing science"
+              ></h3>
+              <br />
+              <div class="skills-badge-container skills-computing">
+                <span class="badge skills-badge">Python</span>
+                <span class="badge skills-badge">C#</span>
+                <span class="badge skills-badge">HTML5</span>
+                <span class="badge skills-badge">CSS</span>
+                <span class="badge skills-badge">Javascript</span>
+                <span class="badge skills-badge">PHP</span>
+                <span class="badge skills-badge">SQL</span>
+                <span class="badge skills-badge">Kotlin</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col d-flex align-items-start">
+            <div>
+              <h3 class="fs-3" data-fr="Outils" data-en="Tools"></h3>
+              <br />
+              <div class="skills-badge-container skills-tools">
+                <span class="badge skills-badge">Figma</span>
+                <span class="badge skills-badge">AdobeXD</span>
+                <span class="badge skills-badge">Canva</span>
+                <span class="badge skills-badge">GitHub</span>
+                <span class="badge skills-badge">Jira</span>
+                <span class="badge skills-badge">PowerBI</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <br /><br /><br />
+
+        <h2 class="pb-2" data-fr="Mais aussi…" data-en="But also…"></h2>
+        <hr class="custom-hr" />
+        <br />
+        <br />
+        <div class="row g-5 py-4 row-cols-1 row-cols-lg-4">
+          <div class="col d-flex align-items-start">
+            <div>
+              <h3
+                class="fs-3"
+                data-fr="Toujours curieuse"
+                data-en="Always curious"
+              ></h3>
+              <p
+                data-fr="Comme le prouve la taille de ma bucket list !<br>Parlez-moi de ce qui vous intéresse et ça m’intéressera."
+                data-en="As the size of my bucket list shows!<br>Tell me what interests you and I’ll be interested."
+              ></p>
+            </div>
+          </div>
+
+          <div class="col d-flex align-items-start">
+            <div>
+              <h3
+                class="fs-3"
+                data-fr="Débrouillarde"
+                data-en="Resourceful"
+              ></h3>
+              <p
+                data-fr="Comme MacGyver, quand un challenge arrive, j’ai déjà une solution (ou trois). Ma créativité n’a pas de limites."
+                data-en="Like MacGyver, when a challenge comes up, I already have a solution (or three). My creativity has no limits."
+              ></p>
+            </div>
+          </div>
+
+          <div class="col d-flex align-items-start">
+            <div>
+              <h3 class="fs-3" data-fr="Sensible" data-en="Sensitive"></h3>
+              <p
+                data-fr="Que ce soit pendant un concert de violon ou lors d’entretiens, je parviens à capter les émotions de mon auditoire."
+                data-en="Whether in one of my violin concerts or in interviews, I manage to capture the emotions of my listeners."
+              ></p>
+            </div>
+          </div>
+
+          <div class="col d-flex align-items-start">
+            <div>
+              <h3 class="fs-3" data-fr="Disciplinée" data-en="Disciplined"></h3>
+              <p
+                data-fr="À la salle de sport, au conservatoire ou avec mes designs, j’aime avoir un plan de progression bien établi."
+                data-en="At the gym, at the conservatory or with my designs, I like to have a well-established progression plan."
+              ></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="b-example-divider" id="education"></div>
+      <div class="container px-4 py-5" id="featured-3">
+        <h2 class="pb-3" data-fr="Études" data-en="Education"></h2>
+        <div class="row g-4 row-cols-1 row-cols-lg-3">
+          <div class="feature col">
+            <div
+              class="feature-icon d-inline-flex align-items-center justify-content-center bg-gradient fs-2 mb-3"
+            >
+              <img
+                src="ensc.png"
+                width="130"
+                height="100"
+                class="rounded float-start"
+                alt="ENSC"
+              />
+            </div>
+            <h3 class="fs-2 text-body-emphasis">2021-2024</h3>
+            <p
+              data-fr="Diplôme d’ingénieur à l’École Nationale Supérieure de Cognitique (ENSC) de Bordeaux"
+              data-en="Engineering degree at the École Nationale Supérieure de Cognitique (ENSC) in Bordeaux - Cognitics"
+            ></p>
+            <a
+              href="https://ensc.bordeaux-inp.fr/fr"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="primary-color"
+              data-fr="Voir le détail >>"
+              data-en="View details >>"
+            ></a>
+          </div>
+
+          <div class="feature col">
+            <div
+              class="feature-icon d-inline-flex align-items-center justify-content-center bg-gradient fs-2 mb-3"
+            >
+              <img
+                src="ulaval2.png"
+                width="130"
+                height="100"
+                class="rounded float-start"
+                alt="Université Laval"
+              />
+            </div>
+            <h3
+              class="fs-2 text-body-emphasis"
+              data-fr="janv-mai 2023"
+              data-en="jan-may 2023"
+            ></h3>
+            <p
+              data-fr="Programme d’échange universitaire dans le département Génie Logiciel de l’université Laval à Québec"
+              data-en="Exchange program in the Software Engineering Department at Université Laval in Quebec City"
+            ></p>
+            <a
+              href="https://www.ulaval.ca/etudes/programmes/baccalaureat-en-genie-logiciel"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="primary-color"
+              data-fr="Voir le détail >>"
+              data-en="View details >>"
+            ></a>
+          </div>
+
+          <div class="feature col">
+            <div
+              class="feature-icon d-inline-flex align-items-center justify-content-center bg-gradient fs-2 mb-3"
+            >
+              <img
+                src="lille-univ.png"
+                width="130"
+                height="100"
+                class="rounded float-start"
+                alt="Université de Lille"
+              />
+            </div>
+            <h3 class="fs-2 text-body-emphasis">2019-2021</h3>
+            <p
+              data-fr="Licence de Mathématiques et Informatique appliquées aux Sciences Humaines et Sociales (MIASHS), spécialité sciences cognitives, à l’Université de Lille"
+              data-en="Bachelor's degree in mathematics and computer science applied to cognitive science at Lille University"
+            ></p>
+            <a
+              href="https://sciences-technologies.univ-lille.fr/mathematiques/formation/licence-mention-miashs"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="primary-color"
+              data-fr="Voir le détail >>"
+              data-en="View details >>"
+            ></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="b-example-divider"></div>
+      <div class="container">
+        <footer
+          class="d-flex flex-wrap justify-content-between align-items-center py-3 my-4 border-top"
+        >
+          <div class="col-md-8 d-flex align-items-center">
+            <span
+              class="mb-3 mb-md-0 text-body-secondary"
+              data-fr="© Conçu et codé avec <span aria-hidden='true'>❤️</span> par Zoé Ferfaille - zoe.ferfaille@gmail.com"
+              data-en="© Designed and coded with <span aria-hidden='true'>❤️</span> by Zoé Ferfaille - zoe.ferfaille@gmail.com"
+            ></span>
+          </div>
+          <ul class="nav col-md-4 justify-content-end list-unstyled d-flex">
+            <li class="ms-3">
+              <a
+                class="text-body-secondary"
+                href="https://www.linkedin.com/in/zo%C3%A9-ferfaille/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="30"
+                  height="30"
+                  fill="currentColor"
+                  class="bi bi-linkedin"
+                  viewBox="0 0 16 16"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"
+                  />
+                </svg>
+              </a>
+            </li>
+          </ul>
+        </footer>
+      </div>
+    </main>
+
+    <script src="assets/js/lang.js"></script>
+    <script src="assets/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
 </html>
